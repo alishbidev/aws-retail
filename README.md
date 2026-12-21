@@ -26,13 +26,20 @@ python -m venv .venv; .venv\Scripts\pip install -e ".[dev]"
 .venv\Scripts\python -m pytest -q
 ```
 
+To replay the history as a daily feed and load only what is new (after a full run):
+
+```powershell
+.venv\Scripts\python -m retail_platform simulate-feed --env local --days 1
+.venv\Scripts\python -m retail_platform daily --env local
+```
+
 Needs Java 17. The first run downloads 45 MB into `data/landing/` (gitignored) and writes tables to `data/lakehouse/`. To deploy to Databricks, see [Deploying to Databricks](docs/DEPLOY_DATABRICKS.md).
 
 | Path | Contents |
 | --- | --- |
-| [`src/retail_platform/`](src/retail_platform/) | Pipeline package: `ingestion`, `bronze`, `silver`, `gold`, `quality`, `pipeline`, `storage`, `cli` |
-| [`tests/`](tests/) | Unit tests per rule and metric, plus end-to-end pipeline tests (idempotency, failed-gate behaviour) |
-| [`databricks.yml`](databricks.yml), [`databricks/`](databricks/) | Databricks Asset Bundle: serverless job (land and bronze → silver → gold, verified on Free Edition 2026-12-21), a dashboard on the gold tables and an exploration notebook |
+| [`src/retail_platform/`](src/retail_platform/) | Pipeline package: `ingestion`, `bronze`, `silver`, `gold`, `quality`, `pipeline`, `feed`, `daily`, `storage`, `cli` |
+| [`tests/`](tests/) | Unit tests per rule and metric, plus end-to-end pipeline tests (idempotency, failed-gate behaviour, daily load equals full load) |
+| [`databricks.yml`](databricks.yml), [`databricks/`](databricks/) | Databricks Asset Bundle: serverless full-load job (land and bronze → silver → gold) and daily-load job, both verified on Free Edition 2026-12-21, a dashboard on the gold tables and an exploration notebook |
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Lint, tests, the SQLite demo check and the wheel build |
 
 ## Store return-rate demo (SQLite)

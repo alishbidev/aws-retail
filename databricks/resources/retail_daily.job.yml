@@ -1,0 +1,37 @@
+# Daily load: each run delivers the next trading day of the replayed history, then loads it.
+#   databricks bundle run retail_daily -t dev                                   (next day)
+#   databricks bundle run retail_daily -t dev --params until=2010-11-30         (backfill)
+# With a real feed, remove the deliver_files task; load_daily stays the same.
+resources:
+  jobs:
+    retail_daily:
+      name: retail-daily
+      max_concurrent_runs: 1
+      # Not scheduled: runs only when triggered. Add a schedule block when wanted.
+      parameters:
+        - {name: days, default: "1"}
+        - {name: until, default: ""}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - ../../dist/*.whl
+              - openpyxl>=3.1
+      tasks:
+        - task_key: deliver_files
+          environment_key: default
+          python_wheel_task:
+            package_name: retail_platform
+            entry_point: retail-pipeline
+            parameters: [simulate-feed, --env, databricks, --catalog, "${var.catalog}", --schema, "${var.schema}",
+                         --daily-schema, "${var.daily_schema}", "--days={{job.parameters.days}}",
+                         "--until={{job.parameters.until}}"]
+        - task_key: load_daily
+          depends_on: [{task_key: deliver_files}]
+          environment_key: default
+          python_wheel_task:
+            package_name: retail_platform
+            entry_point: retail-pipeline
+            parameters: [daily, --env, databricks, --catalog, "${var.catalog}", --schema, "${var.schema}",
+                         --daily-schema, "${var.daily_schema}"]

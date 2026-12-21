@@ -52,7 +52,8 @@ Decision records are in [docs/decisions](decisions/).
 - **Bronze keeps every value as text.** Bad values stay visible and can be reprocessed. Typing happens once, in silver, with `try_cast`, so a bad value becomes a quarantined row instead of a crash or a silent NULL.
 - **Quarantine, don't drop.** Every row removed or rejected is kept with a reason, so data loss can be proven absent. The reconciliation gate is the main correctness guarantee.
 - **Classify, don't filter.** Silver keeps cancellations, stock adjustments, zero-price lines and service charges with a `line_type`. Each gold metric chooses explicitly which types it uses.
-- **Full refresh.** The whole dataset takes about 2 minutes end to end locally. Incremental loads (Delta `MERGE` on a business key) are the next step once a daily feed exists; see "Next steps".
+- **Full refresh.** The whole dataset takes about 2 minutes end to end locally. It is the reference result, and the daily load must equal it.
+- **Daily load.** `retail-pipeline daily` loads only files that are new or changed, and replaces whole days. It writes to separate tables (`retail_daily`). See [decision 0004](decisions/0004-daily-load-replaces-whole-days.md).
 
 ## Measured run (local, 2026-12-21)
 
@@ -78,8 +79,19 @@ Job `retail-pipeline` (bundle target `dev`, serverless environment version 4), o
 
 Every row count equals the local run. All 12 quality checks passed, with gross sales 19,645,617.807 in both silver and gold. Spot-checked values also equal the local tables: monthly net sales 1,394,652.862 (2010-11), 1,427,124.540 (2011-11) and 440,407.890 (2011-12, marked partial), and 35.02% month-1 retention for the 2009-12 cohort.
 
+## Measured daily load (2026-12-21)
+
+All 604 trading days were replayed in three loads. Seconds are the sum of the bronze, silver and gold stages; job start-up is extra.
+
+| Load | Rows in | Local | Databricks |
+| --- | ---: | ---: | ---: |
+| 299 days, to 2010-11-30 | 502,938 | 32.7 | 63.3 |
+| 1 day, 2010-12-01 | 3,108 | 16.4 | 30.5 |
+| 304 days, to 2011-12-09 | 538,802 | 32.5 | 39.3 |
+
+On both, silver, quarantine and all four gold tables then equalled the full load with 0 rows different in either direction. A further Databricks run with no new files succeeded and loaded nothing. A single day costs about half as much as a 299-day load, not 1/299, because monthly KPIs and cohorts are rebuilt from all of silver and each run has fixed overhead.
+
 ## Next steps
 
-1. Incremental ingestion: a daily file feed, Delta `MERGE` into silver on `(invoice, stock_code, invoice_ts, quantity, price)`, and a watermark in `pipeline_runs`.
-2. Alerting on failed runs (job email notification or a webhook).
-3. AI phases from `AI_PLATFORM_DELIVERY_PLAN.md`, built on top of the gold tables.
+1. Alerting on failed runs (job email notification or a webhook).
+2. AI phases from `AI_PLATFORM_DELIVERY_PLAN.md`, built on top of the gold tables.

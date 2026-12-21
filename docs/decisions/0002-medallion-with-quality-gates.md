@@ -12,4 +12,4 @@ Downstream consumers must never see numbers that cannot be traced back to the so
 - Every run appends to `pipeline_runs`, including failures with the failed stage and error.
 
 ## Consequences
-A failed run is visible and leaves consistent tables. Full refresh is simple and idempotent, but it reprocesses everything; incremental loads are a later step.
+A failed run is visible and leaves consistent tables. Full refresh is simple and idempotent, but it reprocesses everything; the daily load (decision 0004) avoids that.

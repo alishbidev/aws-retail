@@ -41,6 +41,17 @@ These counts come from the local run on the same pinned file. The Databricks run
 
 Then open `databricks/notebooks/10_explore_gold.py` in the workspace to look at the results and the run log (`workspace.retail.pipeline_runs`).
 
+## Daily load job
+
+`retail-daily` has two tasks. `deliver_files` plays the shop's system and writes the next trading day(s) of the history as files in `/Volumes/workspace/retail_daily/raw/daily_sales/`. `load_daily` loads every file that is new or changed into the `workspace.retail_daily` tables. The full job must have run once, because the files are cut from its landed source. The job has no schedule.
+
+```powershell
+databricks bundle run retail_daily -t dev
+databricks bundle run retail_daily -t dev --params until=2010-11-30
+```
+
+The first command delivers and loads one day; the second does every day up to a date. After 2011-12-09 there is no history left, so the job succeeds without loading anything. With a real feed, remove `deliver_files` and have the shop's files arrive in the same folder.
+
 ## Dashboard
 
 `bundle deploy` also publishes the dashboard **Online retail performance** (`databricks/dashboards/retail_overview.lvdash.json`). `databricks bundle summary -t dev` prints its URL. It reads the gold tables and the run log through the workspace's SQL warehouse (`warehouse_id` in `databricks.yml` looks up `Serverless Starter Warehouse` by name), which starts when the dashboard is opened and stops after 10 idle minutes.

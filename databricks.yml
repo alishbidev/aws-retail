@@ -13,6 +13,9 @@ variables:
   schema:
     description: Schema for all pipeline tables
     default: retail
+  daily_schema:
+    description: Schema for the daily-load tables, kept apart from the full load
+    default: retail_daily
   warehouse_id:
     description: SQL warehouse the dashboard queries run on
     lookup:

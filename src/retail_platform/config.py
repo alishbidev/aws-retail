@@ -9,7 +9,7 @@ Two environments share the same transformation code:
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -35,6 +35,7 @@ GOLD_MONTHLY_TABLE = "gold_monthly_kpis"
 GOLD_PRODUCT_RETURNS_TABLE = "gold_product_return_rates"
 GOLD_COHORT_TABLE = "gold_customer_cohorts"
 RUNS_TABLE = "pipeline_runs"
+FEED_FILES_TABLE = "feed_files"  # daily load: which file contents have been loaded
 
 
 @dataclass(frozen=True)
@@ -42,6 +43,11 @@ class Settings:
     env: str
     landing_dir: str
     table_root: str  # local: folder for Parquet tables; databricks: "catalog.schema"
+
+    @property
+    def feed_dir(self) -> str:
+        """Where daily sales files arrive: next to the full-extract landing folder."""
+        return str(Path(self.landing_dir).parent / "daily_sales").replace("\\", "/")
 
     def table_ref(self, name: str) -> str:
         """Where a table lives: a folder path locally, a three-part name on Databricks."""
@@ -55,6 +61,12 @@ def local_settings(base: Path | None = None) -> Settings:
     return Settings(env="local",
                     landing_dir=str(base / "landing" / "online_retail_ii"),
                     table_root=str(base / "lakehouse"))
+
+
+def local_daily_settings(base: Path | None = None) -> Settings:
+    """Daily-load tables live apart from the full-load tables, so the two can be compared."""
+    base = base or REPO_ROOT / "data"
+    return replace(local_settings(base), table_root=str(base / "lakehouse_daily"))
 
 
 def databricks_settings(catalog: str = "workspace", schema: str = "retail", volume: str = "raw") -> Settings:

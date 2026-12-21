@@ -4,6 +4,7 @@ __pycache__/
 /learning/exercises/output/
 /data/landing/
 /data/lakehouse/
+/data/lakehouse_daily/
 /.venv/
 *.egg-info/
 .pytest_cache/

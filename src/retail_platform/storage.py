@@ -15,6 +15,7 @@ import uuid
 from pathlib import Path
 
 import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 from pyspark.sql import DataFrame, SparkSession
 
@@ -46,8 +47,11 @@ def write_table(df: DataFrame, settings: Settings, name: str) -> int:
         df.write.mode("overwrite").option("overwriteSchema", "true").saveAsTable(ref)
         return df.sparkSession.table(ref).count()
 
-    arrow_table = df.toArrow()
-    target = Path(ref)
+    return _swap_in(df.toArrow(), Path(ref))
+
+
+def _swap_in(arrow_table: pa.Table, target: Path) -> int:
+    """Write a local table to a staging folder, then rename it into place."""
     target.parent.mkdir(parents=True, exist_ok=True)
     staging = target.with_name(f".{target.name}.{uuid.uuid4().hex[:8]}.tmp")
     staging.mkdir()
@@ -61,6 +65,28 @@ def write_table(df: DataFrame, settings: Settings, name: str) -> int:
     if backup.exists():
         shutil.rmtree(backup)
     return arrow_table.num_rows
+
+
+def replace_rows(df: DataFrame, settings: Settings, name: str, column: str, values: list[str]) -> int:
+    """Replace only the rows whose ``column`` is in ``values`` with ``df``; returns the rows in ``df``.
+
+    Databricks does this in one atomic Delta commit (``replaceWhere``), which also rejects rows of
+    ``df`` that fall outside ``values``. Locally the table is rewritten and swapped in.
+    """
+    if not table_exists(df.sparkSession, settings, name):
+        return write_table(df, settings, name)
+    ref = settings.table_ref(name)
+    if settings.env == "databricks":
+        rows = df.count()
+        listed = ", ".join("'" + value.replace("'", "''") + "'" for value in values)
+        (df.write.mode("overwrite").option("replaceWhere", f"{column} IN ({listed})").saveAsTable(ref))
+        return rows
+
+    new = df.toArrow()
+    existing = pa.concat_tables([pq.read_table(path) for path in sorted(Path(ref).glob("*.parquet"))])
+    replaced = pc.is_in(existing[column].cast(pa.string()), value_set=pa.array(values, pa.string()))
+    _swap_in(pa.concat_tables([existing.filter(pc.invert(replaced)), new], promote_options="permissive"), Path(ref))
+    return new.num_rows
 
 
 def append_records(spark: SparkSession, settings: Settings, name: str, records: list[dict], ddl_schema: str) -> None:
