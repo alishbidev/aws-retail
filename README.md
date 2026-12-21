@@ -1,0 +1,59 @@
+# AWS Retail · Store Return-Rate Demo
+
+**Which stores had unusually high return rates in March 2026?** Open the local dashboard to see the flagged stores, verify the result against an expected CSV, and simulate a failed data load. The business rule flags stores with at least 50 completed-sale units and a return rate of 20% or higher.
+
+| Flagged store | Units sold | Units returned | Return rate |
+| --- | ---: | ---: | ---: |
+| Seattle Downtown | 200 | 60 | 30.00% |
+| Boston Back Bay | 100 | 20 | 20.00% |
+
+**Review in two minutes.** From the repo root, run `python scripts/serve_demo.py`, then open [the local dashboard](http://127.0.0.1:8765/). Select **Simulate failed load** to see how the app reports a pipeline problem, then select **Run report** to recover. The [quickstart](docs/QUICKSTART.md) shows how to verify the API output and trace a failure to the server logs.
+
+```text
+Dashboard request → Local HTTP API → Load fixtures into SQLite → Run reference SQL
+Dashboard table   ← Local HTTP API ← JSON result rows          ← Query result
+```
+
+The query measures units sold in March that were also returned in March. It attributes each return to the original selling store and excludes pending returns and canceled sales. Use the result to prioritize investigation into returns at flagged stores. The rate alone provides no evidence about the cause.
+
+## Retail data platform (real data)
+
+The second part of the repo is a Spark pipeline over **1,067,371 real transactions** (UCI Online Retail II, CC BY 4.0). It lands the source with checksum verification and builds bronze, silver and gold tables. A quality gate guards every layer, and every run is logged. The same code runs locally and as a Databricks job. See [Architecture](docs/ARCHITECTURE.md), the [KPI contract](docs/BUSINESS_KPIS.md) and the [decision records](docs/decisions/).
+
+```powershell
+python -m venv .venv; .venv\Scripts\pip install -e ".[dev]"
+.venv\Scripts\python -m retail_platform run --env local
+.venv\Scripts\python -m pytest -q
+```
+
+Needs Java 17. The first run downloads 45 MB into `data/landing/` (gitignored) and writes tables to `data/lakehouse/`. To deploy to Databricks, see [Deploying to Databricks](docs/DEPLOY_DATABRICKS.md).
+
+| Path | Contents |
+| --- | --- |
+| [`src/retail_platform/`](src/retail_platform/) | Pipeline package: `ingestion`, `bronze`, `silver`, `gold`, `quality`, `pipeline`, `storage`, `cli` |
+| [`tests/`](tests/) | Unit tests per rule and metric, plus end-to-end pipeline tests (idempotency, failed-gate behaviour) |
+| [`databricks.yml`](databricks.yml), [`databricks/`](databricks/) | Databricks Asset Bundle: serverless job (land and bronze → silver → gold, verified on Free Edition 2026-12-21) and an exploration notebook |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Lint, tests, the SQLite demo check and the wheel build |
+
+## Store return-rate demo (SQLite)
+
+| Path | Contents |
+| --- | --- |
+| [`sql/seed.sql`](sql/seed.sql) | Table definitions and synthetic data, including deliberate boundary cases. |
+| [`sql/failed_load.sql`](sql/failed_load.sql) | A return with a missing parent sale, used by the failure drill. |
+| [`sql/store_return_rates.sql`](sql/store_return_rates.sql) | Read-only reference query with an explicit reporting window and thresholds. |
+| [`expected/store_return_rates.csv`](expected/store_return_rates.csv) | Expected output for the checked-in fixtures and query. |
+| [`scripts/retail_demo.py`](scripts/retail_demo.py) | Shared seed load and query logic for the API and command-line verification. |
+| [`scripts/serve_demo.py`](scripts/serve_demo.py) and [`web/index.html`](web/index.html) | Loopback HTTP API and browser dashboard. |
+| [`scripts/run_demo.py`](scripts/run_demo.py) | Verifies the direct query or the running API against the expected CSV. |
+| [`scripts/run_sql.py`](scripts/run_sql.py) | Runs any SQL file or statement against a SQLite database, read-only by default, and prints each result as a table. |
+| [`sql/exploration/`](sql/exploration/) | Schema inspection and source-data profiling queries with expected results. |
+| [`sql/validation/`](sql/validation/) | Twenty data-quality checks and a load gate (completeness, uniqueness, validity, referential integrity, business consistency). |
+| [`sql/troubleshooting/`](sql/troubleshooting/) | Eight reproducible return-rate bugs (join fan-out, date boundaries, status filters, integer division, rounding) with their wrong outputs. |
+| [`data/sample/`](data/sample/) | The seed fixtures as CSV files, the source for the file-ingestion and Databricks exercises. |
+| [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) | Origin, license, checksum, measured profile and limitations of every dataset (synthetic seed and UCI Online Retail II). |
+| [`learning/`](learning/) | Hands-on learning modules and a progress tracker, kept separate from the engineering docs. |
+
+The local demo uses Python’s standard library, SQLite, and a browser, with no package installs or cloud subscriptions. The reference result is the acceptance baseline for the planned cloud and AI milestones.
+
+**Two databases.** The API builds a fresh in-memory SQLite database from `sql/seed.sql` for every request and discards it afterwards, so results never depend on leftover state. `retail-practice.sqlite` is a separate, persistent copy of the same fixtures for manual SQL practice. It is generated, excluded from Git, and can be rebuilt from the seed at any time ([instructions](learning/01_database_fundamentals.md#7-recovering-the-practice-database)). To inspect it without the pipeline, run `python scripts/run_sql.py sql/exploration/01_database_inspection.sql`.

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail-platform"
+version = "0.1.0"
+description = "Retail data platform: Online Retail II ingestion, medallion transformations and KPIs on Spark (local and Databricks)."
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "Proprietary - portfolio project" }
+# pyspark is not a hard dependency: Databricks provides Spark (via Spark Connect) and installing
+# a second copy breaks the serverless session. Install it locally with the `local` or `dev` extra.
+dependencies = [
+    "pandas>=2.2",
+    "openpyxl>=3.1",
+    "pyarrow>=16",
+]
+
+[project.optional-dependencies]
+local = ["pyspark>=4.0,<5"]
+dev = ["pyspark>=4.0,<5", "pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+retail-pipeline = "retail_platform.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["full_data: needs the downloaded Online Retail II files (slow)"]
+
+[tool.ruff]
+line-length = 125
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

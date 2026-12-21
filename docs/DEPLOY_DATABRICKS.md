@@ -1,0 +1,56 @@
+# Deploying to Databricks
+
+**Audience:** the workspace owner. This deploys the pipeline as the job `retail-pipeline` in a Databricks Free Edition workspace. Serverless jobs are included in Free Edition, so this needs no paid resources. The job has no schedule; it runs only when started.
+
+## One-time setup (needs you: sign-in)
+
+1. Install the Databricks CLI:
+
+   ```powershell
+   winget install Databricks.DatabricksCLI
+   ```
+
+2. Sign in. This opens a browser; no token is stored in the repo.
+
+   ```powershell
+   databricks auth login --host https://<your-workspace-url>
+   ```
+
+   Use a PowerShell window opened *after* the install, so it finds `databricks`. Always pass `--host`: without it the CLI goes through `login.databricks.com`, and the browser approval may never reach the CLI. The login is saved in `%USERPROFILE%\.databrickscfg` (profile `DEFAULT`), outside the repo.
+
+## Deploy and run (Claude can do this once you're signed in)
+
+```powershell
+.venv\Scripts\python -m build --wheel --outdir dist
+databricks bundle validate
+databricks bundle deploy -t dev
+databricks bundle run retail_pipeline -t dev
+```
+
+`mode: development` prefixes the job name with your user name, so it never collides with anyone else's resources.
+
+## What the job does
+
+| Task | Runs | Expected result |
+| --- | --- | --- |
+| `land_and_bronze` | `retail-pipeline run --stages land,bronze` | Creates `workspace.retail` and the `raw` volume if missing; download verified; `bronze_online_retail_ii` = 1,067,371 rows |
+| `silver` | `--stages silver` | 1,033,012 silver + 24 quarantine + 34,335 removed |
+| `gold` | `--stages gold` | Four gold tables; totals equal silver |
+
+These counts come from the local run on the same pinned file. The Databricks run on 2026-12-21 matched them exactly (see `docs/ARCHITECTURE.md`).
+
+Then open `databricks/notebooks/10_explore_gold.py` in the workspace to look at the results and the run log (`workspace.retail.pipeline_runs`).
+
+## If something fails
+
+| Symptom | Fix |
+| --- | --- |
+| `land_and_bronze` fails with `URLError` | Serverless can't reach the UCI website. Upload `online_retail_ii.zip` to `/Volumes/workspace/retail/raw/online_retail_ii/` in Catalog Explorer and rerun. The task verifies the checksum and skips the download. |
+| `No module named openpyxl` | The job environment didn't install it. Check the `dependencies` in `databricks/resources/retail_pipeline.job.yml`. |
+| `QualityGateError` | A check failed. The message names it, and `pipeline_runs` holds the full check list. The previous tables are unchanged. |
+| `environment_version` rejected | Set it to the version your workspace offers (Compute → Serverless → Environment). The job uses `"4"` (Python 3.12). |
+| "An unexpected error occurred while importing the Python wheel" | The wheel must not depend on `pyspark`: serverless provides Spark, and a second copy breaks it. `pyspark` is only in the `local` and `dev` extras. |
+| `NOT_SUPPORTED_WITH_SERVERLESS` on `PERSIST` | Serverless does not support `cache()`. Use `storage.cache()` / `storage.release()`, which skip caching on Databricks. |
+| Notebook task fails with "notebook command received after detach" | Seen with the old `setup` notebook task, which also had a job environment attached. The job no longer has a notebook task; `00_setup.py` remains for manual use. |
+
+**Verified 2026-12-21:** `bundle validate`, `deploy -t dev` and `run retail_pipeline -t dev` succeeded on Databricks Free Edition (CLI v1.32.0). The first two runs failed and were fixed (rows above).

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store Return Rates | AWS Retail</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="project">AWS RETAIL / LOCAL DEMO</p>
+      <h1>Store return rates</h1>
+      <p class="subtitle">Which stores should investigate unusually high returns?</p>
+      <dl class="criteria">
+        <div><dt>Reporting period</dt><dd>March 2026</dd></div>
+        <div><dt>Return-rate threshold</dt><dd>20% or higher</dd></div>
+        <div><dt>Minimum sales</dt><dd>50 units</dd></div>
+      </dl>
+    </header>
+
+    <section class="report" aria-labelledby="report-title">
+      <div class="report-heading">
+        <div>
+          <h2 id="report-title">Flagged stores</h2>
+          <p id="report-status" role="status">Preparing report…</p>
+        </div>
+        <div class="actions">
+          <button id="run-report" type="button">Run report</button>
+          <button id="simulate-failure" class="secondary" type="button">Simulate failed load</button>
+        </div>
+      </div>
+      <div id="report-error" role="alert" hidden></div>
+      <div class="table-scroll" id="report-results" hidden>
+        <table aria-labelledby="report-title">
+          <thead>
+            <tr><th scope="col">Store</th><th scope="col">Units sold</th><th scope="col">Units returned</th><th scope="col">Return rate</th></tr>
+          </thead>
+          <tbody id="report-rows"></tbody>
+        </table>
+      </div>
+      <p id="report-run" class="run-id" hidden></p>
+      <noscript><p>Enable JavaScript to load the report from the local API.</p></noscript>
+    </section>
+
+    <details>
+      <summary>How this report works</summary>
+      <ol>
+        <li>The dashboard requests the report from the local API.</li>
+        <li>The API loads the synthetic sales and returns fixture into a fresh SQLite database.</li>
+        <li>The reference SQL attributes accepted returns to the original selling store, then applies the rate and sales thresholds.</li>
+        <li>The API returns the qualifying stores. Use the run ID to find the matching stages in the server terminal.</li>
+      </ol>
+    </details>
+  </main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Databricks Asset Bundle: deploys the pipeline as a serverless job.
+#   databricks bundle validate
+#   databricks bundle deploy -t dev
+#   databricks bundle run retail_pipeline -t dev
+# No credentials here: the CLI uses your own `databricks auth login` profile.
+bundle:
+  name: retail-platform
+
+variables:
+  catalog:
+    description: Unity Catalog catalog
+    default: workspace
+  schema:
+    description: Schema for all pipeline tables
+    default: retail
+
+include:
+  - databricks/resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    # host comes from your CLI profile (databricks auth login); it is not stored in Git.

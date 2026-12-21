@@ -1,0 +1,38 @@
+resources:
+  jobs:
+    retail_pipeline:
+      name: retail-pipeline
+      max_concurrent_runs: 1
+      # Not scheduled: runs only when triggered. Add a schedule block when wanted.
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - ../../dist/*.whl
+              - openpyxl>=3.1
+      tasks:
+        # The pipeline creates its schema and landing volume itself (storage.ensure_namespace).
+        - task_key: land_and_bronze
+          environment_key: default
+          python_wheel_task:
+            package_name: retail_platform
+            entry_point: retail-pipeline
+            parameters: [run, --env, databricks, --catalog, "${var.catalog}", --schema, "${var.schema}",
+                         --stages, "land,bronze"]
+        - task_key: silver
+          depends_on: [{task_key: land_and_bronze}]
+          environment_key: default
+          python_wheel_task:
+            package_name: retail_platform
+            entry_point: retail-pipeline
+            parameters: [run, --env, databricks, --catalog, "${var.catalog}", --schema, "${var.schema}",
+                         --stages, silver]
+        - task_key: gold
+          depends_on: [{task_key: silver}]
+          environment_key: default
+          python_wheel_task:
+            package_name: retail_platform
+            entry_point: retail-pipeline
+            parameters: [run, --env, databricks, --catalog, "${var.catalog}", --schema, "${var.schema}",
+                         --stages, gold]
