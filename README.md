@@ -32,7 +32,7 @@ Needs Java 17. The first run downloads 45 MB into `data/landing/` (gitignored) a
 | --- | --- |
 | [`src/retail_platform/`](src/retail_platform/) | Pipeline package: `ingestion`, `bronze`, `silver`, `gold`, `quality`, `pipeline`, `storage`, `cli` |
 | [`tests/`](tests/) | Unit tests per rule and metric, plus end-to-end pipeline tests (idempotency, failed-gate behaviour) |
-| [`databricks.yml`](databricks.yml), [`databricks/`](databricks/) | Databricks Asset Bundle: serverless job (land and bronze → silver → gold, verified on Free Edition 2026-12-21) and an exploration notebook |
+| [`databricks.yml`](databricks.yml), [`databricks/`](databricks/) | Databricks Asset Bundle: serverless job (land and bronze → silver → gold, verified on Free Edition 2026-12-21), a dashboard on the gold tables and an exploration notebook |
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Lint, tests, the SQLite demo check and the wheel build |
 
 ## Store return-rate demo (SQLite)

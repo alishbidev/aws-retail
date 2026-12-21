@@ -41,6 +41,14 @@ These counts come from the local run on the same pinned file. The Databricks run
 
 Then open `databricks/notebooks/10_explore_gold.py` in the workspace to look at the results and the run log (`workspace.retail.pipeline_runs`).
 
+## Dashboard
+
+`bundle deploy` also publishes the dashboard **Online retail performance** (`databricks/dashboards/retail_overview.lvdash.json`). `databricks bundle summary -t dev` prints its URL. It reads the gold tables and the run log through the workspace's SQL warehouse (`warehouse_id` in `databricks.yml` looks up `Serverless Starter Warehouse` by name), which starts when the dashboard is opened and stops after 10 idle minutes.
+
+The monthly charts and the headline numbers use complete months only, so December 2011 is excluded. The country chart covers the whole period.
+
+If you edit the dashboard in the Databricks UI, run `databricks bundle generate dashboard --resource retail_overview --force` before the next deploy to bring the changes back into the repo.
+
 ## If something fails
 
 | Symptom | Fix |

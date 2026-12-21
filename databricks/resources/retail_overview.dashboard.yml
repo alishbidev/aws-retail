@@ -1,0 +1,9 @@
+resources:
+  dashboards:
+    retail_overview:
+      display_name: Online retail performance
+      file_path: ../dashboards/retail_overview.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      # The queries use bare table names; these set where they resolve.
+      dataset_catalog: ${var.catalog}
+      dataset_schema: ${var.schema}

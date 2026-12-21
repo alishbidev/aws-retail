@@ -13,6 +13,10 @@ variables:
   schema:
     description: Schema for all pipeline tables
     default: retail
+  warehouse_id:
+    description: SQL warehouse the dashboard queries run on
+    lookup:
+      warehouse: Serverless Starter Warehouse
 
 include:
   - databricks/resources/*.yml

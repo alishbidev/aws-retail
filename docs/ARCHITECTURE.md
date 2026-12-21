@@ -82,5 +82,4 @@ Every row count equals the local run. All 12 quality checks passed, with gross s
 
 1. Incremental ingestion: a daily file feed, Delta `MERGE` into silver on `(invoice, stock_code, invoice_ts, quantity, price)`, and a watermark in `pipeline_runs`.
 2. Alerting on failed runs (job email notification or a webhook).
-3. A BI dashboard on the gold tables (Databricks SQL dashboard).
-4. AI phases from `AI_PLATFORM_DELIVERY_PLAN.md`, built on top of the gold tables.
+3. AI phases from `AI_PLATFORM_DELIVERY_PLAN.md`, built on top of the gold tables.

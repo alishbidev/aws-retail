@@ -1,0 +1,915 @@
+{
+  "datasets": [
+    {
+      "name": "headline",
+      "displayName": "Latest complete month",
+      "queryLines": [
+        "SELECT year_month, net_sales, orders, average_order_value, active_customers,\n",
+        "       unit_cancellation_rate_pct\n",
+        "FROM gold_monthly_kpis\n",
+        "WHERE NOT is_partial_month\n",
+        "ORDER BY year_month DESC\n",
+        "LIMIT 1"
+      ]
+    },
+    {
+      "name": "monthly",
+      "displayName": "Monthly KPIs (complete months)",
+      "queryLines": [
+        "SELECT to_date(concat(year_month, '-01')) AS month_start, net_sales, orders, new_customers,\n",
+        "       unit_cancellation_rate_pct\n",
+        "FROM gold_monthly_kpis\n",
+        "WHERE NOT is_partial_month\n",
+        "ORDER BY month_start"
+      ]
+    },
+    {
+      "name": "countries",
+      "displayName": "Net sales outside the UK",
+      "queryLines": [
+        "SELECT country, SUM(net_sales) AS net_sales\n",
+        "FROM gold_daily_sales\n",
+        "WHERE country <> 'United Kingdom'\n",
+        "GROUP BY country\n",
+        "ORDER BY net_sales DESC\n",
+        "LIMIT 10"
+      ]
+    },
+    {
+      "name": "returns",
+      "displayName": "High-return products, latest complete month",
+      "queryLines": [
+        "SELECT rank_in_month, stock_code, description, units_sold, units_cancelled, return_rate_pct\n",
+        "FROM gold_product_return_rates\n",
+        "WHERE is_high_return\n",
+        "  AND year_month = (SELECT MAX(year_month) FROM gold_monthly_kpis WHERE NOT is_partial_month)\n",
+        "ORDER BY rank_in_month\n",
+        "LIMIT 10"
+      ]
+    },
+    {
+      "name": "cohorts",
+      "displayName": "Retention by cohort",
+      "queryLines": [
+        "SELECT c.cohort_month, c.months_since_first, c.retention_pct\n",
+        "FROM gold_customer_cohorts c\n",
+        "JOIN gold_monthly_kpis m\n",
+        "  ON m.year_month = date_format(add_months(to_date(concat(c.cohort_month, '-01')), c.months_since_first), 'yyyy-MM')\n",
+        "WHERE c.months_since_first BETWEEN 1 AND 12\n",
+        "  AND NOT m.is_partial_month\n",
+        "ORDER BY c.cohort_month, c.months_since_first"
+      ]
+    },
+    {
+      "name": "runs",
+      "displayName": "Pipeline runs",
+      "queryLines": [
+        "SELECT started_at, status, failed_stage, row_counts, run_id\n",
+        "FROM pipeline_runs\n",
+        "ORDER BY started_at DESC\n",
+        "LIMIT 10"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "Overview",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layout": [
+        {
+          "widget": {
+            "name": "intro",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Online retail performance\n",
+                "Source: UCI Online Retail II (Dec 2009 to Dec 2011). Headline numbers are for the latest complete month, ",
+                "November 2011. December 2011 is left out of the monthly charts because the data stops on the 9th."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_net",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "headline",
+                  "fields": [
+                    {
+                      "name": "net_sales",
+                      "expression": "`net_sales`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "showTitle": true,
+                "title": "Net sales"
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "net_sales",
+                  "displayName": "Net sales",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "GBP",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "headline",
+                  "fields": [
+                    {
+                      "name": "orders",
+                      "expression": "`orders`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "showTitle": true,
+                "title": "Orders"
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "orders",
+                  "displayName": "Orders",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_aov",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "headline",
+                  "fields": [
+                    {
+                      "name": "average_order_value",
+                      "expression": "`average_order_value`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "showTitle": true,
+                "title": "Average order"
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "average_order_value",
+                  "displayName": "Average order",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "GBP",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_customers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "headline",
+                  "fields": [
+                    {
+                      "name": "active_customers",
+                      "expression": "`active_customers`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "showTitle": true,
+                "title": "Active customers"
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "active_customers",
+                  "displayName": "Active customers",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_cancel",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "headline",
+                  "fields": [
+                    {
+                      "name": "unit_cancellation_rate_pct",
+                      "expression": "`unit_cancellation_rate_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "showTitle": true,
+                "title": "Units cancelled (%)"
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "unit_cancellation_rate_pct",
+                  "displayName": "Units cancelled (%)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "net_by_month",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "fields": [
+                    {
+                      "name": "month_start",
+                      "expression": "`month_start`"
+                    },
+                    {
+                      "name": "net_sales",
+                      "expression": "`net_sales`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "frame": {
+                "showTitle": true,
+                "title": "Net sales by month"
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "month_start",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Month"
+                },
+                "y": {
+                  "fieldName": "net_sales",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net sales",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "GBP",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "mark": {
+                "colors": [
+                  "#257de0"
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "orders_by_month",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "fields": [
+                    {
+                      "name": "month_start",
+                      "expression": "`month_start`"
+                    },
+                    {
+                      "name": "orders",
+                      "expression": "`orders`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "showTitle": true,
+                "title": "Orders by month"
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "month_start",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Month"
+                },
+                "y": {
+                  "fieldName": "orders",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Orders",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "mark": {
+                "colors": [
+                  "#257de0"
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "new_by_month",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "fields": [
+                    {
+                      "name": "month_start",
+                      "expression": "`month_start`"
+                    },
+                    {
+                      "name": "new_customers",
+                      "expression": "`new_customers`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "showTitle": true,
+                "title": "New customers by month",
+                "showDescription": true,
+                "description": "Early months read high: the data can't show who bought before Dec 2009."
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "month_start",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Month"
+                },
+                "y": {
+                  "fieldName": "new_customers",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "New customers",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "mark": {
+                "colors": [
+                  "#257de0"
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 10,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "countries",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "countries",
+                  "fields": [
+                    {
+                      "name": "country",
+                      "expression": "`country`"
+                    },
+                    {
+                      "name": "net_sales",
+                      "expression": "`net_sales`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "showTitle": true,
+                "title": "Top 10 countries outside the UK by net sales",
+                "showDescription": true,
+                "description": "Whole period, Dec 2009 to 9 Dec 2011"
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "net_sales",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net sales",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "GBP",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "country",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  },
+                  "displayName": "Country"
+                }
+              },
+              "mark": {
+                "colors": [
+                  "#257de0"
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 16,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "cancel_by_month",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "fields": [
+                    {
+                      "name": "month_start",
+                      "expression": "`month_start`"
+                    },
+                    {
+                      "name": "unit_cancellation_rate_pct",
+                      "expression": "`unit_cancellation_rate_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "frame": {
+                "showTitle": true,
+                "title": "Units cancelled as % of units sold"
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "month_start",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Month"
+                },
+                "y": {
+                  "fieldName": "unit_cancellation_rate_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Units cancelled (%)",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                }
+              },
+              "mark": {
+                "colors": [
+                  "#257de0"
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 16,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "returns",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "returns",
+                  "fields": [
+                    {
+                      "name": "rank_in_month",
+                      "expression": "`rank_in_month`"
+                    },
+                    {
+                      "name": "stock_code",
+                      "expression": "`stock_code`"
+                    },
+                    {
+                      "name": "description",
+                      "expression": "`description`"
+                    },
+                    {
+                      "name": "units_sold",
+                      "expression": "`units_sold`"
+                    },
+                    {
+                      "name": "units_cancelled",
+                      "expression": "`units_cancelled`"
+                    },
+                    {
+                      "name": "return_rate_pct",
+                      "expression": "`return_rate_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "showTitle": true,
+                "title": "Highest return rates in the latest complete month",
+                "showDescription": true,
+                "description": "Products with 100+ units sold and a rate of 20% or more. Cancellations are compared with sales in the same month, so this is an approximation."
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "rank_in_month",
+                    "displayName": "Rank"
+                  },
+                  {
+                    "fieldName": "stock_code",
+                    "displayName": "Product code"
+                  },
+                  {
+                    "fieldName": "description",
+                    "displayName": "Product"
+                  },
+                  {
+                    "fieldName": "units_sold",
+                    "displayName": "Units sold"
+                  },
+                  {
+                    "fieldName": "units_cancelled",
+                    "displayName": "Units cancelled"
+                  },
+                  {
+                    "fieldName": "return_rate_pct",
+                    "displayName": "Return rate (%)"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 23,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "cohorts",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "cohorts",
+                  "fields": [
+                    {
+                      "name": "cohort_month",
+                      "expression": "`cohort_month`"
+                    },
+                    {
+                      "name": "months_since_first",
+                      "expression": "`months_since_first`"
+                    },
+                    {
+                      "name": "retention_pct",
+                      "expression": "`retention_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "heatmap",
+              "frame": {
+                "showTitle": true,
+                "title": "Customers who bought again, by month of first purchase (%)",
+                "showDescription": true,
+                "description": "The 2009-12 row includes customers who first bought before the data starts, so it reads high."
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "months_since_first",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Months since first purchase"
+                },
+                "y": {
+                  "fieldName": "cohort_month",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "First purchase month"
+                },
+                "color": {
+                  "fieldName": "retention_pct",
+                  "displayName": "Active customers (%)",
+                  "scale": {
+                    "type": "quantitative",
+                    "colorRamp": {
+                      "mode": "scheme",
+                      "scheme": "blues"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 30,
+            "width": 6,
+            "height": 10
+          }
+        },
+        {
+          "widget": {
+            "name": "runs",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "runs",
+                  "fields": [
+                    {
+                      "name": "started_at",
+                      "expression": "`started_at`"
+                    },
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    },
+                    {
+                      "name": "failed_stage",
+                      "expression": "`failed_stage`"
+                    },
+                    {
+                      "name": "row_counts",
+                      "expression": "`row_counts`"
+                    },
+                    {
+                      "name": "run_id",
+                      "expression": "`run_id`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "showTitle": true,
+                "title": "Latest pipeline runs"
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "started_at",
+                    "displayName": "Started (UTC)"
+                  },
+                  {
+                    "fieldName": "status",
+                    "displayName": "Status"
+                  },
+                  {
+                    "fieldName": "failed_stage",
+                    "displayName": "Failed stage"
+                  },
+                  {
+                    "fieldName": "row_counts",
+                    "displayName": "Rows written"
+                  },
+                  {
+                    "fieldName": "run_id",
+                    "displayName": "Run"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 40,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ]
+}
