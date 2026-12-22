@@ -1,0 +1,239 @@
+[
+  {
+    "id": "p01",
+    "what": "Shop closed on one busy day",
+    "week": "2010-05-10",
+    "expect": {
+      "driver": "trading_days",
+      "country": null,
+      "product": null
+    },
+    "size": "sum(CASE WHEN invoice_date = '2010-05-13' THEN -line_value ELSE 0 END)",
+    "keep": "invoice_date <> '2010-05-13'"
+  },
+  {
+    "id": "p02",
+    "what": "Shop closed on two days",
+    "week": "2011-10-17",
+    "expect": {
+      "driver": "trading_days",
+      "country": null,
+      "product": null
+    },
+    "size": "sum(CASE WHEN invoice_date IN ('2011-10-19','2011-10-20') THEN -line_value ELSE 0 END)",
+    "keep": "invoice_date NOT IN ('2011-10-19','2011-10-20')"
+  },
+  {
+    "id": "p03",
+    "what": "40% of orders missing, spread evenly",
+    "week": "2011-03-14",
+    "expect": {
+      "driver": "orders_per_day",
+      "country": "United Kingdom",
+      "product": null
+    },
+    "size": "sum(CASE WHEN pmod(hash(invoice), 100) < 40 THEN -line_value ELSE 0 END)",
+    "keep": "pmod(hash(invoice), 100) >= 40",
+    "note": "Expected country corrected after run 1: UK sales fell 48%, other countries 18%."
+  },
+  {
+    "id": "p04",
+    "what": "25% of orders missing, spread evenly",
+    "week": "2010-07-12",
+    "expect": {
+      "driver": "orders_per_day",
+      "country": null,
+      "product": null
+    },
+    "size": "sum(CASE WHEN pmod(hash(invoice), 100) < 25 THEN -line_value ELSE 0 END)",
+    "keep": "pmod(hash(invoice), 100) >= 25"
+  },
+  {
+    "id": "p05",
+    "what": "Every order 30% smaller",
+    "week": "2011-02-14",
+    "expect": {
+      "driver": "order_value",
+      "one_large_order": false,
+      "country": null,
+      "product": null
+    },
+    "size": "sum(CASE WHEN line_type = 'sale' THEN round(line_value * 0.7, 3) - line_value ELSE 0 END)",
+    "value": "CASE WHEN line_type = 'sale' THEN line_value * 0.7 ELSE line_value END"
+  },
+  {
+    "id": "p06",
+    "what": "Half the lines missing from orders",
+    "week": "2010-05-10",
+    "expect": {
+      "driver": "order_value",
+      "country": null,
+      "product": null
+    },
+    "size": "sum(CASE WHEN line_type = 'sale' AND pmod(hash(invoice, stock_code), 100) < 50 THEN -line_value ELSE 0 END)",
+    "keep": "NOT (line_type = 'sale' AND pmod(hash(invoice, stock_code), 100) < 50)"
+  },
+  {
+    "id": "p07",
+    "what": "30% of sales lines cancelled",
+    "week": "2011-03-14",
+    "expect": {
+      "driver": "cancellations",
+      "country": null,
+      "product": null
+    },
+    "size": "sum(CASE WHEN line_type = 'sale' AND pmod(hash(invoice, stock_code), 100) < 30 THEN -line_value ELSE 0 END)",
+    "extra": {
+      "line_type": "cancellation",
+      "line_type_value": "-line_value",
+      "where": "line_type = 'sale' AND pmod(hash(invoice, stock_code), 100) < 30"
+    }
+  },
+  {
+    "id": "p08",
+    "what": "One large UK order cancelled",
+    "week": "2010-07-12",
+    "expect": {
+      "driver": "cancellations",
+      "country": "United Kingdom",
+      "one_large_order": false
+    },
+    "size": "sum(CASE WHEN invoice = '515944' THEN -line_value ELSE 0 END)",
+    "extra": {
+      "line_type": "cancellation",
+      "line_type_value": "-line_value",
+      "where": "invoice = '515944'"
+    },
+    "note": "Expected country corrected after run 1: the cancelled order was a UK order."
+  },
+  {
+    "id": "p09",
+    "what": "No sales to the Netherlands",
+    "week": "2011-08-08",
+    "expect": {
+      "country": "Netherlands",
+      "product": null
+    },
+    "size": "sum(CASE WHEN country = 'Netherlands' THEN -line_value ELSE 0 END)",
+    "keep": "country <> 'Netherlands'"
+  },
+  {
+    "id": "p10",
+    "what": "Australia's only, very large order missing",
+    "week": "2011-02-14",
+    "expect": {
+      "driver": "order_value",
+      "country": "Australia",
+      "one_large_order": true
+    },
+    "size": "sum(CASE WHEN country = 'Australia' THEN -line_value ELSE 0 END)",
+    "keep": "country <> 'Australia'"
+  },
+  {
+    "id": "p11",
+    "what": "Orders from EIRE at half value",
+    "week": "2011-10-17",
+    "expect": {
+      "driver": "order_value",
+      "country": "EIRE",
+      "product": null
+    },
+    "size": "sum(CASE WHEN country = 'EIRE' AND line_type = 'sale' THEN round(line_value * 0.5, 3) - line_value ELSE 0 END)",
+    "value": "CASE WHEN country = 'EIRE' AND line_type = 'sale' THEN line_value * 0.5 ELSE line_value END"
+  },
+  {
+    "id": "p12",
+    "what": "Best seller not sold",
+    "week": "2010-05-10",
+    "expect": {
+      "driver": "order_value",
+      "country": "United Kingdom",
+      "product": "85123A"
+    },
+    "size": "sum(CASE WHEN stock_code = '85123A' THEN -line_value ELSE 0 END)",
+    "keep": "stock_code <> '85123A'",
+    "note": "Expected country corrected after run 1: UK sales fell 2.2%, other countries 0.9%."
+  },
+  {
+    "id": "p13",
+    "what": "Cake stand not sold",
+    "week": "2011-03-14",
+    "expect": {
+      "country": null,
+      "product": "22423"
+    },
+    "size": "sum(CASE WHEN stock_code = '22423' THEN -line_value ELSE 0 END)",
+    "keep": "stock_code <> '22423'"
+  },
+  {
+    "id": "p14",
+    "what": "One very large UK order missing",
+    "week": "2010-07-12",
+    "expect": {
+      "driver": "order_value",
+      "one_large_order": true
+    },
+    "size": "sum(CASE WHEN invoice = '515944' THEN -line_value ELSE 0 END)",
+    "keep": "invoice <> '515944'"
+  },
+  {
+    "id": "p15",
+    "what": "Nothing changed",
+    "week": "2011-03-14",
+    "expect": {
+      "driver": null,
+      "one_large_order": false,
+      "country": null,
+      "product": null
+    },
+    "size": "0"
+  },
+  {
+    "id": "p16",
+    "what": "Mixed: 30% fewer orders, each 10% smaller",
+    "week": "2011-08-08",
+    "expect": {
+      "driver": "orders_per_day"
+    },
+    "size": "sum(CASE WHEN pmod(hash(invoice), 100) < 30 THEN -line_value WHEN line_type = 'sale' THEN round(line_value * 0.9, 3) - line_value ELSE 0 END)",
+    "keep": "pmod(hash(invoice), 100) >= 30",
+    "value": "CASE WHEN line_type = 'sale' THEN line_value * 0.9 ELSE line_value END"
+  },
+  {
+    "id": "p17",
+    "what": "Mixed: closed one day, remaining orders 40% smaller",
+    "week": "2010-05-10",
+    "expect": {
+      "driver": "order_value",
+      "country": null,
+      "product": null
+    },
+    "size": "sum(CASE WHEN invoice_date = '2010-05-13' THEN -line_value WHEN line_type = 'sale' THEN round(line_value * 0.6, 3) - line_value ELSE 0 END)",
+    "keep": "invoice_date <> '2010-05-13'",
+    "value": "CASE WHEN line_type = 'sale' THEN line_value * 0.6 ELSE line_value END"
+  },
+  {
+    "id": "p18",
+    "what": "A rise: every order 30% larger",
+    "week": "2011-03-14",
+    "expect": {
+      "driver": "order_value",
+      "country": null,
+      "product": null
+    },
+    "size": "sum(CASE WHEN line_type = 'sale' THEN round(line_value * 1.3, 3) - line_value ELSE 0 END)",
+    "value": "CASE WHEN line_type = 'sale' THEN line_value * 1.3 ELSE line_value END"
+  },
+  {
+    "id": "p19",
+    "what": "Half of UK orders missing, other countries unchanged",
+    "week": "2011-10-17",
+    "expect": {
+      "driver": "orders_per_day",
+      "country": "United Kingdom",
+      "product": null
+    },
+    "size": "sum(CASE WHEN country = 'United Kingdom' AND pmod(hash(invoice), 100) < 50 THEN -line_value ELSE 0 END)",
+    "keep": "NOT (country = 'United Kingdom' AND pmod(hash(invoice), 100) < 50)"
+  }
+]

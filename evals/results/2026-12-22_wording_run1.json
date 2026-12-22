@@ -1,0 +1,1113 @@
+{
+  "at": "2026-12-22T10:54:41+00:00",
+  "kind": "wording",
+  "split": "test",
+  "model": "databricks-qwen3-next-80b-a3b-instruct",
+  "drops": 49,
+  "accepted_first_time": 39,
+  "accepted_after_retry": 10,
+  "facts_only": 0,
+  "median_seconds": 2.22,
+  "p95_seconds": 4.75,
+  "tokens": 41859,
+  "results": [
+    {
+      "period": "the week of 11 January 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £10,913 (6.6%), from £164,722 in the week of 4 January 2010 to £153,809 in the week of 11 January 2010.",
+      "summary": "Net sales fell primarily due to a drop in average order value, which reduced sales by £53,930, partially offset by an increase in orders per trading day that added £43,389. Most of this was in EIRE, where net sales fell by £45,864.",
+      "ideas": [
+        "Was there a change in discounting or pricing strategy around the larger orders?",
+        "Did customer behavior or delivery issues in EIRE differ between the two weeks?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £830.05 before, £593.39 after. Effect on net sales: took away £53,930.",
+        "Orders per trading day: 33.3 orders per trading day before, 43.7 after. Effect on net sales: added £43,389.",
+        "Cancellations: £1,289 cancelled before, £1,661 after. Effect on net sales: took away £372.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in EIRE, where net sales fell by £45,864.",
+        "By product: the change was spread out. Largest moves the same way: EDWARDIAN PARASOL BLACK fell by £2,641; EDWARDIAN PARASOL RED fell by £2,445; RETRO SPOT CAKE STAND fell by £2,396.",
+        "One order matters here: the largest order was £44,052 before and £18,532 after."
+      ],
+      "seconds": 2.37,
+      "tokens": 680
+    },
+    {
+      "period": "the week of 18 January 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £10,507 (6.8%), from £153,809 in the week of 11 January 2010 to £143,302 in the week of 18 January 2010.",
+      "summary": "The largest driver of the sales drop was a decline in average order value, which reduced net sales by £9,534. Cancellations also contributed, taking away £973, with most of the overall change concentrated in the United Kingdom.",
+      "ideas": [
+        "Was there a change in pricing or discounting for high-value orders?",
+        "Did customer service or return policies change around that time?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £593.39 before, £557.01 after. Effect on net sales: took away £9,534.",
+        "Cancellations: £1,661 cancelled before, £2,633 after. Effect on net sales: took away £973.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "Orders per trading day: 43.7 orders per trading day before, 43.7 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £33,696.",
+        "By product: the change was spread out. Largest moves the same way: STRING OF 20 ROSE LIGHTS fell by £1,662; METAL MEDINA LANTERN fell by £1,594; 12 EGG HOUSE PAINTED WOOD fell by £1,305.",
+        "One order matters here: the largest order was £18,532 before and £8,951 after."
+      ],
+      "seconds": 1.96,
+      "tokens": 659
+    },
+    {
+      "period": "the week of 25 January 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £304 (0.2%), from £143,302 in the week of 18 January 2010 to £142,998 in the week of 25 January 2010.",
+      "summary": "The largest driver was a drop in average order value, which reduced net sales by £32,325, partially offset by an increase in orders per trading day that added £31,340. Most of this was in Denmark and the KENSINGTON COFFEE SET product.",
+      "ideas": [
+        "Was there a change in pricing or bundling for the KENSINGTON COFFEE SET?",
+        "Did customer behavior or shipping policies change in Denmark?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £557.01 before, £446.00 after. Effect on net sales: took away £32,325.",
+        "Orders per trading day: 43.7 orders per trading day before, 54.2 after. Effect on net sales: added £31,340.",
+        "Cancellations: £2,633 cancelled before, £1,952 after. Effect on net sales: added £681.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in Denmark, where net sales fell by £6,989.",
+        "By product: the change was concentrated in KENSINGTON COFFEE SET, where net sales fell by £6,117."
+      ],
+      "seconds": 2.12,
+      "tokens": 604
+    },
+    {
+      "period": "the week of 1 February 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £24,148 (16.9%), from £142,998 in the week of 25 January 2010 to £118,850 in the week of 1 February 2010.",
+      "summary": "Net sales fell by £24,148, mostly due to fewer orders per trading day, which reduced sales by £15,968, and a lower average order value, which took away £8,917. Most of this was in the Netherlands, where sales dropped by £18,334.",
+      "ideas": [
+        "Was there a change in marketing or website traffic leading to fewer orders?",
+        "Did pricing or product availability affect the average order value?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 54.2 orders per trading day before, 48.0 after. Effect on net sales: took away £15,968.",
+        "Average order value: average order value £446.00 before, £416.89 after. Effect on net sales: took away £8,917.",
+        "Cancellations: £1,952 cancelled before, £1,215 after. Effect on net sales: added £737.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in Netherlands, where net sales fell by £18,334.",
+        "By product: the change was spread out. Largest moves the same way: WHITE HANGING HEART T-LIGHT HOLDER fell by £1,708; SET/3 RUSSIAN DOLL STACKING TINS fell by £1,511; KENSINGTON COFFEE SET fell by £1,184."
+      ],
+      "seconds": 2.51,
+      "tokens": 656
+    },
+    {
+      "period": "the week of 22 February 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £5,788 (3.5%), from £163,415 in the week of 15 February 2010 to £157,628 in the week of 22 February 2010.",
+      "summary": "Net sales fell by £5,788, mostly due to a drop in average order value, which reduced sales by £11,844. This was partially offset by fewer cancellations and a slight increase in orders per day. Most of this was in Denmark.",
+      "ideas": [
+        "Was there a change in shipping or discount policies affecting order value?",
+        "Did a major customer or bulk order behavior change in Denmark?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £548.59 before, £510.69 after. Effect on net sales: took away £11,844.",
+        "Cancellations: £7,197 cancelled before, £2,730 after. Effect on net sales: added £4,468.",
+        "Orders per trading day: 51.8 orders per trading day before, 52.3 after. Effect on net sales: added £1,588.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in Denmark, where net sales fell by £16,179.",
+        "By product: the change was spread out. Largest moves the same way: SMALL FAIRY CAKE FRIDGE MAGNETS fell by £2,837; BLACK AND WHITE PAISLEY FLOWER MUG fell by £1,870; DOORMAT UNION JACK GUNS AND ROSES fell by £1,171.",
+        "One order matters here: the largest order was £16,973 before and £5,710 after."
+      ],
+      "seconds": 1.95,
+      "tokens": 672
+    },
+    {
+      "period": "the week of 8 March 2010",
+      "worded": true,
+      "rejected": [
+        "EIRE is not most of the change.",
+        "Germany is not most of the change."
+      ],
+      "headline": "Net sales fell by £23,790 (14.9%), from £160,000 in the week of 1 March 2010 to £136,210 in the week of 8 March 2010.",
+      "summary": "Net sales fell by £23,790, mostly due to a drop in orders per trading day, which took away £37,337; this was partially offset by a higher average order value, which added £13,659. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in website traffic or marketing reach during that week?",
+        "Did any operational issue affect order placement or customer checkout?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 64.2 orders per trading day before, 50.0 after. Effect on net sales: took away £37,337.",
+        "Average order value: average order value £420.31 before, £460.48 after. Effect on net sales: added £13,659.",
+        "Cancellations: £1,822 cancelled before, £1,933 after. Effect on net sales: took away £112.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £20,185; EIRE fell by £10,005; Germany fell by £2,979.",
+        "By product: the change was spread out. Largest moves the same way: CHOCOLATE THIS WAY METAL SIGN fell by £1,284; PINK PAISLEY QUILT fell by £1,168; COOK WITH WINE METAL SIGN fell by £1,135."
+      ],
+      "seconds": 4.75,
+      "tokens": 1500
+    },
+    {
+      "period": "the week of 29 March 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £15,065 (8.9%), from £169,309 in the week of 22 March 2010 to £154,244 in the week of 29 March 2010.",
+      "summary": "Net sales fell by £15,065 mainly due to fewer trading days, which reduced sales by £66,330. This was partially offset by more orders per day and higher average order values, which added £27,603 and £22,852 respectively.",
+      "ideas": [
+        "Was there a holiday or closure affecting trading days in the later week?",
+        "Did any changes in pricing or product availability influence average order value?"
+      ],
+      "facts": [
+        "Largest driver. Number of trading days: 6 trading days before, 4 after. Effect on net sales: took away £66,330.",
+        "Orders per trading day: 64.8 orders per trading day before, 76.8 after. Effect on net sales: added £27,603.",
+        "Average order value: average order value £441.27 before, £507.43 after. Effect on net sales: added £22,852.",
+        "Cancellations: £2,346 cancelled before, £1,536 after. Effect on net sales: added £810.",
+        "By country: the change was spread out. Largest moves the same way: Netherlands fell by £6,322; EIRE fell by £2,316; Germany fell by £2,306.",
+        "By product: the change was spread out. Largest moves the same way: PACK OF 12 PINK PAISLEY TISSUES fell by £3,003; PACK OF 12 SUKI TISSUES fell by £2,996; PACK OF 12 WOODLAND TISSUES fell by £2,678."
+      ],
+      "seconds": 2.27,
+      "tokens": 686
+    },
+    {
+      "period": "the week of 5 April 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £18,263 (11.8%), from £154,244 in the week of 29 March 2010 to £135,981 in the week of 5 April 2010.",
+      "summary": "Net sales fell by £18,263, mostly due to fewer orders per trading day, which took away £38,963, partially offset by an extra trading day that added £32,635. Average order value also declined, reducing sales by £12,332.",
+      "ideas": [
+        "Was there a change in marketing or website traffic affecting order frequency?",
+        "Did the largest order being much smaller after affect overall sales patterns?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 76.8 orders per trading day before, 58.8 after. Effect on net sales: took away £38,963.",
+        "Number of trading days: 4 trading days before, 5 after. Effect on net sales: added £32,635.",
+        "Average order value: average order value £507.43 before, £466.39 after. Effect on net sales: took away £12,332.",
+        "Cancellations: £1,536 cancelled before, £1,139 after. Effect on net sales: added £397.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £27,818.",
+        "By product: the change was spread out. Largest moves the same way: VINTAGE UNION JACK MEMOBOARD fell by £2,331; LARGE RED SPOT WINDMILL fell by £1,456; TEA TIME PARTY BUNTING fell by £1,426.",
+        "One order matters here: the largest order was £22,854 before and £4,614 after."
+      ],
+      "seconds": 4.83,
+      "tokens": 683
+    },
+    {
+      "period": "the week of 10 May 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £10,583 (6.8%), from £156,215 in the week of 3 May 2010 to £145,632 in the week of 10 May 2010.",
+      "summary": "Net sales fell by £10,583, mostly due to fewer orders per trading day and higher cancellations, partially offset by an extra trading day. Most of this was in the Netherlands.",
+      "ideas": [
+        "Was there a change in cancellation policy or customer service response time?",
+        "Did the largest order size change due to a shift in customer type or bulk purchasing?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 68.4 orders per trading day before, 60.5 after. Effect on net sales: took away £20,146.",
+        "Number of trading days: 5 trading days before, 6 after. Effect on net sales: added £29,928.",
+        "Cancellations: £3,830 cancelled before, £22,694 after. Effect on net sales: took away £18,864.",
+        "Average order value: average order value £467.97 before, £463.71 after. Effect on net sales: took away £1,501.",
+        "By country: the change was concentrated in Netherlands, where net sales fell by £15,736.",
+        "By product: the change was spread out. Largest moves the same way: REGENCY CAKESTAND 3 TIER fell by £2,211; WILLOW BRANCH LIGHTS. fell by £1,897; LARGE RED SPOT WINDMILL fell by £1,731.",
+        "One order matters here: the largest order was £12,569 before and £5,107 after."
+      ],
+      "seconds": 2.1,
+      "tokens": 667
+    },
+    {
+      "period": "the week of 17 May 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £2,187 (1.5%), from £145,632 in the week of 10 May 2010 to £143,445 in the week of 17 May 2010.",
+      "summary": "The largest driver of the sales decline was a drop in orders per trading day, which reduced sales by £10,806. This was partially offset by a sharp decrease in cancellations, which added £18,080 to sales, while the average order value also fell, reducing sales by £9,460.",
+      "ideas": [
+        "Was there a change in website traffic or checkout process around the earlier week?",
+        "Did customer service or return policies change between the two weeks?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 60.5 orders per trading day before, 56.5 after. Effect on net sales: took away £10,806.",
+        "Cancellations: £22,694 cancelled before, £4,614 after. Effect on net sales: added £18,080.",
+        "Average order value: average order value £463.71 before, £436.75 after. Effect on net sales: took away £9,460.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in Sweden, where net sales fell by £3,557.",
+        "By product: the change was concentrated in FLAG OF ST GEORGE CAR FLAG, where net sales fell by £1,145."
+      ],
+      "seconds": 2.13,
+      "tokens": 618
+    },
+    {
+      "period": "the week of 31 May 2010",
+      "worded": true,
+      "rejected": [
+        "These numbers are not in the facts: 47,956."
+      ],
+      "headline": "Net sales fell by £43,424 (29.2%), from £148,863 in the week of 24 May 2010 to £105,439 in the week of 31 May 2010.",
+      "summary": "Net sales fell by £43,424, mostly due to fewer orders per trading day, which took away £24,393, and fewer trading days, which took away £23,563. This was partially offset by fewer cancellations, which added £4,829. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in store operating hours or holidays affecting trading days?",
+        "Did anything impact order volume per day, such as website issues or marketing changes?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 66.7 orders per trading day before, 55.2 after. Effect on net sales: took away £24,393.",
+        "Number of trading days: 6 trading days before, 5 after. Effect on net sales: took away £23,563.",
+        "Cancellations: £6,001 cancelled before, £1,172 after. Effect on net sales: added £4,829.",
+        "Average order value: average order value £387.16 before, £386.27 after. Effect on net sales: took away £298.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £43,341.",
+        "By product: the change was spread out. Largest moves the same way: SET OF 4 NEW ENGLAND PLACEMATS fell by £2,006; PARTY BUNTING fell by £1,614; DAIRY MAID  PUDDING BOWL fell by £1,485."
+      ],
+      "seconds": 4.66,
+      "tokens": 1487
+    },
+    {
+      "period": "the week of 14 June 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £67,506 (33.5%), from £201,657 in the week of 7 June 2010 to £134,150 in the week of 14 June 2010.",
+      "summary": "Net sales fell by £67,506, mostly due to fewer orders per trading day, which reduced sales by £53,546, and a lower average order value, which took away £20,721. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in website traffic or customer acquisition in the earlier week?",
+        "Did any changes occur in pricing or product availability around that time?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 76.7 orders per trading day before, 56.0 after. Effect on net sales: took away £53,546.",
+        "Average order value: average order value £457.15 before, £404.82 after. Effect on net sales: took away £20,721.",
+        "Cancellations: £8,631 cancelled before, £1,870 after. Effect on net sales: added £6,761.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £80,187.",
+        "By product: the change was spread out. Largest moves the same way: PINK PAPER PARASOL fell by £8,824; WHITE HANGING HEART T-LIGHT HOLDER fell by £2,616; PARTY BUNTING fell by £2,494."
+      ],
+      "seconds": 2.24,
+      "tokens": 645
+    },
+    {
+      "period": "the week of 5 July 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £20,223 (12.2%), from £165,803 in the week of 28 June 2010 to £145,580 in the week of 5 July 2010.",
+      "summary": "Net sales fell by £20,223, mostly due to a drop in average order value, which took away £18,777, and fewer orders per trading day, which took away £8,742. This was partially offset by lower cancellations, which added £7,297. Most of this was in the Netherlands.",
+      "ideas": [
+        "Was there a change in pricing or discounts during the week?",
+        "Did shipping or delivery issues affect customer behavior?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £486.71 before, £434.05 after. Effect on net sales: took away £18,777.",
+        "Orders per trading day: 61.0 orders per trading day before, 57.8 after. Effect on net sales: took away £8,742.",
+        "Cancellations: £12,332 cancelled before, £5,035 after. Effect on net sales: added £7,297.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in Netherlands, where net sales fell by £14,718.",
+        "By product: the change was spread out. Largest moves the same way: REGENCY CAKESTAND 3 TIER fell by £2,792; WHITE HANGING HEART T-LIGHT HOLDER fell by £1,262; RED RETROSPOT JUMBO BAG fell by £1,110."
+      ],
+      "seconds": 2.09,
+      "tokens": 662
+    },
+    {
+      "period": "the week of 19 July 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £10,487 (6.9%), from £152,319 in the week of 12 July 2010 to £141,833 in the week of 19 July 2010.",
+      "summary": "Net sales fell primarily due to a drop in average order value, which reduced sales by £10,776. Cancellations improved slightly, adding £1,585, while fewer orders per day took away £1,295. Most of this was in EIRE.",
+      "ideas": [
+        "Was there a change in pricing or discounting around the time of the sales drop?",
+        "Did the largest order in the earlier week represent an unusual one-time purchase?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £447.41 before, £416.49 after. Effect on net sales: took away £10,776.",
+        "Cancellations: £4,275 cancelled before, £2,691 after. Effect on net sales: added £1,585.",
+        "Orders per trading day: 58.3 orders per trading day before, 57.8 after. Effect on net sales: took away £1,295.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in EIRE, where net sales fell by £5,661.",
+        "By product: the change was spread out. Largest moves the same way: WOOD BLACK BOARD ANT WHITE FINISH fell by £1,855; DOORMAT UNION FLAG fell by £1,632; DOORMAT FAIRY CAKE fell by £1,503.",
+        "One order matters here: the largest order was £22,863 before and £8,328 after."
+      ],
+      "seconds": 2.06,
+      "tokens": 674
+    },
+    {
+      "period": "the week of 2 August 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £28,455 (18.9%), from £150,210 in the week of 26 July 2010 to £121,755 in the week of 2 August 2010.",
+      "summary": "Net sales fell by £28,455, mostly due to a drop in average order value, which took away £16,235, and fewer orders per trading day, which took away £13,206. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in pricing or discounts during the later week?",
+        "Did the largest order in the earlier week represent an unusual transaction that might not repeat?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £450.81 before, £401.40 after. Effect on net sales: took away £16,235.",
+        "Orders per trading day: 57.3 orders per trading day before, 52.2 after. Effect on net sales: took away £13,206.",
+        "Cancellations: £4,868 cancelled before, £3,882 after. Effect on net sales: added £986.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £26,125; France fell by £2,745; Spain fell by £1,024.",
+        "By product: the change was spread out. Largest moves the same way: REGENCY CAKESTAND 3 TIER fell by £3,076; DOORMAT UNION FLAG fell by £1,647; DOORMAT ENGLISH ROSE fell by £1,487.",
+        "One order matters here: the largest order was £21,984 before and £5,737 after."
+      ],
+      "seconds": 2.53,
+      "tokens": 695
+    },
+    {
+      "period": "the week of 16 August 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £4,623 (2.7%), from £170,242 in the week of 9 August 2010 to £165,619 in the week of 16 August 2010.",
+      "summary": "Net sales fell primarily due to a drop in average order value, which reduced sales by £9,314. This was partially offset by more orders per day and fewer cancellations, adding £2,559 and £2,132 respectively.",
+      "ideas": [
+        "Was there a change in pricing or discounting around the time of the sales drop?",
+        "Did customer service or delivery policies in France change between the two weeks?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £526.01 before, £497.99 after. Effect on net sales: took away £9,314.",
+        "Orders per trading day: 55.0 orders per trading day before, 55.8 after. Effect on net sales: added £2,559.",
+        "Cancellations: £3,340 cancelled before, £1,208 after. Effect on net sales: added £2,132.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in France, where net sales fell by £12,884.",
+        "By product: the change was spread out. Largest moves the same way: SET OF 3 BLUE STRIPE BASKET fell by £2,243; JUMBO BAG STRAWBERRY fell by £1,682; CHARLOTTE BAG SUKI DESIGN fell by £1,656.",
+        "One order matters here: the largest order was £16,483 before and £12,514 after."
+      ],
+      "seconds": 1.88,
+      "tokens": 672
+    },
+    {
+      "period": "the week of 30 August 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £3,578 (2.5%), from £141,085 in the week of 23 August 2010 to £137,508 in the week of 30 August 2010.",
+      "summary": "Net sales fell by £3,578, mostly due to one fewer trading day, which took away £25,906. This was partially offset by higher average order value, which added £18,043, and other smaller positive effects. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a holiday or closure affecting trading days in the later week?",
+        "Did pricing or product bundling change to increase average order value?"
+      ],
+      "facts": [
+        "Largest driver. Number of trading days: 6 trading days before, 5 after. Effect on net sales: took away £25,906.",
+        "Average order value: average order value £433.61 before, £492.31 after. Effect on net sales: added £18,043.",
+        "Orders per trading day: 55.5 orders per trading day before, 56.8 after. Effect on net sales: added £3,290.",
+        "Cancellations: £3,305 cancelled before, £2,309 after. Effect on net sales: added £996.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £16,912.",
+        "By product: the change was spread out. Largest moves the same way: CAKE STAND LOVEBIRD 2 TIER PINK fell by £1,193; EDWARDIAN PARASOL BLACK fell by £897; HOME SWEET HOME METAL SIGN fell by £862."
+      ],
+      "seconds": 2.03,
+      "tokens": 653
+    },
+    {
+      "period": "the week of 6 September 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £9,680 (7.0%), from £137,508 in the week of 30 August 2010 to £127,828 in the week of 6 September 2010.",
+      "summary": "Net sales fell by £9,680, mostly due to a drop in average order value, which took away £20,975, partially offset by an extra trading day that added £24,565. Most of this was in the Netherlands, where sales fell by £9,612.",
+      "ideas": [
+        "Was there a change in pricing or bundling strategies around the time of the sales drop?",
+        "Did customer service or delivery policies change in the Netherlands during that period?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £492.31 before, £421.34 after. Effect on net sales: took away £20,975.",
+        "Number of trading days: 5 trading days before, 6 after. Effect on net sales: added £24,565.",
+        "Orders per trading day: 56.8 orders per trading day before, 51.3 after. Effect on net sales: took away £13,634.",
+        "Cancellations: £2,309 cancelled before, £1,944 after. Effect on net sales: added £365.",
+        "By country: the change was concentrated in Netherlands, where net sales fell by £9,612.",
+        "By product: the change was spread out. Largest moves the same way: ROTATING SILVER ANGELS T-LIGHT HLDR fell by £2,925; BROCADE RING PURSE fell by £1,866; REGENCY CAKESTAND 3 TIER fell by £1,558."
+      ],
+      "seconds": 2.12,
+      "tokens": 664
+    },
+    {
+      "period": "the week of 4 October 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £32,685 (11.4%), from £287,114 in the week of 27 September 2010 to £254,429 in the week of 4 October 2010.",
+      "summary": "Net sales fell by £32,685, mostly due to a drop in average order value, which took away £35,453. This was partially offset by fewer cancellations, which added £16,002, and a decline in orders per trading day, which took away £13,234.",
+      "ideas": [
+        "Was there a change in pricing or discounting around the time of the sales drop?",
+        "Did the largest order in the earlier week represent an unusual transaction that might not repeat?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £563.13 before, £496.44 after. Effect on net sales: took away £35,453.",
+        "Cancellations: £19,227 cancelled before, £3,225 after. Effect on net sales: added £16,002.",
+        "Orders per trading day: 90.7 orders per trading day before, 86.5 after. Effect on net sales: took away £13,234.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £26,858; EIRE fell by £17,555; Spain fell by £3,255.",
+        "By product: the change was spread out. Largest moves the same way: VINTAGE UNION JACK CUSHION COVER fell by £4,425; VINTAGE UNION JACK DOORSTOP fell by £3,951; VINTAGE UNION JACK BUNTING fell by £3,874.",
+        "One order matters here: the largest order was £33,168 before and £6,082 after."
+      ],
+      "seconds": 2.12,
+      "tokens": 722
+    },
+    {
+      "period": "the week of 18 October 2010",
+      "worded": true,
+      "rejected": [
+        "Netherlands is not most of the change.",
+        "Spain is not most of the change."
+      ],
+      "headline": "Net sales fell by £72,759 (23.8%), from £305,222 in the week of 11 October 2010 to £232,464 in the week of 18 October 2010.",
+      "summary": "Net sales fell by £72,759, mostly due to a drop in average order value, which accounted for £61,325 of the decline. Orders per trading day and cancellations also contributed, taking away £5,918 and £5,515 respectively. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in pricing or discounting around that time?",
+        "Did any issues with checkout or payment processing occur?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £550.38 before, £439.73 after. Effect on net sales: took away £61,325.",
+        "Orders per trading day: 93.3 orders per trading day before, 91.3 after. Effect on net sales: took away £5,918.",
+        "Cancellations: £2,993 cancelled before, £8,508 after. Effect on net sales: took away £5,515.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £45,770; Netherlands fell by £11,202; Spain fell by £6,445.",
+        "By product: the change was spread out. Largest moves the same way: MIRROR, ARCHED GEORGIAN fell by £3,884; KEY CABINET MA CAMPAGNE fell by £2,885; WOOD BLACK BOARD ANT WHITE FINISH fell by £2,069."
+      ],
+      "seconds": 4.06,
+      "tokens": 1521
+    },
+    {
+      "period": "the week of 15 November 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £16,662 (4.6%), from £359,406 in the week of 8 November 2010 to £342,744 in the week of 15 November 2010.",
+      "summary": "Net sales fell by £16,662, mostly due to fewer orders per trading day, which took away £13,301, and a lower average order value, which took away £9,240. This was offset somewhat by fewer cancellations, which added £5,878. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in website traffic or customer acquisition in the earlier week?",
+        "Did any product promotions or displays change between the two weeks?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 109.5 orders per trading day before, 105.5 after. Effect on net sales: took away £13,301.",
+        "Average order value: average order value £561.35 before, £547.02 after. Effect on net sales: took away £9,240.",
+        "Cancellations: £9,400 cancelled before, £3,522 after. Effect on net sales: added £5,878.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £42,916.",
+        "By product: the change was spread out. Largest moves the same way: ASSORTED COLOUR BIRD ORNAMENT fell by £6,130; VINTAGE UNION JACK MEMOBOARD fell by £2,982; BLACK RECORD COVER FRAME fell by £2,496."
+      ],
+      "seconds": 2.34,
+      "tokens": 661
+    },
+    {
+      "period": "the week of 22 November 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £56,465 (16.5%), from £342,744 in the week of 15 November 2010 to £286,279 in the week of 22 November 2010.",
+      "summary": "Net sales fell by £56,465, mostly due to a drop in average order value, which took away £73,116; this was partially offset by an increase in orders per trading day, which added £22,957, and higher cancellations, which took away £6,306.",
+      "ideas": [
+        "Was there a change in pricing or discounting around the time of the sales drop?",
+        "Did the largest order in the earlier week represent an unusual transaction that might not repeat?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £547.02 before, £435.45 after. Effect on net sales: took away £73,116.",
+        "Orders per trading day: 105.5 orders per trading day before, 113.3 after. Effect on net sales: added £22,957.",
+        "Cancellations: £3,522 cancelled before, £9,828 after. Effect on net sales: took away £6,306.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £22,466; EIRE fell by £11,865; Switzerland fell by £10,753.",
+        "By product: the change was spread out. Largest moves the same way: PAPER CHAIN KIT 50'S CHRISTMAS fell by £3,288; ROTATING SILVER ANGELS T-LIGHT HLDR fell by £2,305; 3 HEARTS HANGING DECORATION RUSTIC fell by £2,082.",
+        "One order matters here: the largest order was £49,845 before and £15,070 after."
+      ],
+      "seconds": 2.13,
+      "tokens": 737
+    },
+    {
+      "period": "the week of 6 December 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £12,959 (4.2%), from £309,029 in the week of 29 November 2010 to £296,070 in the week of 6 December 2010.",
+      "summary": "Net sales fell primarily due to fewer orders per trading day, which reduced sales by £66,370; this was partially offset by higher average order value, which added £50,257, and lower cancellations, which added £3,154. Most of this was in Australia, where net sales fell by £16,654.",
+      "ideas": [
+        "Was there a change in website traffic or customer acquisition in the earlier week?",
+        "Did any product promotions or inventory issues affect the top declining items?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 108.7 orders per trading day before, 87.7 after. Effect on net sales: took away £66,370.",
+        "Average order value: average order value £486.50 before, £572.40 after. Effect on net sales: added £50,257.",
+        "Cancellations: £8,166 cancelled before, £5,012 after. Effect on net sales: added £3,154.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in Australia, where net sales fell by £16,654.",
+        "By product: the change was spread out. Largest moves the same way: HAND WARMER OWL DESIGN fell by £2,004; RED WOOLLY HOTTIE WHITE HEART. fell by £1,994; CHILLI LIGHTS fell by £1,991."
+      ],
+      "seconds": 2.19,
+      "tokens": 664
+    },
+    {
+      "period": "the week of 13 December 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £93,886 (31.7%), from £296,070 in the week of 6 December 2010 to £202,184 in the week of 13 December 2010.",
+      "summary": "Net sales fell by £93,886, mostly due to a drop in average order value, which took away £48,615, and fewer orders per trading day, which took away £43,851. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in pricing or product availability in the later week?",
+        "Did customer traffic or marketing efforts differ between the two weeks?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £572.40 before, £471.98 after. Effect on net sales: took away £48,615.",
+        "Orders per trading day: 87.7 orders per trading day before, 73.7 after. Effect on net sales: took away £43,851.",
+        "Cancellations: £5,012 cancelled before, £6,433 after. Effect on net sales: took away £1,420.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £83,430; Japan fell by £7,385; France fell by £3,522.",
+        "By product: the change was spread out. Largest moves the same way: VINTAGE UNION JACK MEMOBOARD fell by £6,303; REGENCY CAKESTAND 3 TIER fell by £5,412; WOOD BLACK BOARD ANT WHITE FINISH fell by £4,992.",
+        "Between the same periods one year earlier, net sales rose by 10.6%."
+      ],
+      "seconds": 2.22,
+      "tokens": 692
+    },
+    {
+      "period": "the week of 17 January 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £54,473 (29.5%), from £184,964 in the week of 10 January 2011 to £130,491 in the week of 17 January 2011.",
+      "summary": "Net sales fell by £54,473, mostly due to a £76,497 drop from increased cancellations, partially offset by a £45,646 gain from higher average order value. Fewer orders per trading day also reduced sales by £23,623.",
+      "ideas": [
+        "Were there changes in the cancellation policy or customer service response times?",
+        "Did pricing or product bundling change to increase the average order value?"
+      ],
+      "facts": [
+        "Largest driver. Cancellations: £2,344 cancelled before, £78,841 after. Effect on net sales: took away £76,497.",
+        "Average order value: average order value £726.00 before, £914.11 after. Effect on net sales: added £45,646.",
+        "Orders per trading day: 43.0 orders per trading day before, 38.2 after. Effect on net sales: took away £23,623.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £42,379; EIRE fell by £13,587; Spain fell by £5,468.",
+        "By product: the change was spread out. Largest moves the same way: WHITE HANGING HEART T-LIGHT HOLDER fell by £7,497; FAIRY CAKE FLANNEL ASSORTED COLOUR fell by £6,585; DOORMAT FAIRY CAKE fell by £4,451.",
+        "Between the same periods one year earlier, net sales fell by 6.8%."
+      ],
+      "seconds": 2.05,
+      "tokens": 704
+    },
+    {
+      "period": "the week of 24 January 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £13,790 (10.6%), from £130,491 in the week of 17 January 2011 to £116,701 in the week of 24 January 2011.",
+      "summary": "Net sales fell primarily due to a sharp drop in average order value, which reduced sales by £126,387. This was partially offset by fewer cancellations and more orders per trading day, which added £74,540 and £38,057 respectively.",
+      "ideas": [
+        "Was there a change in how large orders were processed or approved?",
+        "Did customer behavior or website functionality change around the time of the largest order?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £914.11 before, £417.25 after. Effect on net sales: took away £126,387.",
+        "Cancellations: £78,841 cancelled before, £4,301 after. Effect on net sales: added £74,540.",
+        "Orders per trading day: 38.2 orders per trading day before, 48.3 after. Effect on net sales: added £38,057.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in Netherlands, where net sales fell by £16,088.",
+        "By product: the change was spread out. Largest moves the same way: SPACEBOY LUNCH BOX fell by £812; CHEST NATURAL WOOD 20 DRAWERS fell by £770; SET 2 TEA TOWELS I LOVE LONDON fell by £686.",
+        "One order matters here: the largest order was £77,184 before and £2,939 after.",
+        "Between the same periods one year earlier, net sales fell by 0.2%."
+      ],
+      "seconds": 2.09,
+      "tokens": 697
+    },
+    {
+      "period": "the week of 7 February 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £18,776 (15.8%), from £119,043 in the week of 31 January 2011 to £100,267 in the week of 7 February 2011.",
+      "summary": "Net sales fell by £18,776, mostly due to fewer orders per trading day, which reduced sales by £31,906; this was partially offset by higher average order value, which added £14,125. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in website traffic or customer acquisition in the earlier week?",
+        "Did any major product promotions or stock issues affect the top declining items?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 49.2 orders per trading day before, 37.0 after. Effect on net sales: took away £31,906.",
+        "Average order value: average order value £411.36 before, £466.53 after. Effect on net sales: added £14,125.",
+        "Cancellations: £2,308 cancelled before, £3,304 after. Effect on net sales: took away £995.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £17,867.",
+        "By product: the change was spread out. Largest moves the same way: BLACK RECORD COVER FRAME fell by £2,013; 3 HOOK PHOTO SHELF ANTIQUE WHITE fell by £1,392; JUMBO BAG RED RETROSPOT fell by £1,216.",
+        "Between the same periods one year earlier, net sales fell by 28.1%."
+      ],
+      "seconds": 1.99,
+      "tokens": 670
+    },
+    {
+      "period": "the week of 28 February 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £15,775 (11.1%), from £141,993 in the week of 21 February 2011 to £126,218 in the week of 28 February 2011.",
+      "summary": "Net sales fell by £15,775, mostly due to a drop in average order value, which took away £14,791. Orders per trading day also declined slightly, reducing sales by £2,858, though cancellations decreased and added back £1,874. Most of this was in the Netherlands.",
+      "ideas": [
+        "Was there a change in pricing or discounting around the time of the sales drop?",
+        "Did shipping or delivery issues affect the Netherlands more than other countries?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £502.55 before, £450.84 after. Effect on net sales: took away £14,791.",
+        "Orders per trading day: 48.2 orders per trading day before, 47.2 after. Effect on net sales: took away £2,858.",
+        "Cancellations: £3,244 cancelled before, £1,370 after. Effect on net sales: added £1,874.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in Netherlands, where net sales fell by £21,491.",
+        "By product: the change was spread out. Largest moves the same way: EMPIRE DESIGN ROSETTE fell by £3,168; ASSORTED COLOUR MINI CASES fell by £1,464; PINK 3 PIECE POLKADOT CUTLERY SET fell by £727.",
+        "Between the same periods one year earlier, net sales rose by 1.5%."
+      ],
+      "seconds": 3.87,
+      "tokens": 685
+    },
+    {
+      "period": "the week of 4 April 2011",
+      "worded": true,
+      "rejected": [
+        "Netherlands is not most of the change.",
+        "France is not most of the change."
+      ],
+      "headline": "Net sales fell by £62,110 (34.3%), from £181,184 in the week of 28 March 2011 to £119,074 in the week of 4 April 2011.",
+      "summary": "Net sales fell by £62,110, mostly due to a drop in average order value, which took away £44,535, and fewer orders per trading day, which took away £19,198. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in pricing or product availability around that time?",
+        "Did customer traffic or marketing efforts shift between the two weeks?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £525.50 before, £392.39 after. Effect on net sales: took away £44,535.",
+        "Orders per trading day: 59.2 orders per trading day before, 52.2 after. Effect on net sales: took away £19,198.",
+        "Cancellations: £5,367 cancelled before, £3,744 after. Effect on net sales: added £1,623.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £45,738; Netherlands fell by £17,770; France fell by £6,179.",
+        "By product: the change was spread out. Largest moves the same way: VINTAGE UNION JACK BUNTING fell by £2,127; ROUND SNACK BOXES SET OF 4 FRUITS fell by £1,887; JUMBO BAG STRAWBERRY fell by £1,341.",
+        "Between the same periods one year earlier, net sales fell by 11.8%."
+      ],
+      "seconds": 5.15,
+      "tokens": 1539
+    },
+    {
+      "period": "the week of 18 April 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £30,201 (21.0%), from £144,138 in the week of 11 April 2011 to £113,937 in the week of 18 April 2011.",
+      "summary": "Net sales fell by £30,201, mostly due to fewer trading days, which took away £57,637. This was partially offset by higher average order value and more orders per trading day, which added £37,563 and £12,417 respectively, while cancellations increased and took away £22,544.",
+      "ideas": [
+        "Was there a holiday or closure affecting trading days in the later week?",
+        "Did a change in return or cancellation policy lead to higher cancellations?"
+      ],
+      "facts": [
+        "Largest driver. Number of trading days: 6 trading days before, 4 after. Effect on net sales: took away £57,637.",
+        "Average order value: average order value £397.86 before, £518.19 after. Effect on net sales: added £37,563.",
+        "Cancellations: £1,875 cancelled before, £24,420 after. Effect on net sales: took away £22,544.",
+        "Orders per trading day: 61.2 orders per trading day before, 66.8 after. Effect on net sales: added £12,417.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £27,948; Hong Kong fell by £1,540; Portugal fell by £1,206.",
+        "By product: the change was spread out. Largest moves the same way: TEA TIME PARTY BUNTING fell by £3,332; REGENCY CAKESTAND 3 TIER fell by £1,650; PAPER CHAIN KIT EMPIRE fell by £1,464.",
+        "Between the same periods one year earlier, net sales rose by 18.0%."
+      ],
+      "seconds": 2.26,
+      "tokens": 723
+    },
+    {
+      "period": "the week of 25 April 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £32,489 (28.5%), from £113,937 in the week of 18 April 2011 to £81,448 in the week of 25 April 2011.",
+      "summary": "Net sales fell by £32,489, mostly due to a drop in average order value, which took away £29,923, and fewer orders per trading day, which took away £25,042. This was partially offset by a £22,475 reduction in cancellations.",
+      "ideas": [
+        "Was there a change in pricing or product availability that affected average order value?",
+        "Did anything affect customer behavior around order placement or cancellation?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £518.19 before, £393.36 after. Effect on net sales: took away £29,923.",
+        "Orders per trading day: 66.8 orders per trading day before, 53.0 after. Effect on net sales: took away £25,042.",
+        "Cancellations: £24,420 cancelled before, £1,944 after. Effect on net sales: added £22,475.",
+        "Number of trading days: 4 trading days before, 4 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £26,653; Japan fell by £3,035; Switzerland fell by £804.",
+        "By product: the change was spread out. Largest moves the same way: TEA TIME TEA TOWELS fell by £2,730; PARTY BUNTING fell by £2,059; LONDON BUS COFFEE MUG fell by £868.",
+        "One order matters here: the largest order was £21,536 before and £4,391 after.",
+        "Between the same periods one year earlier, net sales rose by 13.1%."
+      ],
+      "seconds": 2.15,
+      "tokens": 720
+    },
+    {
+      "period": "the week of 23 May 2011",
+      "worded": true,
+      "rejected": [
+        "Australia is not most of the change.",
+        "EIRE is not most of the change.",
+        "PICNIC BASKET WICKER LARGE is not most of the change."
+      ],
+      "headline": "Net sales fell by £50,283 (24.2%), from £207,943 in the week of 16 May 2011 to £157,660 in the week of 23 May 2011.",
+      "summary": "Net sales fell by £50,283, mostly due to a drop in orders per trading day, which accounted for £46,175 of the decline, with a smaller contribution from a lower average order value of £4,713. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in website traffic or customer acquisition in the later week?",
+        "Did any operational issues affect order processing or checkout experience?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 75.0 orders per trading day before, 58.3 after. Effect on net sales: took away £46,175.",
+        "Average order value: average order value £467.45 before, £455.61 after. Effect on net sales: took away £4,713.",
+        "Cancellations: £2,409 cancelled before, £1,804 after. Effect on net sales: added £605.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £39,178; Australia fell by £12,219; EIRE fell by £7,253.",
+        "By product: the change was spread out. Largest moves the same way: PICNIC BASKET WICKER LARGE fell by £2,020; DOORMAT KEEP CALM AND COME IN fell by £1,833; REGENCY CAKESTAND 3 TIER fell by £1,555.",
+        "Between the same periods one year earlier, net sales rose by 3.8%."
+      ],
+      "seconds": 4.1,
+      "tokens": 1599
+    },
+    {
+      "period": "the week of 13 June 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £29,660 (14.0%), from £211,930 in the week of 6 June 2011 to £182,271 in the week of 13 June 2011.",
+      "summary": "Net sales fell by £29,660, mostly due to fewer orders per trading day and a lower average order value. Most of this was in the United Kingdom and driven by the PICNIC BASKET WICKER SMALL.",
+      "ideas": [
+        "Was there a change in marketing or inventory for the PICNIC BASKET WICKER SMALL?",
+        "Did customer service or delivery issues affect orders in the United Kingdom?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 67.7 orders per trading day before, 61.7 after. Effect on net sales: took away £18,589.",
+        "Average order value: average order value £528.27 before, £504.25 after. Effect on net sales: took away £9,317.",
+        "Cancellations: £2,548 cancelled before, £4,301 after. Effect on net sales: took away £1,753.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £56,623.",
+        "By product: the change was concentrated in PICNIC BASKET WICKER SMALL, where net sales fell by £39,919.",
+        "One order matters here: the largest order was £38,970 before and £22,776 after.",
+        "Between the same periods one year earlier, net sales fell by 33.5%."
+      ],
+      "seconds": 1.95,
+      "tokens": 656
+    },
+    {
+      "period": "the week of 20 June 2011",
+      "worded": true,
+      "rejected": [
+        "United Kingdom is not most of the change.",
+        "Australia is not most of the change."
+      ],
+      "headline": "Net sales fell by £59,093 (32.4%), from £182,271 in the week of 13 June 2011 to £123,178 in the week of 20 June 2011.",
+      "summary": "Net sales fell by £59,093, mostly due to a drop in average order value, which took away £43,249, and fewer orders per trading day, which took away £15,880. Most of this was spread out across countries and products.",
+      "ideas": [
+        "Was there a change in pricing or product availability in the later week?",
+        "Did customer traffic or marketing efforts differ between the two weeks?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £504.25 before, £381.57 after. Effect on net sales: took away £43,249.",
+        "Orders per trading day: 61.7 orders per trading day before, 55.7 after. Effect on net sales: took away £15,880.",
+        "Cancellations: £4,301 cancelled before, £4,265 after. Effect on net sales: added £36.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £29,094; Australia fell by £23,427; EIRE fell by £5,366.",
+        "By product: the change was spread out. Largest moves the same way: SET 3 WICKER OVAL BASKETS W LIDS fell by £2,496; BLACK RECORD COVER FRAME fell by £2,488; LARGE ZINC HEART WALL ORGANISER fell by £2,399.",
+        "Between the same periods one year earlier, net sales fell by 11.0%."
+      ],
+      "seconds": 4.08,
+      "tokens": 1535
+    },
+    {
+      "period": "the week of 11 July 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £37,260 (22.2%), from £167,877 in the week of 4 July 2011 to £130,617 in the week of 11 July 2011.",
+      "summary": "Net sales fell by £37,260, mostly due to a drop in average order value, which took away £22,889, and fewer orders per trading day, which took away £14,607. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in pricing or product availability in the United Kingdom?",
+        "Did any major products have changes in stock or display positioning?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £476.54 before, £409.35 after. Effect on net sales: took away £22,889.",
+        "Orders per trading day: 59.5 orders per trading day before, 54.0 after. Effect on net sales: took away £14,607.",
+        "Cancellations: £2,247 cancelled before, £2,012 after. Effect on net sales: added £235.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £38,847.",
+        "By product: the change was spread out. Largest moves the same way: PARTY BUNTING fell by £3,001; PICNIC BASKET WICKER LARGE fell by £2,745; DOORMAT BLACK FLOCK fell by £2,449.",
+        "Between the same periods one year earlier, net sales rose by 4.6%."
+      ],
+      "seconds": 1.94,
+      "tokens": 657
+    },
+    {
+      "period": "the week of 25 July 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £5,675 (3.1%), from £182,809 in the week of 18 July 2011 to £177,134 in the week of 25 July 2011.",
+      "summary": "Net sales fell by £5,675, mostly due to a drop in orders per trading day, which took away £6,301; this was partially offset by fewer cancellations, which added £3,351. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in website traffic or checkout process around the time of the sales drop?",
+        "Did any major marketing or promotional activity stop between the two weeks?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 59.2 orders per trading day before, 57.2 after. Effect on net sales: took away £6,301.",
+        "Cancellations: £4,972 cancelled before, £1,620 after. Effect on net sales: added £3,351.",
+        "Average order value: average order value £528.96 before, £521.15 after. Effect on net sales: took away £2,726.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £12,019.",
+        "By product: the change was spread out. Largest moves the same way: PARTY BUNTING fell by £2,273; SPOTTY BUNTING fell by £2,154; EDWARDIAN PARASOL BLACK fell by £1,671.",
+        "Between the same periods one year earlier, net sales rose by 5.9%."
+      ],
+      "seconds": 2.22,
+      "tokens": 659
+    },
+    {
+      "period": "the week of 22 August 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £12,050 (7.1%), from £169,893 in the week of 15 August 2011 to £157,844 in the week of 22 August 2011.",
+      "summary": "Net sales fell by £12,050, mostly due to a drop in average order value, which reduced sales by £32,653. This was partially offset by more orders per day, which added £20,429. Most of this change was in Australia.",
+      "ideas": [
+        "Was there a change in shipping or discount policies affecting order size?",
+        "Did the largest order in the earlier week represent a one-time bulk purchase?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £549.67 before, £452.03 after. Effect on net sales: took away £32,653.",
+        "Orders per trading day: 52.5 orders per trading day before, 59.3 after. Effect on net sales: added £20,429.",
+        "Cancellations: £3,252 cancelled before, £3,078 after. Effect on net sales: added £174.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in Australia, where net sales fell by £21,880.",
+        "By product: the change was spread out. Largest moves the same way: SET OF TEA COFFEE SUGAR TINS PANTRY fell by £1,829; FELTCRAFT DOLL MOLLY fell by £1,314; REGENCY CAKESTAND 3 TIER fell by £1,293.",
+        "One order matters here: the largest order was £21,880 before and £6,430 after.",
+        "Between the same periods one year earlier, net sales fell by 14.8%."
+      ],
+      "seconds": 2.04,
+      "tokens": 703
+    },
+    {
+      "period": "the week of 29 August 2011",
+      "worded": true,
+      "rejected": [
+        "Netherlands is not most of the change.",
+        "Channel Islands is not most of the change.",
+        "IVORY DINER WALL CLOCK is not most of the change.",
+        "JUMBO BAG APPLES is not most of the change.",
+        "JUMBO BAG ALPHABET is not most of the change."
+      ],
+      "headline": "Net sales fell by £20,547 (13.0%), from £157,844 in the week of 22 August 2011 to £137,296 in the week of 29 August 2011.",
+      "summary": "Net sales fell by £20,547, mostly due to one fewer trading day, which took away £28,017. This was partially offset by a higher average order value, which added £21,518, while fewer orders per day and higher cancellations also reduced sales.",
+      "ideas": [
+        "Was there a change in store operating hours or holidays affecting trading days?",
+        "Did a change in return or cancellation policy affect the cancellation amount?"
+      ],
+      "facts": [
+        "Largest driver. Number of trading days: 6 trading days before, 5 after. Effect on net sales: took away £28,017.",
+        "Average order value: average order value £452.03 before, £519.97 after. Effect on net sales: added £21,518.",
+        "Orders per trading day: 59.3 orders per trading day before, 56.4 after. Effect on net sales: took away £7,791.",
+        "Cancellations: £3,078 cancelled before, £9,336 after. Effect on net sales: took away £6,258.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £15,017; Netherlands fell by £8,213; Channel Islands fell by £2,695.",
+        "By product: the change was spread out. Largest moves the same way: IVORY DINER WALL CLOCK fell by £2,314; JUMBO BAG APPLES fell by £1,788; JUMBO BAG ALPHABET fell by £1,710.",
+        "Between the same periods one year earlier, net sales fell by 2.5%."
+      ],
+      "seconds": 4.35,
+      "tokens": 1686
+    },
+    {
+      "period": "the week of 26 September 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £117,387 (36.7%), from £319,746 in the week of 19 September 2011 to £202,359 in the week of 26 September 2011.",
+      "summary": "Net sales fell by £117,387, mostly due to a drop in average order value, which accounted for £109,404 of the decline. Orders per trading day and cancellations also contributed slightly, with fewer orders reducing sales by £12,798 and fewer cancellations adding back £4,815.",
+      "ideas": [
+        "Was there a change in pricing or product availability around the time of the sales drop?",
+        "Did customer traffic or marketing efforts differ between the two weeks?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £709.96 before, £468.28 after. Effect on net sales: took away £109,404.",
+        "Orders per trading day: 77.2 orders per trading day before, 73.5 after. Effect on net sales: took away £12,798.",
+        "Cancellations: £8,967 cancelled before, £4,152 after. Effect on net sales: added £4,815.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £81,281; Netherlands fell by £16,433; Norway fell by £4,427.",
+        "By product: the change was spread out. Largest moves the same way: SET OF TEA COFFEE SUGAR TINS PANTRY fell by £8,306; SET OF 3 CAKE TINS PANTRY DESIGN fell by £4,097; SET OF 6 SPICE TINS PANTRY DESIGN fell by £3,994.",
+        "Between the same periods one year earlier, net sales rose by 21.7%."
+      ],
+      "seconds": 2.22,
+      "tokens": 723
+    },
+    {
+      "period": "the week of 10 October 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £96,056 (32.0%), from £300,307 in the week of 3 October 2011 to £204,251 in the week of 10 October 2011.",
+      "summary": "Net sales fell by £96,056, mostly due to a drop in average order value, which took away £67,139, followed by fewer orders per trading day, which took away £22,541. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Did customer service or delivery issues affect order volumes in the United Kingdom?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £637.19 before, £493.90 after. Effect on net sales: took away £67,139.",
+        "Orders per trading day: 81.3 orders per trading day before, 74.7 after. Effect on net sales: took away £22,541.",
+        "Cancellations: £10,641 cancelled before, £17,017 after. Effect on net sales: took away £6,376.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £92,451.",
+        "By product: the change was spread out. Largest moves the same way: FELTCRAFT DOLL MOLLY fell by £4,875; JUMBO BAG RED RETROSPOT fell by £3,270; PINK BLUE FELT CRAFT TRINKET BOX fell by £2,998.",
+        "Between the same periods one year earlier, net sales rose by 20.0%."
+      ],
+      "seconds": 2.02,
+      "tokens": 687
+    },
+    {
+      "period": "the week of 21 November 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £73,896 (20.0%), from £369,129 in the week of 14 November 2011 to £295,233 in the week of 21 November 2011.",
+      "summary": "Net sales fell by £73,896, mostly due to fewer orders per trading day and a lower average order value. Cancellations also contributed slightly, while the number of trading days had no effect.",
+      "ideas": [
+        "Was there a change in marketing or website traffic affecting order volume?",
+        "Did pricing or product availability change leading to lower average order value?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 114.5 orders per trading day before, 102.7 after. Effect on net sales: took away £36,713.",
+        "Average order value: average order value £543.20 before, £490.90 after. Effect on net sales: took away £34,073.",
+        "Cancellations: £4,049 cancelled before, £7,159 after. Effect on net sales: took away £3,110.",
+        "Number of trading days: 6 trading days before, 6 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £57,966; EIRE fell by £6,243; Australia fell by £5,069.",
+        "By product: the change was spread out. Largest moves the same way: RABBIT NIGHT LIGHT fell by £5,601; PAPER CHAIN KIT 50'S CHRISTMAS fell by £3,763; JUMBO BAG 50'S CHRISTMAS fell by £2,562.",
+        "One order matters here: the largest order was £50,654 before and £10,585 after.",
+        "Between the same periods one year earlier, net sales fell by 16.5%."
+      ],
+      "seconds": 2.11,
+      "tokens": 711
+    },
+    {
+      "period": "February 2010",
+      "worded": true,
+      "rejected": [
+        "United Kingdom is not most of the change.",
+        "EIRE is not most of the change.",
+        "Netherlands is not most of the change."
+      ],
+      "headline": "Net sales fell by £79,479 (13.1%), from £604,830 in January 2010 to £525,351 in February 2010.",
+      "summary": "Net sales fell by £79,479, mostly due to a drop in average order value, which took away £146,390, partially offset by an increase in orders per trading day that added £71,951. Cancellations also contributed, reducing sales by £5,040. Most of this was spread out across countries and products.",
+      "ideas": [
+        "Was there a change in pricing or discounting strategy between the two months?",
+        "Did customer service or checkout processes change in a way that affected order completion?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £583.76 before, £452.42 after. Effect on net sales: took away £146,390.",
+        "Orders per trading day: 43.7 orders per trading day before, 49.5 after. Effect on net sales: added £71,951.",
+        "Cancellations: £7,535 cancelled before, £12,575 after. Effect on net sales: took away £5,040.",
+        "Number of trading days: 24 trading days before, 24 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £38,524; EIRE fell by £37,690; Netherlands fell by £12,318.",
+        "By product: the change was spread out. Largest moves the same way: KENSINGTON COFFEE SET fell by £9,486; WHITE HANGING HEART T-LIGHT HOLDER fell by £6,663; EDWARDIAN PARASOL RED fell by £3,909."
+      ],
+      "seconds": 4.47,
+      "tokens": 1565
+    },
+    {
+      "period": "April 2010",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £115,718 (15.4%), from £752,145 in March 2010 to £636,426 in April 2010.",
+      "summary": "Net sales fell by £115,718, mostly due to fewer trading days, which took away £112,645. Lower average order value and higher cancellations also reduced sales, while more orders per day partially offset the drop. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Were there fewer promotions or marketing efforts in the shorter month?",
+        "Did any operational changes affect order processing or delivery times?"
+      ],
+      "facts": [
+        "Largest driver. Number of trading days: 27 trading days before, 23 after. Effect on net sales: took away £112,645.",
+        "Average order value: average order value £462.51 before, £450.49 after. Effect on net sales: took away £18,496.",
+        "Orders per trading day: 61.0 orders per trading day before, 62.4 after. Effect on net sales: added £15,843.",
+        "Cancellations: £9,604 cancelled before, £10,025 after. Effect on net sales: took away £421.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £113,835.",
+        "By product: the change was spread out. Largest moves the same way: ENGLISH ROSE DESIGN QUILTED THROW fell by £4,703; WHITE HANGING HEART T-LIGHT HOLDER fell by £4,146; WHITE CHERRY LIGHTS fell by £3,313."
+      ],
+      "seconds": 2.02,
+      "tokens": 646
+    },
+    {
+      "period": "May 2010",
+      "worded": true,
+      "rejected": [
+        "These numbers are not in the facts: 30,317."
+      ],
+      "headline": "Net sales fell by £30,034 (4.7%), from £636,426 in April 2010 to £606,393 in May 2010.",
+      "summary": "Net sales fell by £30,034, mostly due to cancellations increasing by £27,168. The extra trading day added £27,452, but lower average order value and fewer orders per day took away £24,523 and £5,794 respectively.",
+      "ideas": [
+        "Were there changes in cancellation policies or customer service practices between the two months?",
+        "Did pricing, product availability, or marketing for the top declining products change?"
+      ],
+      "facts": [
+        "Largest driver. Cancellations: £10,025 cancelled before, £37,193 after. Effect on net sales: took away £27,168.",
+        "Number of trading days: 23 trading days before, 24 after. Effect on net sales: added £27,452.",
+        "Average order value: average order value £450.49 before, £433.68 after. Effect on net sales: took away £24,523.",
+        "Orders per trading day: 62.4 orders per trading day before, 61.8 after. Effect on net sales: took away £5,794.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £31,172.",
+        "By product: the change was spread out. Largest moves the same way: REGENCY CAKESTAND 3 TIER fell by £8,029; ENGLISH ROSE DESIGN QUILTED THROW fell by £6,045; WHITE CHERRY LIGHTS fell by £4,899."
+      ],
+      "seconds": 4.23,
+      "tokens": 1454
+    },
+    {
+      "period": "July 2010",
+      "worded": true,
+      "rejected": [
+        "Netherlands is not most of the change."
+      ],
+      "headline": "Net sales fell by £54,331 (8.1%), from £670,278 in June 2010 to £615,947 in July 2010.",
+      "summary": "Net sales fell by £54,331, mostly due to fewer orders per trading day, which took away £44,748, and a lower average order value, which took away £18,824. Cancellations improved, adding £9,241 back. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in website traffic or customer acquisition in the later period?",
+        "Did any pricing or product availability change between the two periods?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 62.0 orders per trading day before, 58.0 after. Effect on net sales: took away £44,748.",
+        "Average order value: average order value £432.17 before, £420.09 after. Effect on net sales: took away £18,824.",
+        "Cancellations: £26,373 cancelled before, £17,133 after. Effect on net sales: added £9,241.",
+        "Number of trading days: 26 trading days before, 26 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £39,819; Netherlands fell by £18,628; Portugal fell by £3,078.",
+        "By product: the change was spread out. Largest moves the same way: PINK PAPER PARASOL fell by £9,174; PARTY BUNTING fell by £4,994; LUNCH BAG WOODLAND fell by £2,533."
+      ],
+      "seconds": 4.27,
+      "tokens": 1492
+    },
+    {
+      "period": "January 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £179,253 (23.6%), from £758,167 in December 2010 to £578,914 in January 2011.",
+      "summary": "Net sales fell primarily due to fewer orders per trading day, which took away £391,713. This was partially offset by higher average order value and more trading days, which added £154,838 and £131,599 respectively, while cancellations increased and took away £73,977. Most of this was in the United Kingdom.",
+      "ideas": [
+        "Was there a change in marketing or website traffic patterns between the two periods?",
+        "Were there any operational changes affecting order processing or cancellation policies?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 77.5 orders per trading day before, 45.0 after. Effect on net sales: took away £391,713.",
+        "Average order value: average order value £500.46 before, £620.20 after. Effect on net sales: added £154,838.",
+        "Number of trading days: 20 trading days before, 24 after. Effect on net sales: added £131,599.",
+        "Cancellations: £17,548 cancelled before, £91,525 after. Effect on net sales: took away £73,977.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £235,222.",
+        "By product: the change was spread out. Largest moves the same way: REGENCY CAKESTAND 3 TIER fell by £14,980; RED WOOLLY HOTTIE WHITE HEART. fell by £9,151; PAPER CHAIN KIT 50'S CHRISTMAS fell by £9,044.",
+        "Between the same periods one year earlier, net sales fell by 22.3%."
+      ],
+      "seconds": 2.31,
+      "tokens": 706
+    },
+    {
+      "period": "February 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £79,383 (13.7%), from £578,914 in January 2011 to £499,531 in February 2011.",
+      "summary": "Net sales fell primarily due to a drop in average order value, which reduced sales by £169,035. This was partially offset by fewer cancellations, which added £83,190, and a slight increase in orders per trading day, adding £6,463.",
+      "ideas": [
+        "Was there a change in pricing or product bundling that affected average order value?",
+        "Did a change in cancellation policy or customer service practices reduce cancellations?"
+      ],
+      "facts": [
+        "Largest driver. Average order value: average order value £620.20 before, £464.65 after. Effect on net sales: took away £169,035.",
+        "Cancellations: £91,525 cancelled before, £8,336 after. Effect on net sales: added £83,190.",
+        "Orders per trading day: 45.0 orders per trading day before, 45.5 after. Effect on net sales: added £6,463.",
+        "Number of trading days: 24 trading days before, 24 after. Effect on net sales: no effect.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £42,814; EIRE fell by £12,042; France fell by £8,344.",
+        "By product: the change was spread out. Largest moves the same way: WHITE HANGING HEART T-LIGHT HOLDER fell by £10,095; FAIRY CAKE FLANNEL ASSORTED COLOUR fell by £6,741; DOORMAT FAIRY CAKE fell by £4,388.",
+        "One order matters here: the largest order was £77,184 before and £14,023 after.",
+        "Between the same periods one year earlier, net sales fell by 13.1%."
+      ],
+      "seconds": 2.3,
+      "tokens": 725
+    },
+    {
+      "period": "April 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £197,184 (29.0%), from £679,338 in March 2011 to £482,154 in April 2011.",
+      "summary": "Net sales fell by £197,184, mostly due to fewer trading days, which took away £150,393. Lower average order value and higher cancellations also contributed, while more orders per day partially offset the drop.",
+      "ideas": [
+        "Was there a change in store operating hours or holidays affecting trading days?",
+        "Did pricing, promotions, or product availability change around the time of the sales drop?"
+      ],
+      "facts": [
+        "Largest driver. Number of trading days: 27 trading days before, 21 after. Effect on net sales: took away £150,393.",
+        "Average order value: average order value £479.06 before, £417.38 after. Effect on net sales: took away £82,470.",
+        "Orders per trading day: 53.3 orders per trading day before, 58.8 after. Effect on net sales: added £58,492.",
+        "Cancellations: £10,504 cancelled before, £33,316 after. Effect on net sales: took away £22,812.",
+        "By country: the change was spread out. Largest moves the same way: United Kingdom fell by £127,067; Netherlands fell by £19,320; Australia fell by £17,072.",
+        "By product: the change was spread out. Largest moves the same way: JUMBO BAG RED RETROSPOT fell by £5,246; JUMBO BAG STRAWBERRY fell by £4,821; VINTAGE UNION JACK BUNTING fell by £4,722.",
+        "Between the same periods one year earlier, net sales fell by 15.4%."
+      ],
+      "seconds": 2.16,
+      "tokens": 696
+    },
+    {
+      "period": "June 2011",
+      "worded": true,
+      "rejected": [],
+      "headline": "Net sales fell by £7,118 (1.0%), from £731,088 in May 2011 to £723,970 in June 2011.",
+      "summary": "Net sales fell mainly due to fewer orders per trading day, which reduced sales by £95,203. This was partially offset by higher average order value and an extra trading day, which added £63,872 and £28,979 respectively. Most of this was in the United Kingdom and for the WHITE HANGING HEART T-LIGHT HOLDER.",
+      "ideas": [
+        "Was there a change in website traffic or marketing activity between the two periods?",
+        "Did any operational issues affect order processing or customer checkout?"
+      ],
+      "facts": [
+        "Largest driver. Orders per trading day: 66.7 orders per trading day before, 58.7 after. Effect on net sales: took away £95,203.",
+        "Average order value: average order value £443.67 before, £483.73 after. Effect on net sales: added £63,872.",
+        "Number of trading days: 25 trading days before, 26 after. Effect on net sales: added £28,979.",
+        "Cancellations: £8,948 cancelled before, £13,714 after. Effect on net sales: took away £4,766.",
+        "By country: the change was concentrated in United Kingdom, where net sales fell by £16,434.",
+        "By product: the change was concentrated in WHITE HANGING HEART T-LIGHT HOLDER, where net sales fell by £6,720.",
+        "Between the same periods one year earlier, net sales rose by 10.5%."
+      ],
+      "seconds": 2.22,
+      "tokens": 647
+    }
+  ]
+}

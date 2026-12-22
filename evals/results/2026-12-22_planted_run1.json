@@ -1,0 +1,488 @@
+{
+  "at": "2026-12-22T10:49:52+00:00",
+  "kind": "planted",
+  "passed": "15/19",
+  "results": [
+    {
+      "id": "p01",
+      "what": "Shop closed on one busy day",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": "trading_days",
+        "country": null,
+        "product": null
+      },
+      "found": {
+        "driver": "trading_days",
+        "country": null,
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -27659.67,
+      "found_change": -27659.67,
+      "drivers": {
+        "trading_days": -26842.48,
+        "orders_per_day": -2701.47,
+        "order_value": -10814.19,
+        "cancellations": 12698.47
+      }
+    },
+    {
+      "id": "p02",
+      "what": "Shop closed on two days",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": "trading_days",
+        "country": null,
+        "product": null
+      },
+      "found": {
+        "driver": "trading_days",
+        "country": null,
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -94799.32,
+      "found_change": -94799.32,
+      "drivers": {
+        "trading_days": -86357.99,
+        "orders_per_day": -15857.37,
+        "order_value": 6599.26,
+        "cancellations": 816.78
+      }
+    },
+    {
+      "id": "p03",
+      "what": "40% of orders missing, spread evenly",
+      "passed": false,
+      "wrong": [
+        "country"
+      ],
+      "expected": {
+        "driver": "orders_per_day",
+        "country": null,
+        "product": null
+      },
+      "found": {
+        "driver": "orders_per_day",
+        "country": "United Kingdom",
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -65370.72,
+      "found_change": -65370.72,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": -64879.42,
+        "order_value": -1777.85,
+        "cancellations": 1286.55
+      }
+    },
+    {
+      "id": "p04",
+      "what": "25% of orders missing, spread evenly",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": "orders_per_day",
+        "country": null,
+        "product": null
+      },
+      "found": {
+        "driver": "orders_per_day",
+        "country": null,
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -31536.7,
+      "found_change": -31536.7,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": -37860.37,
+        "order_value": 5644.49,
+        "cancellations": 679.18
+      }
+    },
+    {
+      "id": "p05",
+      "what": "Every order 30% smaller",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": "order_value",
+        "one_large_order": false,
+        "country": null,
+        "product": null
+      },
+      "found": {
+        "driver": "order_value",
+        "country": null,
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -42111.53,
+      "found_change": -42111.53,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": 0.0,
+        "order_value": -42111.53,
+        "cancellations": 0.0
+      }
+    },
+    {
+      "id": "p06",
+      "what": "Half the lines missing from orders",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": "order_value",
+        "country": null,
+        "product": null
+      },
+      "found": {
+        "driver": "order_value",
+        "country": null,
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -82120.03,
+      "found_change": -82120.03,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": -5886.17,
+        "order_value": -76233.86,
+        "cancellations": 0.0
+      }
+    },
+    {
+      "id": "p07",
+      "what": "30% of sales lines cancelled",
+      "passed": false,
+      "wrong": [
+        "driver",
+        "size"
+      ],
+      "expected": {
+        "driver": "cancellations",
+        "country": null,
+        "product": null
+      },
+      "found": {
+        "driver": null,
+        "country": null,
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -43919.28,
+      "found_change": 0.0,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": 0.0,
+        "order_value": 0.0,
+        "cancellations": 0.0
+      }
+    },
+    {
+      "id": "p08",
+      "what": "One large UK order cancelled",
+      "passed": false,
+      "wrong": [
+        "country"
+      ],
+      "expected": {
+        "driver": "cancellations",
+        "country": null,
+        "one_large_order": false
+      },
+      "found": {
+        "driver": "cancellations",
+        "country": "United Kingdom",
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -22863.36,
+      "found_change": -22863.36,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": 0.0,
+        "order_value": 0.0,
+        "cancellations": -22863.36
+      }
+    },
+    {
+      "id": "p09",
+      "what": "No sales to the Netherlands",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "country": "Netherlands",
+        "product": null
+      },
+      "found": {
+        "driver": "order_value",
+        "country": "Netherlands",
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -32474.97,
+      "found_change": -32474.97,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": -2276.33,
+        "order_value": -30198.64,
+        "cancellations": 0.0
+      }
+    },
+    {
+      "id": "p10",
+      "what": "Australia's only, very large order missing",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": "order_value",
+        "country": "Australia",
+        "one_large_order": true
+      },
+      "found": {
+        "driver": "order_value",
+        "country": "Australia",
+        "product": null,
+        "one_large_order": true
+      },
+      "true_change": -14022.92,
+      "found_change": -14022.92,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": -453.96,
+        "order_value": -13568.96,
+        "cancellations": 0.0
+      }
+    },
+    {
+      "id": "p11",
+      "what": "Orders from EIRE at half value",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": "order_value",
+        "country": "EIRE",
+        "product": null
+      },
+      "found": {
+        "driver": "order_value",
+        "country": "EIRE",
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -6875.71,
+      "found_change": -6875.71,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": 0.0,
+        "order_value": -6875.71,
+        "cancellations": 0.0
+      }
+    },
+    {
+      "id": "p12",
+      "what": "Best seller not sold",
+      "passed": false,
+      "wrong": [
+        "country"
+      ],
+      "expected": {
+        "driver": "order_value",
+        "country": null,
+        "product": "85123A"
+      },
+      "found": {
+        "driver": "order_value",
+        "country": "United Kingdom",
+        "product": "85123A",
+        "one_large_order": false
+      },
+      "true_change": -2963.43,
+      "found_change": -2963.43,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": 0.0,
+        "order_value": -2963.43,
+        "cancellations": 0.0
+      }
+    },
+    {
+      "id": "p13",
+      "what": "Cake stand not sold",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "country": null,
+        "product": "22423"
+      },
+      "found": {
+        "driver": "order_value",
+        "country": null,
+        "product": "22423",
+        "one_large_order": false
+      },
+      "true_change": -3578.15,
+      "found_change": -3578.15,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": -448.8,
+        "order_value": -3278.9,
+        "cancellations": 149.55
+      }
+    },
+    {
+      "id": "p14",
+      "what": "One very large UK order missing",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": "order_value",
+        "one_large_order": true
+      },
+      "found": {
+        "driver": "order_value",
+        "country": "United Kingdom",
+        "product": null,
+        "one_large_order": true
+      },
+      "true_change": -22863.36,
+      "found_change": -22863.36,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": -414.49,
+        "order_value": -22448.87,
+        "cancellations": 0.0
+      }
+    },
+    {
+      "id": "p15",
+      "what": "Nothing changed",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": null,
+        "one_large_order": false,
+        "country": null,
+        "product": null
+      },
+      "found": {
+        "driver": null,
+        "country": null,
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": 0.0,
+      "found_change": 0.0,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": 0.0,
+        "order_value": 0.0,
+        "cancellations": 0.0
+      }
+    },
+    {
+      "id": "p16",
+      "what": "Mixed: 30% fewer orders, each 10% smaller",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": "orders_per_day"
+      },
+      "found": {
+        "driver": "orders_per_day",
+        "country": null,
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -59220.66,
+      "found_change": -59220.66,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": -42543.17,
+        "order_value": -17416.3,
+        "cancellations": 738.81
+      }
+    },
+    {
+      "id": "p17",
+      "what": "Mixed: closed one day, remaining orders 40% smaller",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": "order_value",
+        "country": null,
+        "product": null
+      },
+      "found": {
+        "driver": "order_value",
+        "country": null,
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -78846.77,
+      "found_change": -78846.77,
+      "drivers": {
+        "trading_days": -21263.38,
+        "orders_per_day": -2139.98,
+        "order_value": -68141.88,
+        "cancellations": 12698.47
+      }
+    },
+    {
+      "id": "p18",
+      "what": "A rise: every order 30% larger",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": "order_value",
+        "country": null,
+        "product": null
+      },
+      "found": {
+        "driver": "order_value",
+        "country": null,
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": 46002.11,
+      "found_change": 46002.11,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": 0.0,
+        "order_value": 46002.11,
+        "cancellations": 0.0
+      }
+    },
+    {
+      "id": "p19",
+      "what": "Half of UK orders missing, other countries unchanged",
+      "passed": true,
+      "wrong": [],
+      "expected": {
+        "driver": "orders_per_day",
+        "country": "United Kingdom",
+        "product": null
+      },
+      "found": {
+        "driver": "orders_per_day",
+        "country": "United Kingdom",
+        "product": null,
+        "one_large_order": false
+      },
+      "true_change": -86319.77,
+      "found_change": -86319.77,
+      "drivers": {
+        "trading_days": 0.0,
+        "orders_per_day": -118517.39,
+        "order_value": 31682.62,
+        "cancellations": 515.0
+      }
+    }
+  ]
+}

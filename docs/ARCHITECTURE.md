@@ -95,4 +95,4 @@ On both, silver, quarantine and all four gold tables then equalled the full load
 
 1. Done: questions in plain English ([Ask your sales data](ASK_YOUR_DATA.md), [decision 0005](decisions/0005-ask-your-data-with-checked-sql.md)).
 2. Done: explanations of failed runs ([Explain failed runs](EXPLAIN_FAILED_RUNS.md), [decision 0006](decisions/0006-explain-failures-from-a-fixed-runbook.md)).
-3. Explain drops in sales.
+3. Done: what drove a drop in sales ([Explain sales drops](EXPLAIN_SALES_DROPS.md), [decision 0007](decisions/0007-explain-sales-drops-with-exact-contributions.md)).

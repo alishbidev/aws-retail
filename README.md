@@ -39,7 +39,9 @@ Needs Java 17. The first run downloads 45 MB into `data/landing/` (gitignored) a
 
 A local web page answers plain-English questions from the gold tables, with a chart, the definition used and the exact SQL. Generated SQL is checked before it runs: read-only, four tables, known functions. On questions it had not been tuned for, it got **23 of 24** and then **9 of 10** right; the failures are [described with the results](docs/ASK_YOUR_DATA.md#measured-results-2026-12-22). See [Ask your sales data](docs/ASK_YOUR_DATA.md).
 
-The same app has a **Failed runs** page that explains why a Databricks job failed, with the log lines that show it and what to do. It found the true cause of **22 of 23** failures it had not seen before. See [Explain failed runs](docs/EXPLAIN_FAILED_RUNS.md).
+The **Sales drops** page shows what drove a weekly or monthly fall: trading days, number of orders, order size or cancellations, and which countries and products moved most. The parts always add up to the total. It found the right cause and exact amount in **19 of 19** planted changes, after corrections to the test itself. See [Explain sales drops](docs/EXPLAIN_SALES_DROPS.md).
+
+The **Failed runs** page explains why a Databricks job failed, with the log lines that show it and what to do. It found the true cause of **22 of 23** failures it had not seen before. See [Explain failed runs](docs/EXPLAIN_FAILED_RUNS.md).
 
 ```powershell
 .venv\Scripts\pip install -e ".[ai]"
@@ -48,8 +50,8 @@ The same app has a **Failed runs** page that explains why a Databricks job faile
 
 | Path | Contents |
 | --- | --- |
-| [`src/retail_ai/`](src/retail_ai/), [`apps/decision_intelligence/`](apps/decision_intelligence/) | Question answering and failure explanations: SQL checks, runbook, scorers and web pages |
-| [`evals/`](evals/) | Test questions with reference SQL, failures caused on purpose, and the scored results |
+| [`src/retail_ai/`](src/retail_ai/), [`apps/decision_intelligence/`](apps/decision_intelligence/) | Question answering, sales-drop analysis and failure explanations: SQL checks, contribution maths, runbook, scorers and web pages |
+| [`evals/`](evals/) | Test questions with reference SQL, planted sales changes, failures caused on purpose, and the scored results |
 | [`src/retail_platform/`](src/retail_platform/) | Pipeline package: `ingestion`, `bronze`, `silver`, `gold`, `quality`, `pipeline`, `feed`, `daily`, `storage`, `cli` |
 | [`tests/`](tests/) | Unit tests per rule and metric, plus end-to-end pipeline tests (idempotency, failed-gate behaviour, daily load equals full load) |
 | [`databricks.yml`](databricks.yml), [`databricks/`](databricks/) | Databricks Asset Bundle: serverless full-load job (land and bronze → silver → gold) and daily-load job, both verified on Free Edition 2026-12-21, a dashboard on the gold tables and an exploration notebook |
