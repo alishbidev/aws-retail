@@ -31,7 +31,17 @@ databricks schemas delete workspace.retail --force
 databricks schemas delete workspace.retail_daily --force
 ```
 
-## 4. Check that it's gone
+## 4. Delete the app's login
+
+Skip this if you never set it up.
+
+```powershell
+.venv\Scripts\python -m retail_ai.app_login remove
+```
+
+Then delete the `[retail-app]` section from `%USERPROFILE%\.databrickscfg`.
+
+## 5. Check that it's gone
 
 ```powershell
 databricks schemas list workspace
@@ -52,4 +62,4 @@ These settings make a second, separate copy. In `databricks.yml`, change `name: 
 --var schema=retail_test --var daily_schema=retail_test_daily
 ```
 
-**Tested this way on 2026-12-22:** a copy made from the public repository was deployed, both jobs ran, and its totals equalled the original's (1,067,371 source lines, £18,929,085.677 net sales). Steps 2 to 4 then removed it, and the original was untouched.
+**Tested this way on 2026-12-22:** a copy made from the public repository was deployed, both jobs ran, and its totals equalled the original's (1,067,371 source lines, £18,929,085.677 net sales). Steps 2, 3 and 5 then removed it, and the original was untouched. Step 4 was added later and has not been run on Databricks.

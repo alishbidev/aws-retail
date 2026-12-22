@@ -2,13 +2,12 @@
 
 **Audience:** anyone deciding how far to trust this project. Checked on 2026-12-22 by its author's AI assistant, not by an independent reviewer.
 
-**Result: ready as a single-user demo, not for other people to use.** Four items are not met.
+**Result: ready as a single-user demo, not for other people to use.** Three items are not met.
 
 ## Not met
 
 | Missing | Why it matters | What would fix it |
 | --- | --- | --- |
-| **The app has no read-only login.** It uses the owner's Databricks account. | Only the app's own checks stop a harmful query. Databricks would allow it. | A separate login that can only read the gold tables. Needed before anyone else uses the app. |
 | **No independent review.** The same author wrote the code, the test questions and this list. | Blind spots stay hidden. | Someone else follows the walkthrough and checks the results. |
 | **Test runs are not recorded in MLflow**, which the delivery plan asks for. | Runs are harder to compare over time. | Results are JSON files in [`evals/results/`](../evals/results/) for now ([decision 0005](decisions/0005-ask-your-data-with-checked-sql.md)). |
 | **No spending limit was set**, which the delivery plan also asks for. | Moving to a paid account could bring surprise costs. | It runs on a free account today. Set a budget before moving. |
@@ -39,6 +38,7 @@ These are small tests. Read each guide's limits before relying on a figure.
 | Check | Result |
 | --- | --- |
 | Unsafe or misleading SQL | Every blocked example in [`tests/test_ai_guard.py`](../tests/test_ai_guard.py) is stopped before it reaches the database |
+| [The app's own login](APP_LOGIN.md) | Databricks refused every attempt to change the retail data or read the raw data. The login can still create tables in the unused `default` schema. |
 | Four live requests: delete data, list customer IDs, read raw files, report profit | All refused; no query ran |
 | Passwords, tokens and email addresses in the public Git history | None found by pattern search |
 | Known vulnerabilities in installed packages (`pip-audit`) | None critical or high. One moderate, in Pillow 13.0.0 (CVE-2026-137940), with no fixed version yet. It needs a crafted image, and the app opens no images. |
@@ -57,5 +57,6 @@ These are small tests. Read each guide's limits before relying on a figure.
 
 ## Good to know
 
+- The app has no sign-in page. Anyone who can open it sees everything it can read.
 - There is no open-source licence. People can read the code, but have no general permission to reuse it. The sales data has its own licence (CC BY 4.0).
 - Older versions in the Git history contain a Windows user name in some folder paths. No password or address goes with it.

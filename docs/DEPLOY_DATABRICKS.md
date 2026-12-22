@@ -72,6 +72,10 @@ The monthly charts and the headline numbers use complete months only, so Decembe
 
 If you edit the dashboard in the Databricks UI, run `databricks bundle generate dashboard --resource retail_overview --force` before the next deploy to bring the changes back into the repo.
 
+## Web app
+
+The [web app](ASK_YOUR_DATA.md#run-it) needs [its own login](APP_LOGIN.md), set up once after both jobs have run.
+
 ## Remove it
 
 See [Remove the project](REMOVE.md). `bundle destroy` alone leaves the tables behind.

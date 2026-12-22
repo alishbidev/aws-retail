@@ -36,6 +36,7 @@ It shows **what** changed, not **why** customers bought less. The sales data doe
 
 - **The five:** two said an effect softened the drop when it deepened it, one did the reverse, one confused an effect with the average order value, and one said "most" of a £304 drop was in a country that fell by £6,989.
 - **The three:** they say "partially" or "mostly offset" where the opposite effect was larger. This is not fixed.
+- **Found later:** while trying the page by hand, two summaries of the week of 21 December 2009 gave a small effect the wrong direction without naming an amount, which the check had missed. It now looks for the effect's name as well. Run again over all 77 earlier summaries, it rejects no correct one. So the 0 above does not mean the wording is always right.
 - **The second set** compares periods with one year earlier. The page itself compares with the previous period.
 - **Speed:** in the second set, half of the answers took under 4.3 seconds and 95% under 5.3 seconds, with the database already awake.
 

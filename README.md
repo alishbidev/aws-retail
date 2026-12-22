@@ -56,6 +56,8 @@ The **Failed runs** page explains why a Databricks job failed, with the log line
 
 ```powershell
 .venv\Scripts\pip install -e ".[ai]"
+.venv\Scripts\python -m retail_ai.app_login setup   # once: the app's read-only login
+.venv\Scripts\python -m retail_ai.app_login key     # once: its key
 .venv\Scripts\python -m streamlit run apps/decision_intelligence/app.py
 ```
 

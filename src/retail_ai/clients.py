@@ -10,6 +10,7 @@ from datetime import timedelta
 from typing import Any, Protocol
 
 DEFAULT_MODEL = os.environ.get("RETAIL_AI_MODEL", "databricks-qwen3-next-80b-a3b-instruct")
+APP_PROFILE = os.environ.get("RETAIL_APP_PROFILE", "retail-app")
 QUERY_TIMEOUT_SECONDS = 45
 
 
@@ -48,10 +49,17 @@ class Warehouse(Protocol):
     def run(self, sql: str) -> QueryResult: ...
 
 
-def workspace_client():
+def workspace_client(profile: str | None = None):
+    """Your own login, or the one saved under `profile`."""
     from databricks.sdk import WorkspaceClient
     from databricks.sdk.core import Config
-    return WorkspaceClient(config=Config(http_timeout_seconds=20, retry_timeout_seconds=60))
+    chosen = {"profile": profile} if profile else {}
+    return WorkspaceClient(config=Config(http_timeout_seconds=20, retry_timeout_seconds=60, **chosen))
+
+
+def app_client():
+    """The web app's read-only login (see app_login.py). It never falls back to your own login by itself."""
+    return workspace_client(APP_PROFILE)
 
 
 class DatabricksChat:

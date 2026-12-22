@@ -4,7 +4,7 @@
 
 ## Run it
 
-You need the gold tables in Databricks ([deployment guide](DEPLOY_DATABRICKS.md)) and a signed-in Databricks CLI (`databricks auth login`). No key or token goes in this repo.
+You need the gold tables in Databricks ([deployment guide](DEPLOY_DATABRICKS.md)) and [the app's own login](APP_LOGIN.md), which you set up once. No key or token goes in this repo.
 
 ```powershell
 .venv\Scripts\pip install -e ".[ai]"
@@ -17,7 +17,8 @@ Open <http://localhost:8501>. The first question can take up to a minute while t
 | --- | --- |
 | `RETAIL_AI_MODEL` | `databricks-qwen3-next-80b-a3b-instruct` |
 | `RETAIL_WAREHOUSE_ID` | the first SQL warehouse in the workspace |
-| `RETAIL_SCHEMA` | `retail` (the full load) |
+| `RETAIL_SCHEMA` | `retail` (the full load). For another schema, add its tables to `READABLE` in `app_login.py` first. |
+| `RETAIL_APP_PROFILE` | `retail-app` (the app's own login) |
 
 ## How an answer is made
 
@@ -72,7 +73,7 @@ To score again (about two minutes):
 
 - **It can still be wrong.** The checks catch unsafe queries and known mistakes, not every misreading of a question. Read "How I read your question" and the SQL before relying on a figure.
 - **34 questions is a small test**, and one person wrote both the questions and the reference answers.
-- **Read-only is enforced by the code, not by Databricks.** Queries run with your own login. Before anyone else uses the page, it needs its own login that can only read the gold tables.
+- **Read-only is enforced twice:** by the checks above, and by Databricks, because the app has [its own login](APP_LOGIN.md). That login can read the cleaned sales lines for other pages; on this page only the checks block them.
 - **It runs on your PC only**, for one user, with no sign-in page.
 - **Each question stands alone.** A follow-up such as "and in 2010?" needs the full question.
 - **The free workspace limits model calls**, so the app sends at most one per second. If the limit is still hit, the page asks you to try again.

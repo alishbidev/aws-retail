@@ -163,6 +163,24 @@ def test_effects_in_the_wrong_direction_are_rejected(analysis, summary, word):
     assert word in " ".join(problems(summary, analysis, facts(analysis)))
 
 
+@pytest.mark.parametrize(("summary", "wrong"), [
+    ("Fewer orders came in. Order value and cancellations had smaller offsetting effects.", ["Cancellations"]),
+    ("Fewer orders came in, partially offset by higher order value.", []),
+    ("Fewer orders came in, partially offset by larger orders, while cancellations also took money away.", []),
+    ("Order value rose, but this was offset by fewer orders per trading day.", ["Orders per trading day"])])
+def test_offsetting_is_checked_even_without_amounts(analysis, summary, wrong):
+    found = [p for p in problems(summary, analysis, facts(analysis)) if "did not offset" in p]
+    assert [p.split(" did not")[0] for p in found] == wrong
+
+
+@pytest.mark.parametrize(("summary", "wrong"), [
+    ("Fewer orders came in. Order value and cancellations also contributed slightly.", ["Average order value"]),
+    ("Fewer orders came in. Cancellations also contributed, while order value rose.", [])])
+def test_contributing_is_checked_even_without_amounts(analysis, summary, wrong):
+    found = [p for p in problems(summary, analysis, facts(analysis)) if "did not contribute" in p]
+    assert [p.split(" did not")[0] for p in found] == wrong
+
+
 def test_a_part_larger_than_the_whole_change_is_stated_as_such(analysis):
     analysis.main_country = Part("France", 1000, 400)
     assert "France, where net sales fell by £600. That is more than the whole change; the rest together rose by £200." in (

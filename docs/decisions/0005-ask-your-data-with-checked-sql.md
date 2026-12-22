@@ -17,5 +17,5 @@ The AI delivery plan starts with natural-language analytics on Amazon Bedrock an
 ## Consequences and limits
 - The assistant can only answer what the four gold tables hold. Return rates are by product, because the data has no stores.
 - A renamed gold column must also be renamed in `catalog.py`; a test fails until it is.
-- Read-only access relies on the checker, because queries use the owner's login. A separate login with `SELECT` on the gold tables is required before sharing the page.
+- Read-only access relies on the checker, because queries use the owner's login. A separate login with `SELECT` on the gold tables is required before sharing the page. (Added on 2026-12-22, see [0009](0009-give-the-app-its-own-read-only-login.md).)
 - The question, the table descriptions and up to 30 result rows are sent to the model.

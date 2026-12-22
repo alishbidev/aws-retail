@@ -127,6 +127,37 @@ def facts(a: Analysis) -> list[str]:
     return lines
 
 
+def _drivers_named(text: str) -> set[str]:
+    named = set()
+    for name in ("order_value", "orders_per_day", "trading_days", "cancellations"):
+        # "orders per trading day" is about orders, and "larger orders" about their value, so remove each once found.
+        pattern = r"\borders?\b(?: per (?:trading )?day)?" if name == "orders_per_day" else _NAMES_DRIVER[name]
+        text, hits = re.subn(pattern, " ", text, flags=re.IGNORECASE)
+        if hits:
+            named.add(name)
+    return named
+
+
+def _called_offsetting(sentence: str) -> set[str]:
+    """Drivers a sentence says softened the change, also when it gives no amounts."""
+    named = set()
+    for clause in re.split(r"\b(?:while|but|though|although)\b|;", sentence):
+        if by := re.search(r"\b(?:offset|softened)\b[^,]*?\bby\b(.*)", clause):
+            named |= _drivers_named(by.group(1))
+        elif re.search(r"\b(?:offset|offsets|offsetting|softened|softening)\b", clause):
+            named |= _drivers_named(clause)
+    return named
+
+
+def _called_contributing(sentence: str) -> set[str]:
+    """Drivers a sentence says added to the change, also when it gives no amounts."""
+    named = set()
+    for clause in re.split(r"\b(?:while|but|though|although|with)\b|;", sentence):
+        if re.search(r"\bcontribut", clause) and not re.search(r"\b(?:offset|soften)", clause):
+            named |= _drivers_named(clause)
+    return named
+
+
 def _wrong_direction(summary: str, a: Analysis) -> list[str]:
     """Drivers described as softening the change when they deepened it, or the other way round."""
     found = []
@@ -134,6 +165,12 @@ def _wrong_direction(summary: str, a: Analysis) -> list[str]:
     for sentence in re.split(r"(?<=[.!?;])\s", summary):
         before, offset, after = re.split(r"\b(offset|softened)\b", sentence, maxsplit=1) if re.search(
             r"\b(offset|softened)\b", sentence) else (sentence, "", "")
+        found += [f"{DRIVERS[name]} did not offset the change; it added to it."
+                  for name in sorted(_called_offsetting(sentence))
+                  if abs(a.drivers[name]) >= 0.5 and a.drivers[name] * a.change > 0]
+        found += [f"{DRIVERS[name]} did not contribute to the change; it worked the other way."
+                  for name in sorted(_called_contributing(sentence))
+                  if abs(a.drivers[name]) >= 0.5 and a.drivers[name] * a.change < 0]
         softening = re.split(r"\b(?:while|but|though|although)\b", after)[0]
         for amount, (name, value) in effects.items():
             if re.search(rf"£{re.escape(amount)}\b", softening) and value * a.change > 0:
