@@ -35,8 +35,19 @@ To replay the history as a daily feed and load only what is new (after a full ru
 
 Needs Java 17. The first run downloads 45 MB into `data/landing/` (gitignored) and writes tables to `data/lakehouse/`. To deploy to Databricks, see [Deploying to Databricks](docs/DEPLOY_DATABRICKS.md).
 
+### Ask your sales data
+
+A local web page answers plain-English questions from the gold tables, with a chart, the definition used and the exact SQL. Generated SQL is checked before it runs: read-only, four tables, known functions. On questions it had not been tuned for, it got **23 of 24** and then **9 of 10** right; the failures are [described with the results](docs/ASK_YOUR_DATA.md#measured-results-2026-12-22). See [Ask your sales data](docs/ASK_YOUR_DATA.md).
+
+```powershell
+.venv\Scripts\pip install -e ".[ai]"
+.venv\Scripts\python -m streamlit run apps/decision_intelligence/app.py
+```
+
 | Path | Contents |
 | --- | --- |
+| [`src/retail_ai/`](src/retail_ai/), [`apps/decision_intelligence/`](apps/decision_intelligence/) | Question answering: SQL checks, answer engine, scorer and web page |
+| [`evals/`](evals/) | Test questions with reference SQL, and the result of every scored run |
 | [`src/retail_platform/`](src/retail_platform/) | Pipeline package: `ingestion`, `bronze`, `silver`, `gold`, `quality`, `pipeline`, `feed`, `daily`, `storage`, `cli` |
 | [`tests/`](tests/) | Unit tests per rule and metric, plus end-to-end pipeline tests (idempotency, failed-gate behaviour, daily load equals full load) |
 | [`databricks.yml`](databricks.yml), [`databricks/`](databricks/) | Databricks Asset Bundle: serverless full-load job (land and bronze → silver → gold) and daily-load job, both verified on Free Edition 2026-12-21, a dashboard on the gold tables and an exploration notebook |

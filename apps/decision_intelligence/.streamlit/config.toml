@@ -1,0 +1,11 @@
+[server]
+address = "localhost"  # this PC only: the page queries with your own Databricks login
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+primaryColor = "#257de0"

@@ -93,4 +93,6 @@ On both, silver, quarantine and all four gold tables then equalled the full load
 
 ## Next steps
 
-1. AI phases from `AI_PLATFORM_DELIVERY_PLAN.md`, built on top of the gold tables.
+1. Done: questions in plain English ([Ask your sales data](ASK_YOUR_DATA.md), [decision 0005](decisions/0005-ask-your-data-with-checked-sql.md)).
+2. Explain failed pipeline runs from the run log.
+3. Explain drops in sales.

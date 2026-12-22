@@ -19,7 +19,9 @@ dependencies = [
 
 [project.optional-dependencies]
 local = ["pyspark>=4.0,<5"]
-dev = ["pyspark>=4.0,<5", "pytest>=8", "ruff>=0.6"]
+# The question-and-answer page (src/retail_ai, apps/decision_intelligence). Not needed by the Databricks jobs.
+ai = ["databricks-sdk>=0.40", "pydantic>=2.8", "sqlglot>=28", "streamlit>=1.50"]
+dev = ["pyspark>=4.0,<5", "pytest>=8", "ruff>=0.6", "retail-platform[ai]"]
 
 [project.scripts]
 retail-pipeline = "retail_platform.cli:main"
