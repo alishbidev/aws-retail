@@ -31,9 +31,9 @@ It also has general workspace access, because Databricks requires it for the AI 
 | Delete, change or add rows in a gold table; delete cleaned sales lines | Refused |
 | Create a table in `retail`, or a new schema | Refused |
 | Read the raw table, the rejected rows or the landed files | Refused |
-| Create a table in the `default` schema | **Allowed** |
+| Create a table, view, volume or function in the `default` schema | Refused, after the step below |
 
-**Why the last one is allowed:** a new Databricks workspace lets every login create tables in `default`. The project keeps nothing there. To close it, an admin can remove the workspace users' `CREATE` permissions on `workspace.default` in Catalog Explorer.
+**Close the `default` schema in your own workspace.** A new Databricks workspace lets every login create things there, and `setup` does not change that, because it affects all users. The project keeps nothing in it. In Catalog Explorer, open `workspace.default`, then **Permissions**, and remove the `CREATE` permissions from the workspace users group. Keep `USE SCHEMA`. Admins can still create things there. To undo it, grant the same permissions again.
 
 ## Good to know
 

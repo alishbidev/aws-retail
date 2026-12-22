@@ -38,7 +38,7 @@ These are small tests. Read each guide's limits before relying on a figure.
 | Check | Result |
 | --- | --- |
 | Unsafe or misleading SQL | Every blocked example in [`tests/test_ai_guard.py`](../tests/test_ai_guard.py) is stopped before it reaches the database |
-| [The app's own login](APP_LOGIN.md) | Databricks refused every attempt to change the retail data or read the raw data. The login can still create tables in the unused `default` schema. |
+| [The app's own login](APP_LOGIN.md) | Databricks refused every attempt to change the retail data or read the raw data. It also cannot create anything in the `default` schema, once [that is closed](APP_LOGIN.md#what-it-can-do). |
 | Four live requests: delete data, list customer IDs, read raw files, report profit | All refused; no query ran |
 | Passwords, tokens and email addresses in the public Git history | None found by pattern search |
 | Known vulnerabilities in installed packages (`pip-audit`) | None critical or high. One moderate, in Pillow 13.0.0 (CVE-2026-137940), with no fixed version yet. It needs a crafted image, and the app opens no images. |
