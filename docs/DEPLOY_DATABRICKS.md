@@ -52,6 +52,18 @@ databricks bundle run retail_daily -t dev --params until=2010-11-30
 
 The first command delivers and loads one day; the second does every day up to a date. After 2011-12-09 there is no history left, so the job succeeds without loading anything. With a real feed, remove `deliver_files` and have the shop's files arrive in the same folder.
 
+## Failure alerts
+
+Databricks emails `alert_email` (in `databricks.yml`) when either job fails, including when a quality check stops it or it runs longer than an hour. The default is the login of whoever deploys, so no address is stored in the repo. To use another one, add `--var alert_email=<address>` to `bundle deploy`.
+
+To test the alert without touching any data, start the daily job with an invalid date. It fails in `deliver_files`, before anything is written:
+
+```powershell
+databricks bundle run retail_daily -t dev --params until=ALERT-TEST
+```
+
+Checks that only warn, such as the quarantine rate, do not send an email; they are recorded in `pipeline_runs`. There is also no alert for a job that never started.
+
 ## Dashboard
 
 `bundle deploy` also publishes the dashboard **Online retail performance** (`databricks/dashboards/retail_overview.lvdash.json`). `databricks bundle summary -t dev` prints its URL. It reads the gold tables and the run log through the workspace's SQL warehouse (`warehouse_id` in `databricks.yml` looks up `Serverless Starter Warehouse` by name), which starts when the dashboard is opened and stops after 10 idle minutes.

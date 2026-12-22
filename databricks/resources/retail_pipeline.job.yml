@@ -3,6 +3,12 @@ resources:
     retail_pipeline:
       name: retail-pipeline
       max_concurrent_runs: 1
+      # A hung run is stopped after an hour, so it fails and sends the alert too.
+      timeout_seconds: 3600
+      email_notifications:
+        on_failure: ["${var.alert_email}"]
+      notification_settings:
+        no_alert_for_canceled_runs: true
       # Not scheduled: runs only when triggered. Add a schedule block when wanted.
       environments:
         - environment_key: default

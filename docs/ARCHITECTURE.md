@@ -93,5 +93,4 @@ On both, silver, quarantine and all four gold tables then equalled the full load
 
 ## Next steps
 
-1. Alerting on failed runs (job email notification or a webhook).
-2. AI phases from `AI_PLATFORM_DELIVERY_PLAN.md`, built on top of the gold tables.
+1. AI phases from `AI_PLATFORM_DELIVERY_PLAN.md`, built on top of the gold tables.

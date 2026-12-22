@@ -16,6 +16,9 @@ variables:
   daily_schema:
     description: Schema for the daily-load tables, kept apart from the full load
     default: retail_daily
+  alert_email:
+    description: Who is emailed when a job fails (default is whoever deploys)
+    default: ${workspace.current_user.userName}
   warehouse_id:
     description: SQL warehouse the dashboard queries run on
     lookup:
