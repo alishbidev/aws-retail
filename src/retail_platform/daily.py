@@ -28,7 +28,7 @@ from retail_platform import bronze as bronze_layer
 from retail_platform import config, feed, gold, quality, silver, storage
 from retail_platform.config import Settings
 from retail_platform.ingestion import sha256_of
-from retail_platform.pipeline import RunReport, _gate, _record_run, _timed, new_run_id
+from retail_platform.pipeline import RunReport, _gate, _record_run, _timed, describe_error, new_run_id
 
 LOGGER = logging.getLogger(__name__)
 FEED_FILES_SCHEMA = "file_name string, sha256 string, run_id string, loaded_at string"
@@ -133,7 +133,7 @@ def run_daily(spark: SparkSession, settings: Settings, *, run_id: str | None = N
     except Exception as error:  # recorded, logged, then re-raised to fail the job
         report.status = "failed"
         report.failed_stage = stage
-        report.error = f"{type(error).__name__}: {error}"[:2000]
+        report.error = describe_error(error)
         LOGGER.error("run=%s stage=%s status=failed error=%s", report.run_id, stage, report.error)
         raise
     finally:

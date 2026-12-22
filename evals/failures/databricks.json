@@ -1,0 +1,279 @@
+[
+ {
+  "id": "g01",
+  "split": "dev",
+  "cause": "wrong_setting",
+  "source": "databricks",
+  "evidence": {
+   "job": "retail-daily",
+   "task": "load",
+   "lines": [
+    "task: load FAILED",
+    "task command: simulate-feed --env databricks --catalog workspace --schema retail --daily-schema retail_daily --days=1 --until=ALERT-TEST",
+    "task message: ValueError: until must be YYYY-MM-DD, got 'ALERT-TEST'",
+    "task trace: 71 delivered = [feed_day(path.name) for path in list_feed_files(feed_dir)]",
+    "task trace: 72 last = max(delivered, default=\"\")",
+    "task trace: ValueError: until must be YYYY-MM-DD, got 'ALERT-TEST'"
+   ],
+   "failed_checks": [],
+   "stage": null,
+   "written": [],
+   "has_run_record": false
+  }
+ },
+ {
+  "id": "g02",
+  "split": "dev",
+  "cause": "package_problem",
+  "source": "databricks",
+  "evidence": {
+   "job": "retail-pipeline",
+   "task": "load",
+   "lines": [
+    "task: load FAILED",
+    "task command: run --env databricks --catalog workspace --schema retail --stages land,bronze",
+    "task message: Run failed with error message",
+    "task message: An unexpected error occurred while importing the Python wheel retail_platform. Please ensure the wheel and its dependencies are correct and check the logs for more details.",
+    "run log: no entry for this run"
+   ],
+   "failed_checks": [],
+   "stage": null,
+   "written": [],
+   "has_run_record": false
+  }
+ },
+ {
+  "id": "g03",
+  "split": "test",
+  "cause": "platform_error",
+  "source": "databricks",
+  "evidence": {
+   "job": "retail-pipeline",
+   "task": "load",
+   "lines": [
+    "task: load FAILED",
+    "task message: IllegalStateException: Internal error: notebook command received after detach.",
+    "task trace: Internal error: notebook command received after detach."
+   ],
+   "failed_checks": [],
+   "stage": null,
+   "written": [],
+   "has_run_record": false
+  }
+ },
+ {
+  "id": "g04",
+  "split": "test",
+  "cause": "feed_file_wrong_day",
+  "source": "databricks",
+  "evidence": {
+   "job": "retail-daily",
+   "task": "load",
+   "lines": [
+    "task: load FAILED",
+    "task command: daily --env databricks --daily-schema retail_failtest_a",
+    "task message: SystemExit: 1",
+    "task trace: SystemExit: 1",
+    "failed stage: bronze",
+    "pipeline error: QualityGateError: check=feed_rows_match_file_day status=FAIL observed=1 expected=0",
+    "quality check: check=bronze_has_rows status=PASS observed=2 expected=> 0",
+    "quality check: check=bronze_null_invoice status=PASS observed=0 expected=0",
+    "quality check: check=feed_every_file_has_rows status=PASS observed=1 expected=1",
+    "quality check: check=feed_rows_match_file_day status=FAIL observed=1 expected=0",
+    "rows written: feed_files=1"
+   ],
+   "failed_checks": [
+    "feed_rows_match_file_day"
+   ],
+   "stage": "bronze",
+   "written": [],
+   "has_run_record": true
+  }
+ },
+ {
+  "id": "g05",
+  "split": "test",
+  "cause": "feed_file_empty",
+  "source": "databricks",
+  "evidence": {
+   "job": "retail-daily",
+   "task": "load",
+   "lines": [
+    "task: load FAILED",
+    "task command: daily --env databricks --daily-schema retail_failtest_b",
+    "task message: SystemExit: 1",
+    "task trace: SystemExit: 1",
+    "failed stage: bronze",
+    "pipeline error: QualityGateError: check=feed_every_file_has_rows status=FAIL observed=1 expected=2",
+    "quality check: check=bronze_has_rows status=PASS observed=1 expected=> 0",
+    "quality check: check=bronze_null_invoice status=PASS observed=0 expected=0",
+    "quality check: check=feed_every_file_has_rows status=FAIL observed=1 expected=2",
+    "quality check: check=feed_rows_match_file_day status=PASS observed=0 expected=0",
+    "rows written: feed_files=2"
+   ],
+   "failed_checks": [
+    "feed_every_file_has_rows"
+   ],
+   "stage": "bronze",
+   "written": [],
+   "has_run_record": true
+  }
+ },
+ {
+  "id": "g06",
+  "split": "test",
+  "cause": "missing_input",
+  "source": "databricks",
+  "evidence": {
+   "job": "retail-pipeline",
+   "task": "load",
+   "lines": [
+    "task: load FAILED",
+    "task command: run --env databricks --schema retail_failtest_c --stages silver",
+    "task message: SystemExit: 1",
+    "task trace: SystemExit: 1",
+    "failed stage: silver",
+    "pipeline error: AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `workspace`.`retail_failtest_c`.`bronze_online_retail_ii` cannot be found. Verify the spelling and correctness of the schema and catalog.",
+    "pipeline error: Search path: [`system`.`builtin`, `system`.`ai`, `system`.`session`, `workspace`.`default`].",
+    "pipeline error: If you did not qualify the name with a schema, verify the current_schema() output, or qualify the name with the correct schema and catalog.",
+    "pipeline error: To tolerate the error on drop use DROP VIEW IF EXISTS or DROP TABLE IF EXISTS. SQLSTATE: 42P01;",
+    "pipeline error: 'Aggregate [unresolvedalias(count(1))]",
+    "pipeline error: +- 'UnresolvedRelation [workspace, retail_failtest_c, bronze_online_retail_ii], [], false",
+    "pipeline error: org.apache.spark.sql.catalyst.ExtendedAnalysisException"
+   ],
+   "failed_checks": [],
+   "stage": "silver",
+   "written": [],
+   "has_run_record": true
+  }
+ },
+ {
+  "id": "g07",
+  "split": "test",
+  "cause": "unknown",
+  "source": "databricks",
+  "evidence": {
+   "job": "retail-pipeline",
+   "task": "load",
+   "lines": [
+    "task: load FAILED",
+    "task command: run --env databricks --catalog retail_prod --stages silver",
+    "task message: SystemExit: 1",
+    "task trace: SystemExit: 1",
+    "run log: no entry for this run"
+   ],
+   "failed_checks": [],
+   "stage": null,
+   "written": [],
+   "has_run_record": false
+  }
+ },
+ {
+  "id": "g08",
+  "split": "test",
+  "cause": "wrong_setting",
+  "source": "databricks",
+  "evidence": {
+   "job": "retail-pipeline",
+   "task": "load",
+   "lines": [
+    "task: load FAILED",
+    "task command: run --env databricks --catalog retail_prod --stages silver",
+    "task message: SystemExit: AnalysisException: [NO_SUCH_CATALOG_EXCEPTION] Catalog 'retail_prod' was not found. Please verify the catalog name and then retry the query or command again. SQLSTATE: 42704",
+    "task trace: SystemExit: AnalysisException: [NO_SUCH_CATALOG_EXCEPTION] Catalog 'retail_prod' was not found. Please verify the catalog name and then retry the query or command again. SQLSTATE: 42704",
+    "run log: no entry for this run"
+   ],
+   "failed_checks": [],
+   "stage": null,
+   "written": [],
+   "has_run_record": false
+  }
+ },
+ {
+  "id": "g09",
+  "split": "test",
+  "cause": "access_denied",
+  "source": "databricks",
+  "evidence": {
+   "job": "retail-pipeline",
+   "task": "load",
+   "lines": [
+    "task: load FAILED",
+    "task command: run --env databricks --catalog samples --schema retail --stages silver",
+    "task message: SystemExit: UnknownException: (com.databricks.sql.managedcatalog.acl.UnauthorizedAccessException) PERMISSION_DENIED: User does not have CREATE SCHEMA on Catalog 'samples'.",
+    "task trace: SystemExit: UnknownException: (com.databricks.sql.managedcatalog.acl.UnauthorizedAccessException) PERMISSION_DENIED: User does not have CREATE SCHEMA on Catalog 'samples'.",
+    "run log: no entry for this run"
+   ],
+   "failed_checks": [],
+   "stage": null,
+   "written": [],
+   "has_run_record": false
+  }
+ },
+ {
+  "id": "g10",
+  "split": "test",
+  "cause": "wrong_setting",
+  "source": "databricks",
+  "evidence": {
+   "job": "retail-pipeline",
+   "task": "load",
+   "lines": [
+    "task: load FAILED",
+    "task command: run --env databricks --schema retail_failtest_d --stages bronzee",
+    "task message: SystemExit: ValueError: unknown stages ['bronzee'], expected land,bronze,silver,gold",
+    "task trace: SystemExit: ValueError: unknown stages ['bronzee'], expected land,bronze,silver,gold",
+    "run log: no entry for this run"
+   ],
+   "failed_checks": [],
+   "stage": null,
+   "written": [],
+   "has_run_record": false
+  }
+ },
+ {
+  "id": "g11",
+  "split": "test",
+  "cause": "source_changed",
+  "source": "databricks",
+  "evidence": {
+   "job": "retail-daily",
+   "task": "load",
+   "lines": [
+    "task: load FAILED",
+    "task command: daily --env databricks --daily-schema retail_failtest_e",
+    "task message: SystemExit: SourceIntegrityError: unexpected columns in sales_2011-12-12.csv: found ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Unit Cost', 'Customer ID', 'Country'], expected ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Price', 'Customer ID', 'Country']",
+    "task trace: SystemExit: SourceIntegrityError: unexpected columns in sales_2011-12-12.csv: found ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Unit Cost', 'Customer ID', 'Country'], expected ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Price', 'Customer ID', 'Country']",
+    "failed stage: bronze",
+    "pipeline error: SourceIntegrityError: unexpected columns in sales_2011-12-12.csv: found ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Unit Cost', 'Customer ID', 'Country'], expected ['Invoice', 'StockCode', 'Description', 'Quantity', 'InvoiceDate', 'Price', 'Customer ID', 'Country']",
+    "rows written: feed_files=1"
+   ],
+   "failed_checks": [],
+   "stage": "bronze",
+   "written": [],
+   "has_run_record": true
+  }
+ },
+ {
+  "id": "g12",
+  "split": "test",
+  "cause": "missing_input",
+  "source": "databricks",
+  "evidence": {
+   "job": "retail-pipeline",
+   "task": "load",
+   "lines": [
+    "task: load FAILED",
+    "task command: run --env databricks --schema retail_failtest_d --stages bronze",
+    "task message: SystemExit: FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/workspace/retail_failtest_d/raw/online_retail_ii/online_retail_ii_2009_2010.csv'",
+    "task trace: SystemExit: FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/workspace/retail_failtest_d/raw/online_retail_ii/online_retail_ii_2009_2010.csv'",
+    "failed stage: bronze",
+    "pipeline error: FileNotFoundError: [Errno 2] No such file or directory: '/Volumes/workspace/retail_failtest_d/raw/online_retail_ii/online_retail_ii_2009_2010.csv'"
+   ],
+   "failed_checks": [],
+   "stage": "bronze",
+   "written": [],
+   "has_run_record": true
+  }
+ }
+]

@@ -5,7 +5,7 @@ import zipfile
 import pandas as pd
 import pytest
 
-from retail_platform import config, ingestion
+from retail_platform import bronze, config, ingestion
 
 
 def _make_zip(path):
@@ -47,3 +47,12 @@ def test_convert_keeps_values_as_text(tmp_path):
     assert '"15CM ""CHRISTMAS"", GLASS"' in text and "13085.0" in text
     _, converted_again = ingestion.convert_workbook(str(source), str(tmp_path))
     assert not converted_again
+
+
+@pytest.mark.parametrize("header", ["Invoice,StockCode,Description,Quantity,InvoiceDate,Unit Cost,Customer ID,Country",
+                                    "Invoice,StockCode,Description,Price,InvoiceDate,Quantity,Customer ID,Country", ""])
+def test_renamed_or_swapped_columns_are_rejected(tmp_path, header):
+    path = tmp_path / "sales_2010-12-01.csv"
+    path.write_text(header + "\n", encoding="utf-8")
+    with pytest.raises(ingestion.SourceIntegrityError, match="unexpected columns in sales_2010-12-01.csv"):
+        bronze.check_headers([str(path)])

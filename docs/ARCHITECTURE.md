@@ -26,7 +26,7 @@ flowchart LR
 | Stage | Module | Output | Gate (pipeline stops if it fails) |
 | --- | --- | --- | --- |
 | land | `ingestion.py` | zip and CSV files in the landing folder or volume | Checksum equals the pinned SHA-256; workbook has the two expected sheets |
-| bronze | `bronze.py` | `bronze_online_retail_ii` | Row count equals UCI's published 1,067,371; no missing invoice numbers |
+| bronze | `bronze.py` | `bronze_online_retail_ii` | Column names and order equal the agreed layout. Row count equals UCI's published 1,067,371; no missing invoice numbers |
 | silver | `silver.py` | `silver_sales_lines`, `silver_quarantine` | silver + quarantine + removed = bronze, row for row; typed values not null; sales positive; cancellations negative. Quarantine above 1% only warns. |
 | gold | `gold.py` | four KPI tables | Daily and monthly gross sales equal silver to the penny (3 decimals); orders equal; net = gross − cancelled |
 
@@ -94,5 +94,5 @@ On both, silver, quarantine and all four gold tables then equalled the full load
 ## Next steps
 
 1. Done: questions in plain English ([Ask your sales data](ASK_YOUR_DATA.md), [decision 0005](decisions/0005-ask-your-data-with-checked-sql.md)).
-2. Explain failed pipeline runs from the run log.
+2. Done: explanations of failed runs ([Explain failed runs](EXPLAIN_FAILED_RUNS.md), [decision 0006](decisions/0006-explain-failures-from-a-fixed-runbook.md)).
 3. Explain drops in sales.

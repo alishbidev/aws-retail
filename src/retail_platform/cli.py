@@ -86,11 +86,12 @@ def main(argv: list[str] | None = None) -> int:
             stages = tuple(s.strip() for s in args.stages.split(",") if s.strip())
             unknown = set(stages) - set(pipeline.STAGES)
             if unknown:
-                parser.error(f"unknown stages: {sorted(unknown)}")
+                raise ValueError(f"unknown stages {sorted(unknown)}, expected {','.join(pipeline.STAGES)}")
             report = pipeline.run_pipeline(get_spark(), full, stages=stages)
-    except Exception:  # noqa: BLE001 - already logged and recorded by the pipeline
+    except Exception as error:  # noqa: BLE001 - already logged and recorded by the pipeline
         # Raise rather than return: a Databricks wheel task ignores the entry point's return value.
-        raise SystemExit(1) from None
+        # A text message still exits with 1, and is the only trace if the run log could not be written.
+        raise SystemExit(pipeline.describe_error(error)[:1000]) from None
     print(json.dumps({"run_id": report.run_id, "status": report.status, "rows": report.row_counts,
                       "seconds": report.stage_seconds}, indent=2))
     return 0

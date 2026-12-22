@@ -37,6 +37,23 @@ class RunReport:
     finished_at: str | None = None
 
 
+def describe_error(error: BaseException) -> str:
+    """One readable message. Spark's Java errors bury the reason under wrappers and stack frames."""
+    text = str(error).split("\n\nJVM stacktrace:")[0]  # Databricks appends the Java trace to the message
+    if "\tat " in text:
+        lines = [line.strip() for line in text.splitlines()]
+        causes = [line.removeprefix("Caused by: ") for line in lines if line.startswith("Caused by: ")]
+        first = next((line.removeprefix(": ") for line in lines if line.startswith(": ")), lines[0])
+        text = causes[-1] if causes else first
+        if causes:  # keep the detail lines that follow the last cause, up to its stack frames
+            start = max(i for i, line in enumerate(lines) if line.startswith("Caused by: ")) + 1
+            for line in lines[start:]:
+                if line.startswith("at "):
+                    break
+                text += "\n" + line
+    return f"{type(error).__name__}: {text}"[:2000]
+
+
 def new_run_id() -> str:
     return datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:6]
 
@@ -96,7 +113,7 @@ def run_pipeline(spark: SparkSession, settings: Settings, *, stages: tuple[str, 
     except Exception as error:  # recorded, logged, then re-raised to fail the job
         report.status = "failed"
         report.failed_stage = stage
-        report.error = f"{type(error).__name__}: {error}"[:2000]
+        report.error = describe_error(error)
         LOGGER.error("run=%s stage=%s status=failed error=%s", report.run_id, stage, report.error)
         raise
     finally:

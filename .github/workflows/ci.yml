@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-java@v6
         with: {distribution: temurin, java-version: "17"}
       - run: pip install -e ".[dev]"
-      - run: ruff check src tests apps
+      - run: ruff check src tests apps evals
       - run: pytest -q
       - run: python scripts/run_demo.py
       - run: pip install build && python -m build --wheel
