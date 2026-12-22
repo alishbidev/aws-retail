@@ -1,0 +1,262 @@
+{
+  "at": "2026-12-22T11:31:17+00:00",
+  "test_from": "2010-12-01",
+  "by_sensitivity": {
+    "Fewer alerts": {
+      "days_tested": 290,
+      "caught_pct": {
+        "Day loaded twice (sales and orders doubled)": 38.6,
+        "Day loaded three times": 85.9,
+        "Half of the orders missing": 35.5,
+        "Two thirds of the orders missing": 87.2,
+        "90% of the orders missing": 100.0,
+        "All prices halved": 5.2,
+        "Prices ten times too high": 98.3,
+        "Cancellations worth half a normal day": 100.0,
+        "Cancellations worth 20% of a normal day": 8.3,
+        "Day missing completely": 99.0
+      },
+      "flagged_without_planting": 15,
+      "closed_periods": 6
+    },
+    "Normal": {
+      "days_tested": 289,
+      "caught_pct": {
+        "Day loaded twice (sales and orders doubled)": 54.0,
+        "Day loaded three times": 93.8,
+        "Half of the orders missing": 48.1,
+        "Two thirds of the orders missing": 93.8,
+        "90% of the orders missing": 100.0,
+        "All prices halved": 11.8,
+        "Prices ten times too high": 99.7,
+        "Cancellations worth half a normal day": 100.0,
+        "Cancellations worth 20% of a normal day": 8.3,
+        "Day missing completely": 99.0
+      },
+      "flagged_without_planting": 16,
+      "closed_periods": 6
+    },
+    "More alerts": {
+      "days_tested": 282,
+      "caught_pct": {
+        "Day loaded twice (sales and orders doubled)": 73.4,
+        "Day loaded three times": 98.2,
+        "Half of the orders missing": 70.2,
+        "Two thirds of the orders missing": 98.9,
+        "90% of the orders missing": 100.0,
+        "All prices halved": 29.4,
+        "Prices ten times too high": 100.0,
+        "Cancellations worth half a normal day": 100.0,
+        "Cancellations worth 20% of a normal day": 8.5,
+        "Day missing completely": 98.9
+      },
+      "flagged_without_planting": 23,
+      "closed_periods": 6
+    }
+  },
+  "flagged_days": [
+    {
+      "date": "2010-12-12",
+      "until": null,
+      "kind": "orders",
+      "text": "Orders were 44, 50% below normal (87; usual range 46 to 165).",
+      "detail": ""
+    },
+    {
+      "date": "2010-12-19",
+      "until": null,
+      "kind": "sales",
+      "text": "Sales were £7,288, 73% below normal (£27,023; usual range £12,488 to £58,479).",
+      "detail": ""
+    },
+    {
+      "date": "2010-12-19",
+      "until": null,
+      "kind": "orders",
+      "text": "Orders were 23, 66% below normal (68; usual range 35 to 133).",
+      "detail": ""
+    },
+    {
+      "date": "2010-12-22",
+      "until": null,
+      "kind": "sales",
+      "text": "Sales were £4,857, 88% below normal (£39,397; usual range £17,708 to £87,650).",
+      "detail": ""
+    },
+    {
+      "date": "2010-12-22",
+      "until": null,
+      "kind": "orders",
+      "text": "Orders were 16, 81% below normal (83; usual range 41 to 168).",
+      "detail": ""
+    },
+    {
+      "date": "2010-12-23",
+      "until": null,
+      "kind": "sales",
+      "text": "Sales were £11,265, 69% below normal (£36,927; usual range £16,598 to £82,154).",
+      "detail": ""
+    },
+    {
+      "date": "2010-12-23",
+      "until": null,
+      "kind": "orders",
+      "text": "Orders were 27, 65% below normal (77; usual range 38 to 158).",
+      "detail": ""
+    },
+    {
+      "date": "2010-12-24",
+      "until": "2011-01-03",
+      "kind": "closed",
+      "text": "No sales on a day that is normally open. A public holiday, or missing data?",
+      "detail": ""
+    },
+    {
+      "date": "2011-01-04",
+      "until": null,
+      "kind": "sales",
+      "text": "Sales were £15,325, 61% below normal (£39,666; usual range £17,829 to £88,249).",
+      "detail": ""
+    },
+    {
+      "date": "2011-01-18",
+      "until": null,
+      "kind": "sales",
+      "text": "Sales were £94,365, 170% above normal (£34,980; usual range £14,463 to £84,602).",
+      "detail": "One order from United Kingdom makes up £77,184 of this."
+    },
+    {
+      "date": "2011-01-18",
+      "until": null,
+      "kind": "cancellations",
+      "text": "£77,297 cancelled, 221% of a normal day's sales.",
+      "detail": "One cancellation from United Kingdom makes up £77,184 of this."
+    },
+    {
+      "date": "2011-02-06",
+      "until": null,
+      "kind": "sales",
+      "text": "Sales were £3,440, 61% below normal (£8,902; usual range £3,948 to £20,072).",
+      "detail": ""
+    },
+    {
+      "date": "2011-02-06",
+      "until": null,
+      "kind": "orders",
+      "text": "Orders were 11, 73% below normal (41; usual range 17 to 102).",
+      "detail": ""
+    },
+    {
+      "date": "2011-04-18",
+      "until": null,
+      "kind": "cancellations",
+      "text": "£23,607 cancelled, 90% of a normal day's sales.",
+      "detail": "One cancellation from United Kingdom makes up £22,998 of this."
+    },
+    {
+      "date": "2011-04-22",
+      "until": "2011-04-25",
+      "kind": "closed",
+      "text": "No sales on a day that is normally open. A public holiday, or missing data?",
+      "detail": ""
+    },
+    {
+      "date": "2011-04-29",
+      "until": "2011-04-29",
+      "kind": "closed",
+      "text": "No sales on a day that is normally open. A public holiday, or missing data?",
+      "detail": ""
+    },
+    {
+      "date": "2011-05-01",
+      "until": null,
+      "kind": "orders",
+      "text": "Orders were 18, 50% below normal (36; usual range 22 to 59).",
+      "detail": ""
+    },
+    {
+      "date": "2011-05-02",
+      "until": "2011-05-02",
+      "kind": "closed",
+      "text": "No sales on a day that is normally open. A public holiday, or missing data?",
+      "detail": ""
+    },
+    {
+      "date": "2011-05-08",
+      "until": null,
+      "kind": "orders",
+      "text": "Orders were 63, 86% above normal (34; usual range 22 to 53).",
+      "detail": ""
+    },
+    {
+      "date": "2011-05-30",
+      "until": "2011-05-30",
+      "kind": "closed",
+      "text": "No sales on a day that is normally open. A public holiday, or missing data?",
+      "detail": ""
+    },
+    {
+      "date": "2011-06-05",
+      "until": null,
+      "kind": "orders",
+      "text": "Orders were 67, 135% above normal (29; usual range 15 to 54).",
+      "detail": ""
+    },
+    {
+      "date": "2011-08-29",
+      "until": "2011-08-29",
+      "kind": "closed",
+      "text": "No sales on a day that is normally open. A public holiday, or missing data?",
+      "detail": ""
+    },
+    {
+      "date": "2011-08-31",
+      "until": null,
+      "kind": "cancellations",
+      "text": "£8,757 cancelled, 26% of a normal day's sales.",
+      "detail": "One cancellation from United Kingdom makes up £3,970 of this."
+    },
+    {
+      "date": "2011-10-11",
+      "until": null,
+      "kind": "cancellations",
+      "text": "£11,882 cancelled, 27% of a normal day's sales.",
+      "detail": "One cancellation from United Kingdom makes up £9,467 of this."
+    },
+    {
+      "date": "2011-10-30",
+      "until": null,
+      "kind": "orders",
+      "text": "Orders were 96, 127% above normal (42; usual range 22 to 81).",
+      "detail": ""
+    },
+    {
+      "date": "2011-11-06",
+      "until": null,
+      "kind": "orders",
+      "text": "Orders were 102, 135% above normal (43; usual range 24 to 77).",
+      "detail": ""
+    },
+    {
+      "date": "2011-12-09",
+      "until": null,
+      "kind": "sales",
+      "text": "Sales were £198,095, 260% above normal (£54,961; usual range £19,153 to £157,717).",
+      "detail": "One order from United Kingdom makes up £168,470 of this."
+    },
+    {
+      "date": "2011-12-09",
+      "until": null,
+      "kind": "orders",
+      "text": "Orders were 44, 54% below normal (96; usual range 58 to 161).",
+      "detail": ""
+    },
+    {
+      "date": "2011-12-09",
+      "until": null,
+      "kind": "cancellations",
+      "text": "£168,564 cancelled, 307% of a normal day's sales.",
+      "detail": "One cancellation from United Kingdom makes up £168,470 of this."
+    }
+  ]
+}

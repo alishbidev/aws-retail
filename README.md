@@ -41,6 +41,8 @@ A local web page answers plain-English questions from the gold tables, with a ch
 
 The **Sales drops** page shows what drove a weekly or monthly fall: trading days, number of orders, order size or cancellations, and which countries and products moved most. The parts always add up to the total. It found the right cause and exact amount in **19 of 19** planted changes, after corrections to the test itself. See [Explain sales drops](docs/EXPLAIN_SALES_DROPS.md).
 
+The **Unusual days** page lists days whose sales, orders or cancellations were far from normal, using fixed rules instead of AI. It caught **94%** or more of large planted problems, but only about half of the days with half their orders missing. See [Unusual days](docs/UNUSUAL_DAYS.md).
+
 The **Failed runs** page explains why a Databricks job failed, with the log lines that show it and what to do. It found the true cause of **22 of 23** failures it had not seen before. See [Explain failed runs](docs/EXPLAIN_FAILED_RUNS.md).
 
 ```powershell
@@ -50,7 +52,7 @@ The **Failed runs** page explains why a Databricks job failed, with the log line
 
 | Path | Contents |
 | --- | --- |
-| [`src/retail_ai/`](src/retail_ai/), [`apps/decision_intelligence/`](apps/decision_intelligence/) | Question answering, sales-drop analysis and failure explanations: SQL checks, contribution maths, runbook, scorers and web pages |
+| [`src/retail_ai/`](src/retail_ai/), [`apps/decision_intelligence/`](apps/decision_intelligence/) | Question answering, sales-drop analysis, unusual days and failure explanations: SQL checks, contribution maths, runbook, scorers and web pages |
 | [`evals/`](evals/) | Test questions with reference SQL, planted sales changes, failures caused on purpose, and the scored results |
 | [`src/retail_platform/`](src/retail_platform/) | Pipeline package: `ingestion`, `bronze`, `silver`, `gold`, `quality`, `pipeline`, `feed`, `daily`, `storage`, `cli` |
 | [`tests/`](tests/) | Unit tests per rule and metric, plus end-to-end pipeline tests (idempotency, failed-gate behaviour, daily load equals full load) |
