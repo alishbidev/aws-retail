@@ -49,7 +49,7 @@ The validation script was also run against a deliberately corrupted copy. It fla
 
 1. Click the **New Database Connection** button, the plug icon with a `+` at the top left. Or use the menu **Database → New Database Connection**.
 2. Choose **SQLite** and click **Next**.
-3. In **Path**, click **Open…** and pick `C:\Users\yunus\Desktop\Data Engineering\aws-retail\retail-practice.sqlite`.
+3. In **Path**, click **Open…** and pick `<project folder>\retail-practice.sqlite`.
 4. Click **Test Connection**. If DBeaver offers to **download driver files**, accept. This is the SQLite JDBC driver, downloaded once from Maven Central. Expect a **Connected** message.
 5. Click **Finish**. A connection named `retail-practice.sqlite` appears in **Database Navigator** on the left.
 

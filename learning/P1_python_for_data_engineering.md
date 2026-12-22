@@ -140,7 +140,7 @@ From this point on the connection cannot change data. This is defence in depth: 
 >>> import sqlite3, csv
 >>> from pathlib import Path
 >>> Path("scripts/retail_demo.py").resolve().parents[1]
-WindowsPath('C:/Users/yunus/Desktop/Data Engineering/aws-retail')
+WindowsPath('C:/Users/you/aws-retail')
 
 >>> connection = sqlite3.connect(":memory:")
 >>> connection.execute("SELECT 1 + 1").fetchone()

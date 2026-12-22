@@ -42,7 +42,7 @@ The test failures are real: the pipeline was broken on purpose, 17 times locally
 | When a job could not write its run log, Databricks showed only `SystemExit: 1`. | The real error is now passed on. |
 | Spark errors were saved with long Java traces that pushed out the reason. | The run log now keeps the root cause. |
 
-These fixes take effect on Databricks after the next `databricks bundle deploy`.
+These fixes have been running on Databricks since 2026-12-22.
 
 ## Limits
 

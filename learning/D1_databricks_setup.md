@@ -86,7 +86,7 @@ Expected result: both statements succeed. In **Catalog**, refresh and expand **w
 
 1. In **Catalog**, open **workspace → retail → raw** (the volume).
 2. Click **Upload to this volume**.
-3. Choose these three files from `C:\Users\yunus\Desktop\Data Engineering\aws-retail\data\sample\`: `stores.csv`, `sales_lines.csv` and `return_events.csv`.
+3. Choose these three files from `<project folder>\data\sample\`: `stores.csv`, `sales_lines.csv` and `return_events.csv`.
 4. Click **Upload**.
 
 Expected result: the volume lists the three files (about 100–300 bytes each).
@@ -95,7 +95,7 @@ Expected result: the volume lists the three files (about 100–300 bytes each).
 
 1. Go to **Workspace** and open your home folder (your user name).
 2. Click the **⋮** menu (or right-click) → **Import**.
-3. Choose **File** and browse to `C:\Users\yunus\Desktop\Data Engineering\aws-retail\learning\databricks\D1_first_notebook.py`.
+3. Choose **File** and browse to `<project folder>\learning\databricks\D1_first_notebook.py`.
 4. Click **Import**. The notebook opens with Markdown headings and code cells.
 
 At the top right, connect it to **Serverless** compute if it doesn't connect automatically.

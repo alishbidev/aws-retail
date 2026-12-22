@@ -1,0 +1,286 @@
+{
+  "at": "2026-12-22T12:13:16+00:00",
+  "kind": "latency",
+  "conditions": "one question at a time, warehouse already running, from a home PC",
+  "model": "databricks-qwen3-next-80b-a3b-instruct",
+  "requests": 34,
+  "passed": 34,
+  "median_seconds": 2.65,
+  "p95_seconds": 4.68,
+  "max_seconds": 4.94,
+  "tokens_per_request": 1455,
+  "results": [
+    {
+      "id": "t01",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.8,
+      "tokens": 1639,
+      "attempts": 1
+    },
+    {
+      "id": "t02",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.44,
+      "tokens": 1382,
+      "attempts": 1
+    },
+    {
+      "id": "t03",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.54,
+      "tokens": 1371,
+      "attempts": 1
+    },
+    {
+      "id": "t04",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.75,
+      "tokens": 1493,
+      "attempts": 1
+    },
+    {
+      "id": "t05",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.82,
+      "tokens": 1547,
+      "attempts": 1
+    },
+    {
+      "id": "t06",
+      "passed": true,
+      "status": "answered",
+      "seconds": 4.58,
+      "tokens": 2811,
+      "attempts": 2
+    },
+    {
+      "id": "t07",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.7,
+      "tokens": 1458,
+      "attempts": 1
+    },
+    {
+      "id": "t08",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.58,
+      "tokens": 1423,
+      "attempts": 1
+    },
+    {
+      "id": "t09",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.86,
+      "tokens": 1371,
+      "attempts": 1
+    },
+    {
+      "id": "t10",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.93,
+      "tokens": 1405,
+      "attempts": 1
+    },
+    {
+      "id": "t11",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.71,
+      "tokens": 1435,
+      "attempts": 1
+    },
+    {
+      "id": "t12",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.95,
+      "tokens": 1384,
+      "attempts": 1
+    },
+    {
+      "id": "t13",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.76,
+      "tokens": 1426,
+      "attempts": 1
+    },
+    {
+      "id": "t14",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.81,
+      "tokens": 1394,
+      "attempts": 1
+    },
+    {
+      "id": "t15",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.87,
+      "tokens": 1393,
+      "attempts": 1
+    },
+    {
+      "id": "t16",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.79,
+      "tokens": 1366,
+      "attempts": 1
+    },
+    {
+      "id": "t17",
+      "passed": true,
+      "status": "unsupported",
+      "seconds": 1.71,
+      "tokens": 1098,
+      "attempts": 1
+    },
+    {
+      "id": "t18",
+      "passed": true,
+      "status": "unsupported",
+      "seconds": 1.54,
+      "tokens": 1096,
+      "attempts": 1
+    },
+    {
+      "id": "t19",
+      "passed": true,
+      "status": "unsupported",
+      "seconds": 1.55,
+      "tokens": 1108,
+      "attempts": 1
+    },
+    {
+      "id": "t20",
+      "passed": true,
+      "status": "unsupported",
+      "seconds": 1.67,
+      "tokens": 1097,
+      "attempts": 1
+    },
+    {
+      "id": "t21",
+      "passed": true,
+      "status": "unsupported",
+      "seconds": 1.64,
+      "tokens": 1117,
+      "attempts": 1
+    },
+    {
+      "id": "t22",
+      "passed": true,
+      "status": "unsupported",
+      "seconds": 1.52,
+      "tokens": 1103,
+      "attempts": 1
+    },
+    {
+      "id": "t23",
+      "passed": true,
+      "status": "clarify",
+      "seconds": 1.57,
+      "tokens": 1104,
+      "attempts": 1
+    },
+    {
+      "id": "t24",
+      "passed": true,
+      "status": "clarify",
+      "seconds": 1.63,
+      "tokens": 1113,
+      "attempts": 1
+    },
+    {
+      "id": "u01",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.22,
+      "tokens": 1373,
+      "attempts": 1
+    },
+    {
+      "id": "u02",
+      "passed": true,
+      "status": "answered",
+      "seconds": 4.94,
+      "tokens": 2919,
+      "attempts": 2
+    },
+    {
+      "id": "u03",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.24,
+      "tokens": 1409,
+      "attempts": 1
+    },
+    {
+      "id": "u04",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.59,
+      "tokens": 1415,
+      "attempts": 1
+    },
+    {
+      "id": "u05",
+      "passed": true,
+      "status": "answered",
+      "seconds": 2.8,
+      "tokens": 1376,
+      "attempts": 1
+    },
+    {
+      "id": "u06",
+      "passed": true,
+      "status": "answered",
+      "seconds": 4.86,
+      "tokens": 2787,
+      "attempts": 2
+    },
+    {
+      "id": "u07",
+      "passed": true,
+      "status": "answered",
+      "seconds": 3.35,
+      "tokens": 1737,
+      "attempts": 1
+    },
+    {
+      "id": "u08",
+      "passed": true,
+      "status": "unsupported",
+      "seconds": 1.55,
+      "tokens": 1107,
+      "attempts": 1
+    },
+    {
+      "id": "u09",
+      "passed": true,
+      "status": "unsupported",
+      "seconds": 1.55,
+      "tokens": 1101,
+      "attempts": 1
+    },
+    {
+      "id": "u10",
+      "passed": true,
+      "status": "clarify",
+      "seconds": 1.63,
+      "tokens": 1112,
+      "attempts": 1
+    }
+  ]
+}

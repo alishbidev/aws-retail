@@ -11,7 +11,7 @@ You need the gold tables in Databricks ([deployment guide](DEPLOY_DATABRICKS.md)
 .venv\Scripts\python -m streamlit run apps/decision_intelligence/app.py
 ```
 
-Open <http://localhost:8501>. The first question can take up to a minute while the SQL warehouse starts; after that, answers take about 6 seconds.
+Open <http://localhost:8501>. The first question can take up to a minute while the SQL warehouse starts; after that, answers usually take about 3 seconds.
 
 | Setting (environment variable) | Default |
 | --- | --- |
@@ -47,15 +47,18 @@ Expected figures come from reference SQL run on the same tables. The pass mark w
 | --- | --- | ---: |
 | `test_run1` | 24, never used for tuning | **23 / 24 (96%)** |
 | `test2_run1` | 10 new ones, written after the first fix | **9 / 10 (90%)** |
-| `test_run3`, final version | the same 24 | 24 / 24 |
-| `test2_run3`, final version | the same 10 | 10 / 10 |
+| `test_run3`, after the fixes | the same 24 | 24 / 24 |
+| `test2_run3`, after the fixes | the same 10 | 10 / 10 |
+| `test_run4` and `test2_run4`, after a wording fix | the same 34 | 34 / 34 |
 
-**Use the first two rows to judge quality.** The last two were measured after fixing the failures the first two revealed, so they show that the fixes work, not how the page does on new questions.
+**Use the first two rows to judge quality.** The others were measured after fixing the failures the first two revealed, so they show that the fixes work, not how the page does on new questions.
 
 The two failures:
 
 - *"On which single day were total gross sales highest?"* returned the UK's figure (£193,467) as if it were the total (£198,095). This was a confident wrong answer. Such queries are now blocked by the last check in the table above.
 - *"How many orders came from France in October 2011?"* got a needless question back, because the model did not know which countries exist. It now receives the list.
+
+The wording fix came from trying the page by hand. The answer to "Top 5 countries outside the UK" called the Netherlands the top country without saying "outside the UK". The figures were right, so the scorer had passed it. **The scorer checks figures, not whether a sentence is complete.**
 
 Models were compared on 8 separate tuning questions. Qwen3-Next 80B, Llama 3.3 70B and Llama 4 Maverick each passed all 8 in the last round. Qwen3-Next was chosen for being slightly faster, with every sentence passing the number check. That is too few questions to call it the better model.
 

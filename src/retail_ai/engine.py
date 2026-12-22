@@ -65,6 +65,7 @@ SUMMARY_PROMPT = """Answer the question in one or two short sentences, using onl
 - Copy numbers from the result. You may round them. Do not calculate new ones such as differences or percentages.
 - Money is in pounds: write £ with thousands separators. Columns ending in _pct are percentages.
 - If there are more than 3 rows, mention only the first or most notable one or two; the reader sees the full table.
+- Repeat any limit in the question, such as "outside the UK" or a period, so the sentence is true on its own.
 - Do not explain causes. Do not mention SQL, tables or columns."""
 
 

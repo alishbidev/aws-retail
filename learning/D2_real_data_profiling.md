@@ -36,7 +36,7 @@ flowchart LR
 
 ## 4. Run it
 
-1. **Workspace → your folder → ⋮ → Import → File**, then choose `C:\Users\yunus\Desktop\Data Engineering\aws-retail\learning\databricks\D2_online_retail_ingest_and_profile.py`.
+1. **Workspace → your folder → ⋮ → Import → File**, then choose `<project folder>\learning\databricks\D2_online_retail_ingest_and_profile.py`.
 2. Connect the notebook to **Serverless** compute.
 3. Run the cells one at a time with **Shift+Enter**.
 4. In the Step 4 profiling cells, **write down your guess before running each one**. The surprises are the lesson.

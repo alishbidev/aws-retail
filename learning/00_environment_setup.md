@@ -13,13 +13,13 @@
 
 | Component | Status | Evidence |
 | --- | --- | --- |
-| Python | ✅ Works | `C:\Users\yunus\AppData\Local\Python\bin\python.exe` exists and reports **Python 3.15.2**. It launches `C:\Users\yunus\AppData\Local\Python\pythoncore-3.15-64\python.exe`. |
+| Python | ✅ Works | `%LOCALAPPDATA%\Python\bin\python.exe` exists and reports **Python 3.15.2**. It launches `%LOCALAPPDATA%\Python\pythoncore-3.15-64\python.exe`. |
 | `python` command | ✅ Works | `python --version` prints 3.15.2. A WindowsApps alias appears first in `Get-Command python -All` but resolves to the same interpreter. |
 | SQLite engine | ✅ Works | Python's built-in `sqlite3` module reports **SQLite 3.53.4**. No separate install is needed. |
 | `sqlite3.exe` (official CLI) | ❌ Not installed | `Get-Command sqlite3` finds nothing. Not required: use `scripts/run_sql.py` or a GUI tool. |
 | Git | ✅ Works | **git 2.56.1.windows.1** at `C:\Program Files\Git\cmd\git.exe`. |
 | VS Code | ✅ Installed | `code` is on PATH. It has the Python, Pylance, Jupyter and Rainbow CSV extensions, but **no SQLite extension**. |
-| DBeaver | ✅ Installed 2026-12-21 | **DBeaver Community 26.3.0**, installed per user with winget (`DBeaver.DBeaver.Community`; installer hash verified by winget). Program: `C:\Users\yunus\AppData\Local\DBeaver\dbeaver.exe`. Start menu: **DBeaver Community → DBeaver**. |
+| DBeaver | ✅ Installed 2026-12-21 | **DBeaver Community 26.3.0**, installed per user with winget (`DBeaver.DBeaver.Community`; installer hash verified by winget). Program: `%LOCALAPPDATA%\DBeaver\dbeaver.exe`. Start menu: **DBeaver Community → DBeaver**. |
 | DB Browser for SQLite | ❌ Not installed | Available as `DBBrowserForSQLite.DBBrowserForSQLite` (3.13.1). |
 | Docker | ❌ Not installed | Not needed until Module 11. |
 | Repository | ✅ Present | `aws-retail` is a Git repository on branch `main` with **no commits yet**. Every file is untracked. |
@@ -33,7 +33,7 @@ Every instruction in these modules is labelled with one of these environments.
 
 | Label | What it is | How to open it | What the prompt looks like |
 | --- | --- | --- | --- |
-| **PowerShell** | The Windows command line | Start menu → "Terminal", or VS Code → Terminal → New Terminal | `PS C:\Users\yunus\...>` |
+| **PowerShell** | The Windows command line | Start menu → "Terminal", or VS Code → Terminal → New Terminal | `PS C:\Users\you\...>` |
 | **Python script** | A `.py` file run *from* PowerShell | Type `python path\to\script.py` in PowerShell | Same PowerShell prompt |
 | **Python shell** | Interactive Python, one line at a time | Type `python` in PowerShell; type `exit()` to leave | `>>>` |
 | **SQL editor** | Where you type and run SQL | DBeaver (recommended) or `scripts/run_sql.py` | An editor tab, no prompt |
@@ -69,7 +69,7 @@ Expected output: winget downloads the installer, may show a Windows permission p
 **Environment: PowerShell.** Open a terminal and go to the repository folder.
 
 ```powershell
-cd "C:\Users\yunus\Desktop\Data Engineering\aws-retail"
+cd "<project folder>"
 ```
 
 **Check 1: the Python version.**
@@ -78,7 +78,7 @@ cd "C:\Users\yunus\Desktop\Data Engineering\aws-retail"
 python --version
 ```
 
-Expected output: `Python 3.15.2`. If `python` is not found, use the full path `C:\Users\yunus\AppData\Local\Python\bin\python.exe` everywhere instead.
+Expected output: `Python 3.15.2`. If `python` is not found, use the full path `%LOCALAPPDATA%\Python\bin\python.exe` everywhere instead.
 
 **Check 2: the SQLite version inside Python.**
 

@@ -1,24 +1,33 @@
-# AWS Retail · Store Return-Rate Demo
+# Retail data platform with an AI assistant
 
-**Which stores had unusually high return rates in March 2026?** Open the local dashboard to see the flagged stores, verify the result against an expected CSV, and simulate a failed data load. The business rule flags stores with at least 50 completed-sale units and a return rate of 20% or higher.
+Ask a shop's sales data questions in plain English, see what drove a drop in sales, spot unusual days and find out why a data job failed. It runs on **1,067,371 real transactions** in a free Databricks account.
 
-| Flagged store | Units sold | Units returned | Return rate |
-| --- | ---: | ---: | ---: |
-| Seattle Downtown | 200 | 60 | 30.00% |
-| Boston Back Bay | 100 | 20 | 20.00% |
+**[See the walkthrough](docs/WALKTHROUGH.md)**: four examples with screenshots, nothing to install.
 
-**Review in two minutes.** From the repo root, run `python scripts/serve_demo.py`, then open [the local dashboard](http://127.0.0.1:8765/). Select **Simulate failed load** to see how the app reports a pipeline problem, then select **Run report** to recover. The [quickstart](docs/QUICKSTART.md) shows how to verify the API output and trace a failure to the server logs.
+[![A question about the top five countries, answered with a sentence, a warning, a chart and a table](docs/images/ask.png)](docs/WALKTHROUGH.md)
 
-```text
-Dashboard request → Local HTTP API → Load fixtures into SQLite → Run reference SQL
-Dashboard table   ← Local HTTP API ← JSON result rows          ← Query result
+```mermaid
+flowchart LR
+    src["Public sales data"] --> pipe["Pipeline<br/>bronze → silver → gold<br/>a quality check at each step"]
+    pipe --> gold[("Four gold tables<br/>in Databricks")]
+    gold --> check["Checks and<br/>calculations in code"]
+    check --> app["Web app<br/>four pages"]
+    model["AI model"] <--> check
 ```
 
-The query measures units sold in March that were also returned in March. It attributes each return to the original selling store and excludes pending returns and canceled sales. Use the result to prioritize investigation into returns at flagged stores. The rate alone provides no evidence about the cause.
+| | Measured result |
+| --- | --- |
+| Questions answered correctly, first try on unseen questions | **32 of 34** |
+| Causes found for unseen job failures | **22 of 23** |
+| Unusual days caught when half the orders are missing | **48%**, the weakest result |
 
-## Retail data platform (real data)
+The [release checklist](docs/RELEASE_CHECKLIST.md) lists what was tested and what is still missing. Despite the repository's name, nothing runs on AWS yet.
 
-The second part of the repo is a Spark pipeline over **1,067,371 real transactions** (UCI Online Retail II, CC BY 4.0). It lands the source with checksum verification and builds bronze, silver and gold tables. A quality gate guards every layer, and every run is logged. The same code runs locally and as a Databricks job. See [Architecture](docs/ARCHITECTURE.md), the [KPI contract](docs/BUSINESS_KPIS.md) and the [decision records](docs/decisions/).
+## Run the pipeline on your PC
+
+It lands the source with checksum verification and builds bronze, silver and gold tables. A quality gate guards every layer, and every run is logged. The same code runs locally and as a Databricks job. The data is UCI Online Retail II (CC BY 4.0). See [Architecture](docs/ARCHITECTURE.md), the [KPI contract](docs/BUSINESS_KPIS.md) and the [decision records](docs/decisions/).
+
+Needs Python 3.11 or later and Java 17. The first command installs about 1 GB of packages and can take several minutes.
 
 ```powershell
 python -m venv .venv; .venv\Scripts\pip install -e ".[dev]"
@@ -33,9 +42,9 @@ To replay the history as a daily feed and load only what is new (after a full ru
 .venv\Scripts\python -m retail_platform daily --env local
 ```
 
-Needs Java 17. The first run downloads 45 MB into `data/landing/` (gitignored) and writes tables to `data/lakehouse/`. To deploy to Databricks, see [Deploying to Databricks](docs/DEPLOY_DATABRICKS.md).
+The first run downloads 45 MB into `data/landing/` (gitignored) and writes tables to `data/lakehouse/`. To deploy to Databricks, see [Deploying to Databricks](docs/DEPLOY_DATABRICKS.md). To delete it all again, see [Remove the project](docs/REMOVE.md).
 
-### Ask your sales data
+## The web app
 
 A local web page answers plain-English questions from the gold tables, with a chart, the definition used and the exact SQL. Generated SQL is checked before it runs: read-only, four tables, known functions. On questions it had not been tuned for, it got **23 of 24** and then **9 of 10** right; the failures are [described with the results](docs/ASK_YOUR_DATA.md#measured-results-2026-12-22). See [Ask your sales data](docs/ASK_YOUR_DATA.md).
 
@@ -60,6 +69,24 @@ The **Failed runs** page explains why a Databricks job failed, with the log line
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Lint, tests, the SQLite demo check and the wheel build |
 
 ## Store return-rate demo (SQLite)
+
+A small, separate example with made-up data. It needs only Python.
+
+**Which stores had unusually high return rates in March 2026?** Open the local dashboard to see the flagged stores, verify the result against an expected CSV, and simulate a failed data load. The business rule flags stores with at least 50 completed-sale units and a return rate of 20% or higher.
+
+| Flagged store | Units sold | Units returned | Return rate |
+| --- | ---: | ---: | ---: |
+| Seattle Downtown | 200 | 60 | 30.00% |
+| Boston Back Bay | 100 | 20 | 20.00% |
+
+**Review in two minutes.** From the repo root, run `python scripts/serve_demo.py`, then open [the local dashboard](http://127.0.0.1:8765/). Select **Simulate failed load** to see how the app reports a pipeline problem, then select **Run report** to recover. The [quickstart](docs/QUICKSTART.md) shows how to verify the API output and trace a failure to the server logs.
+
+```text
+Dashboard request → Local HTTP API → Load fixtures into SQLite → Run reference SQL
+Dashboard table   ← Local HTTP API ← JSON result rows          ← Query result
+```
+
+The query measures units sold in March that were also returned in March. It attributes each return to the original selling store and excludes pending returns and canceled sales. Use the result to prioritize investigation into returns at flagged stores. The rate alone provides no evidence about the cause.
 
 | Path | Contents |
 | --- | --- |
