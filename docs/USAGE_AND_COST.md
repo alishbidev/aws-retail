@@ -27,6 +27,8 @@ The command uses your own Databricks login. The app's login is not allowed to re
 
 **Stopping the database sooner:** the database stays on for a while after its last query, and that time is billed. The page works out how long it would have been on with a 5-minute wait, using the real times of the queries.
 
+**A free account can't make this change.** Tried on 2026-12-23, Databricks answered: "Editing warehouse is not available to free users." Set it when you move to a paid account.
+
 ## First results (2026-12-23)
 
 These cover three days of building and testing, not normal use.

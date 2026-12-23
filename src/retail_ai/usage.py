@@ -229,7 +229,8 @@ def suggestions(summary: dict) -> list[dict]:
                    f"about {database['saved_pct']:.0f}%.",
             "catch": f"It would have started {database['extra_starts']} more times, and the first question after a pause "
                      "waits for the start.",
-            "how": "In Databricks, open SQL Warehouses, choose the warehouse, select Edit and change Auto stop."})
+            "how": "This needs a paid account: Databricks doesn't let free accounts edit the database. There, open SQL "
+                   "Warehouses, choose the warehouse, select Edit and change Auto stop."})
     failed = [r for r in summary["job_runs"] if r["result"] not in (None, "SUCCEEDED")]
     spent, lost = sum(r["cost"] for r in summary["job_runs"]), sum(r["cost"] for r in failed)
     if spent and 100 * lost / spent >= MIN_SAVING_PCT:

@@ -101,6 +101,7 @@ def test_suggestions_state_their_figures():
     assert [s["title"] for s in found] == ["Let the database stop after 5 minutes instead of 10",
                                            "Look at the job runs that failed"]
     assert found[0]["saving"] == pytest.approx(1.4 * 0.455, abs=0.001) and "22 minutes" in found[0]["why"]
+    assert "needs a paid account" in found[0]["how"]
     assert found[1]["saving"] == pytest.approx(0.35) and "1 of 2 runs failed" in found[1]["why"]
 
 
