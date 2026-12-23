@@ -6,6 +6,7 @@ __pycache__/
 /data/lakehouse/
 /data/lakehouse_daily/
 /data/ai_audit/
+/data/quality_rules/
 /.venv/
 *.egg-info/
 .pytest_cache/

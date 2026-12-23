@@ -21,7 +21,7 @@ You need the tables and jobs from [Deploying to Databricks](DEPLOY_DATABRICKS.md
 | Can read | Used by |
 | --- | --- |
 | The four gold tables | Ask your sales data, Sales drops, Unusual days |
-| `silver_sales_lines` (includes customer numbers, no names or addresses) | Sales drops, Unusual days |
+| `silver_sales_lines` (includes customer numbers, no names or addresses) | Sales drops, Unusual days, Suggested checks |
 | `pipeline_runs` in `retail` and `retail_daily`; status and logs of the two jobs | Failed runs |
 
 It also has general workspace access, because Databricks requires it for the AI model and the job logs.

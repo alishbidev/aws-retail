@@ -97,3 +97,4 @@ On both, silver, quarantine and all four gold tables then equalled the full load
 2. Done: explanations of failed runs ([Explain failed runs](EXPLAIN_FAILED_RUNS.md), [decision 0006](decisions/0006-explain-failures-from-a-fixed-runbook.md)).
 3. Done: what drove a drop in sales ([Explain sales drops](EXPLAIN_SALES_DROPS.md), [decision 0007](decisions/0007-explain-sales-drops-with-exact-contributions.md)).
 4. Done: a list of unusual days ([Unusual days](UNUSUAL_DAYS.md), [decision 0008](decisions/0008-find-unusual-days-with-simple-statistics.md)).
+5. Done: suggestions for missing data checks ([Suggested checks](SUGGESTED_CHECKS.md), [decision 0010](decisions/0010-suggest-data-checks-by-counting.md)).

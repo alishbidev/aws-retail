@@ -1,0 +1,219 @@
+{
+ "run_at": "2026-12-22T15:41:34+00:00",
+ "hidden": {
+  "rows": 1067371,
+  "found": {
+   "Quantity, price and time are present": {
+    "found": true,
+    "rules": [
+     "Quantity is never empty. Broken by 0.",
+     "Unit price is never empty. Broken by 0.",
+     "Invoice time is never empty. Broken by 0."
+    ]
+   },
+   "Invoice and stock code are present": {
+    "found": true,
+    "rules": [
+     "Invoice is never empty. Broken by 0.",
+     "Stock code is never empty. Broken by 0."
+    ]
+   },
+   "Invoice number format": {
+    "found": true,
+    "rules": [
+     "Invoice always looks like 999999 or C999999 (9 = any digit). Broken by 6."
+    ]
+   },
+   "Sales have a quantity above zero": {
+    "found": true,
+    "rules": [
+     "Quantity is always above zero for sale and zero price lines. Broken by 0."
+    ]
+   },
+   "Sales and cancellations have a price above zero": {
+    "found": true,
+    "rules": [
+     "Unit price is always above zero for cancellation and sale lines. Broken by 0."
+    ]
+   },
+   "Cancellations have a quantity below zero": {
+    "found": true,
+    "rules": [
+     "Quantity is always below zero for cancellation and stock adjustment lines. Broken by 0."
+    ]
+   },
+   "Service charges have no negative price": {
+    "found": false,
+    "rules": []
+   },
+   "No test records": {
+    "found": false,
+    "rules": []
+   },
+   "No exact duplicates": {
+    "found": false,
+    "rules": []
+   }
+  },
+  "rejected": [
+   {
+    "rule": "No two lines on a day are identical in every column.",
+    "broken": 34335,
+    "trial_alarms": 119
+   }
+  ]
+ },
+ "later": {
+  "learned_from": "2009-12-01 to 2011-06-30",
+  "tested_days": 138,
+  "suggested": 37,
+  "new": [
+   "Description is never empty for cancellation and sale lines.",
+   "The size of quantity is never above 200,000 for cancellation lines.",
+   "The size of quantity is never above 5,000 for service charge lines.",
+   "The size of quantity is never above 20,000 for stock adjustment lines.",
+   "Quantity is never above 50,000 for zero price lines.",
+   "Unit price is always zero for stock adjustment and zero price lines.",
+   "Unit price is never above 1,000 for cancellation lines.",
+   "Unit price is never above 5,000 for sale lines.",
+   "Unit price is never above 100,000 for service charge lines.",
+   "Country is never empty.",
+   "Customer ID always looks like 99999 (9 = any digit).",
+   "All lines with the same invoice on a day have the same customer ID.",
+   "All lines with the same invoice on a day have the same country.",
+   "All lines with the same customer ID on a day have the same country.",
+   "At most 15% of a day's lines have no description.",
+   "At most 90% of a day's lines have no customer ID."
+  ],
+  "rejected": [
+   "Country is one of 43 known values."
+  ],
+  "false_alarms": {},
+  "planted": {
+   "Customer numbers missing on all lines": {
+    "days": 138,
+    "caught_by_new_rules": 138,
+    "caught_by_pipeline_today": 0,
+    "rules": {
+     "At most 90% of a day's lines have no customer ID.": 138
+    }
+   },
+   "Customer numbers missing on half of the invoices": {
+    "days": 138,
+    "caught_by_new_rules": 1,
+    "caught_by_pipeline_today": 0,
+    "rules": {
+     "At most 90% of a day's lines have no customer ID.": 1
+    }
+   },
+   "Customer number missing on 1% of lines": {
+    "days": 138,
+    "caught_by_new_rules": 138,
+    "caught_by_pipeline_today": 0,
+    "rules": {
+     "All lines with the same invoice on a day have the same customer ID.": 138
+    }
+   },
+   "Customer number cut to 4 digits on 1% of lines": {
+    "days": 138,
+    "caught_by_new_rules": 138,
+    "caught_by_pipeline_today": 0,
+    "rules": {
+     "Customer ID always looks like 99999 (9 = any digit).": 138,
+     "All lines with the same invoice on a day have the same customer ID.": 138,
+     "All lines with the same customer ID on a day have the same country.": 1
+    }
+   },
+   "Wrong customer number on 1% of lines": {
+    "days": 138,
+    "caught_by_new_rules": 138,
+    "caught_by_pipeline_today": 0,
+    "rules": {
+     "All lines with the same invoice on a day have the same customer ID.": 138,
+     "All lines with the same customer ID on a day have the same country.": 100
+    }
+   },
+   "Country empty on 1% of lines": {
+    "days": 138,
+    "caught_by_new_rules": 138,
+    "caught_by_pipeline_today": 0,
+    "rules": {
+     "Country is never empty.": 138,
+     "All lines with the same invoice on a day have the same country.": 138,
+     "All lines with the same customer ID on a day have the same country.": 138
+    }
+   },
+   "Country misspelled on 1% of lines": {
+    "days": 138,
+    "caught_by_new_rules": 138,
+    "caught_by_pipeline_today": 0,
+    "rules": {
+     "All lines with the same invoice on a day have the same country.": 138,
+     "All lines with the same customer ID on a day have the same country.": 138
+    }
+   },
+   "Country misspelled on all lines": {
+    "days": 138,
+    "caught_by_new_rules": 0,
+    "caught_by_pipeline_today": 0,
+    "rules": {}
+   },
+   "Description missing on 1% of lines": {
+    "days": 138,
+    "caught_by_new_rules": 138,
+    "caught_by_pipeline_today": 0,
+    "rules": {
+     "Description is never empty for cancellation and sale lines.": 138
+    }
+   },
+   "Minus sign added to 1% of sales": {
+    "days": 138,
+    "caught_by_new_rules": 138,
+    "caught_by_pipeline_today": 0,
+    "rules": {
+     "Unit price is always zero for stock adjustment and zero price lines.": 138
+    }
+   },
+   "Cancellations lose their letter C": {
+    "days": 138,
+    "caught_by_new_rules": 138,
+    "caught_by_pipeline_today": 0,
+    "rules": {
+     "The size of quantity is never above 20,000 for stock adjustment lines.": 1,
+     "Unit price is always zero for stock adjustment and zero price lines.": 138
+    }
+   },
+   "Cancellations lose their minus sign": {
+    "days": 138,
+    "caught_by_new_rules": 0,
+    "caught_by_pipeline_today": 138,
+    "rules": {}
+   },
+   "Price set to zero on 1% of sales": {
+    "days": 138,
+    "caught_by_new_rules": 0,
+    "caught_by_pipeline_today": 0,
+    "rules": {}
+   },
+   "All prices ten times too high": {
+    "days": 138,
+    "caught_by_new_rules": 6,
+    "caught_by_pipeline_today": 0,
+    "rules": {
+     "Unit price is never above 1,000 for cancellation lines.": 5,
+     "Unit price is never above 100,000 for service charge lines.": 1
+    }
+   },
+   "All prices 100 times too high": {
+    "days": 138,
+    "caught_by_new_rules": 118,
+    "caught_by_pipeline_today": 0,
+    "rules": {
+     "Unit price is never above 1,000 for cancellation lines.": 97,
+     "Unit price is never above 5,000 for sale lines.": 59,
+     "Unit price is never above 100,000 for service charge lines.": 37
+    }
+   }
+  }
+ }
+}

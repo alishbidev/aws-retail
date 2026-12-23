@@ -54,6 +54,8 @@ The **Unusual days** page lists days whose sales, orders or cancellations were f
 
 The **Failed runs** page explains why a Databricks job failed, with the log lines that show it and what to do. It found the true cause of **22 of 23** failures it had not seen before. See [Explain failed runs](docs/EXPLAIN_FAILED_RUNS.md).
 
+The **Suggested checks** page studies the data and proposes checks the pipeline is missing, for you to approve or reject. On 138 later days they raised **no false alarms** and always caught **9 of 14** planted problems that the pipeline misses today. See [Suggested checks](docs/SUGGESTED_CHECKS.md).
+
 ```powershell
 .venv\Scripts\pip install -e ".[ai]"
 .venv\Scripts\python -m retail_ai.app_login setup   # once: the app's read-only login
@@ -63,7 +65,7 @@ The **Failed runs** page explains why a Databricks job failed, with the log line
 
 | Path | Contents |
 | --- | --- |
-| [`src/retail_ai/`](src/retail_ai/), [`apps/decision_intelligence/`](apps/decision_intelligence/) | Question answering, sales-drop analysis, unusual days and failure explanations: SQL checks, contribution maths, runbook, scorers and web pages |
+| [`src/retail_ai/`](src/retail_ai/), [`apps/decision_intelligence/`](apps/decision_intelligence/) | Question answering, sales-drop analysis, unusual days, failure explanations and suggested data checks: SQL checks, contribution maths, runbook, scorers and web pages |
 | [`evals/`](evals/) | Test questions with reference SQL, planted sales changes, failures caused on purpose, and the scored results |
 | [`src/retail_platform/`](src/retail_platform/) | Pipeline package: `ingestion`, `bronze`, `silver`, `gold`, `quality`, `pipeline`, `feed`, `daily`, `storage`, `cli` |
 | [`tests/`](tests/) | Unit tests per rule and metric, plus end-to-end pipeline tests (idempotency, failed-gate behaviour, daily load equals full load) |
