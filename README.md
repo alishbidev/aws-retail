@@ -54,7 +54,7 @@ The **Unusual days** page lists days whose sales, orders or cancellations were f
 
 The **Failed runs** page explains why a Databricks job failed, with the log lines that show it and what to do. It found the true cause of **22 of 23** failures it had not seen before. See [Explain failed runs](docs/EXPLAIN_FAILED_RUNS.md).
 
-The **Suggested checks** page studies the data and proposes checks the pipeline is missing, for you to approve or reject. On 138 later days they raised **no false alarms** and always caught **9 of 14** planted problems that the pipeline misses today. See [Suggested checks](docs/SUGGESTED_CHECKS.md).
+The **Suggested checks** page studies the data and proposes checks the pipeline is missing, for you to approve or reject. On 138 later days they raised **no false alarms** and always caught **9 of 14** planted problems that the pipeline missed. Eight of them now run in the pipeline as warnings. See [Suggested checks](docs/SUGGESTED_CHECKS.md).
 
 ```powershell
 .venv\Scripts\pip install -e ".[ai]"

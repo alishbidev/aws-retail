@@ -18,7 +18,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from retail_ai.clients import DatabricksWarehouse, workspace_client
-from retail_ai.quality_rules import Table, check, known, quote, suggest
+from retail_ai.quality_rules import Table, check, found_here, quote, suggest
 from retail_platform.silver import SERVICE_CODES, TEST_CODE_PATTERN
 
 TEST_FROM = "2011-07-01"
@@ -88,7 +88,7 @@ def hidden_rules(warehouse, schema: str) -> dict:
 def later_days(warehouse, schema: str) -> dict:
     silver = f"{schema}.silver_sales_lines"
     report = suggest(warehouse, Table(f"(SELECT * FROM {silver} WHERE invoice_date < DATE'{TEST_FROM}')"))
-    new = [r for r in report.rules if not known(r)]
+    new = [r for r in report.rules if found_here(r)]
     source = f"(SELECT * FROM {silver} WHERE invoice_date >= DATE'{TEST_FROM}')"
     alarms, days = check(warehouse, Table(source), report.rules)
 

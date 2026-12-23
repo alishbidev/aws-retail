@@ -16,4 +16,4 @@ Every check in the pipeline exists because someone thought of it. Nothing looked
 - Rules that need knowledge of the business, such as which codes are test records, are not found.
 - A check on every line cannot see a mistake that affects all lines in the same way, such as prices ten times too high.
 - Decisions are stored on one computer, without a name.
-- Adding an approved rule to the pipeline is a manual change with its own test.
+- Adding an approved rule to the pipeline is a manual change with its own test. The first eight were added on 2026-12-23. They warn instead of stopping the load, because so far they have only been proven on past data.

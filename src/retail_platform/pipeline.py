@@ -87,7 +87,8 @@ def run_pipeline(spark: SparkSession, settings: Settings, *, stages: tuple[str, 
                 silver_df, quarantine_df, removed_df = silver.build_silver(bronze_df)
                 silver_df, quarantine_df, removed_df = (storage.cache(df, settings)
                                                         for df in (silver_df, quarantine_df, removed_df))
-                _gate(report, quality.silver_checks(bronze_rows, silver_df, quarantine_df, removed_df))
+                _gate(report, quality.silver_checks(bronze_rows, silver_df, quarantine_df, removed_df)
+                      + quality.silver_warnings(silver_df))
                 report.row_counts["silver"] = storage.write_table(silver_df, settings, config.SILVER_TABLE)
                 report.row_counts["quarantine"] = storage.write_table(quarantine_df, settings,
                                                                       config.QUARANTINE_TABLE)

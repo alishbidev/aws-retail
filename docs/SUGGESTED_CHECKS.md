@@ -2,7 +2,7 @@
 
 **Audience:** whoever looks after the data. The **Suggested checks** page studies the cleaned sales lines and proposes data checks the pipeline doesn't have yet. You approve or reject each one.
 
-It counts; it uses no AI. The same data always gives the same suggestions. It only reads the data, and **approving a check does not add it to the pipeline**.
+It counts; it uses no AI. The same data always gives the same suggestions. It only reads the data, and **approving a check does not add it to the pipeline**. Eight have since been [added by hand](#in-the-pipeline).
 
 ## Use it
 
@@ -29,6 +29,35 @@ Each suggestion shows how much data it was learned from, how much of today's dat
 
 A rule may already be broken by up to 0.05% of the lines, so a few old mistakes don't hide it.
 
+## In the pipeline
+
+These eight were approved on 2026-12-23 and added to `silver_warnings` in [`quality.py`](../src/retail_platform/quality.py). They run in the full and the daily load. **They only warn:** the result goes to the log and to `pipeline_runs`, and the data still loads.
+
+| Check | Warns when |
+| --- | --- |
+| `silver_description_filled` | A sale or cancellation has no description |
+| `silver_country_filled` | A line has no country |
+| `silver_customer_id_five_digits` | A customer number is not five digits |
+| `silver_unsold_lines_have_no_price` | A stock adjustment or zero-price line has a price |
+| `silver_one_customer_per_invoice` | Lines of one invoice have different customers, or only some have one |
+| `silver_one_country_per_invoice` | Lines of one invoice have different countries |
+| `silver_one_country_per_customer_day` | A customer has two countries on one day |
+| `silver_customer_id_mostly_filled` | More than 90% of a day's lines have no customer number |
+
+The other nine suggestions were left out: seven distant limits, the list of countries, and a limit on missing descriptions that adds little to the first check.
+
+The 90% limit comes from the evaluation below, which learned from data up to June 2011. With all the data the page suggests 95%, because 30 August 2011 reached 87.5%. A 90% limit is stricter and raised no alarm on the full history, but it leaves little room.
+
+On the full history of 1,033,012 lines, the eight gave no warnings. On one day (12 October 2011) damaged in the 15 ways below, they caught the same nine problems as in the evaluation.
+
+To see the warnings of recent runs:
+
+```sql
+SELECT started_at, line FROM workspace.retail_daily.pipeline_runs
+LATERAL VIEW explode(from_json(checks, 'array<string>')) AS line
+WHERE line LIKE '%status=WARN%' ORDER BY started_at DESC
+```
+
 ## Measured results (2026-12-22)
 
 **Would it have found the checks we already have?** It studied the raw data, which was never cleaned, without being told the pipeline's rules. It found **6 of 9**.
@@ -38,7 +67,7 @@ A rule may already be broken by up to 0.05% of the lines, so a few old mistakes 
 
 **Does it raise false alarms?** Rules learned from data up to June 2011 were checked on all 138 later days. None of the 37 raised an alarm. The list of countries had been left out, because it alarmed on 4 of 93 trial days as new countries appeared.
 
-**Does it catch damaged data?** Each of those 138 days was damaged in one way at a time, inside the queries only. The pipeline today handles one of these 15 problems. Of the other 14, the new rules caught 9 on every day.
+**Does it catch damaged data?** Each of those 138 days was damaged in one way at a time, inside the queries only. The pipeline handled one of these 15 problems at the time. Of the other 14, the new rules caught 9 on every day.
 
 | Problem | Days caught by the new rules |
 | --- | ---: |

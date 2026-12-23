@@ -74,6 +74,47 @@ def silver_checks(bronze_rows: int, silver: DataFrame, quarantine: DataFrame, re
     ]
 
 
+MAX_EMPTY_CUSTOMER_SHARE = 0.90  # the highest day so far was 87.5%, on 2011-08-30
+
+
+def silver_warnings(silver: DataFrame) -> list[CheckResult]:
+    """Checks approved from the Suggested checks page (docs/SUGGESTED_CHECKS.md). They warn and never stop a load."""
+    def count(condition):
+        return F.sum(F.coalesce(condition, F.lit(False)).cast("int"))
+
+    def differing(column: str):
+        """More than one value in the group; an empty value next to a filled one counts as different."""
+        return F.countDistinct(column) + F.max(F.col(column).isNull().cast("int")) > 1
+
+    kind = F.col("line_type")
+    # Lines, then invoices, then days, in one pass: Databricks serverless cannot cache, so every pass costs time.
+    found = (silver.groupBy("invoice_date", "invoice")
+             .agg(count(kind.isin("sale", "cancellation") & F.col("description").isNull()).alias("description"),
+                  count(F.col("country").isNull()).alias("country"),
+                  count(~F.col("customer_id").rlike(r"^[0-9]{5}$")).alias("customer_format"),
+                  count(kind.isin("stock_adjustment", "zero_price") & (F.col("unit_price") != 0)).alias("priced"),
+                  differing("customer_id").cast("int").alias("customers"),
+                  differing("country").cast("int").alias("countries"),
+                  count(F.col("customer_id").isNull()).alias("empty"), F.count("*").alias("lines"))
+             .groupBy("invoice_date")
+             .agg(*(F.sum(c).alias(c) for c in ("description", "country", "customer_format", "priced", "customers",
+                                                "countries", "empty", "lines")))
+             .agg(*(F.sum(c).alias(c) for c in ("description", "country", "customer_format", "priced", "customers",
+                                                "countries")),
+                  count(F.col("empty") > MAX_EMPTY_CUSTOMER_SHARE * F.col("lines")).alias("days")).first())
+    customers = (silver.where(F.col("customer_id").isNotNull()).groupBy("invoice_date", "customer_id")
+                 .agg(differing("country").alias("countries")).agg(count(F.col("countries")).alias("countries")).first())
+    results = [("silver_description_filled", found.description, "lines"),
+               ("silver_country_filled", found.country, "lines"),
+               ("silver_customer_id_five_digits", found.customer_format, "lines"),
+               ("silver_unsold_lines_have_no_price", found.priced, "lines"),
+               ("silver_one_customer_per_invoice", found.customers, "invoices"),
+               ("silver_one_country_per_invoice", found.countries, "invoices"),
+               ("silver_one_country_per_customer_day", customers.countries, "customers"),
+               ("silver_customer_id_mostly_filled", found.days, "days")]
+    return [CheckResult(name, not bad, "warn", f"{bad or 0} {what}", "0") for name, bad, what in results]
+
+
 def gold_checks(silver: DataFrame, daily: DataFrame, monthly: DataFrame) -> list[CheckResult]:
     sale = F.col("line_type") == "sale"
     expected = silver.agg(F.sum(F.when(sale, F.col("line_value")).otherwise(0)).cast("decimal(18,3)").alias("gross"),

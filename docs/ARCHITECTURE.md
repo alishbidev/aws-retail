@@ -27,7 +27,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | land | `ingestion.py` | zip and CSV files in the landing folder or volume | Checksum equals the pinned SHA-256; workbook has the two expected sheets |
 | bronze | `bronze.py` | `bronze_online_retail_ii` | Column names and order equal the agreed layout. Row count equals UCI's published 1,067,371; no missing invoice numbers |
-| silver | `silver.py` | `silver_sales_lines`, `silver_quarantine` | silver + quarantine + removed = bronze, row for row; typed values not null; sales positive; cancellations negative. Quarantine above 1% only warns. |
+| silver | `silver.py` | `silver_sales_lines`, `silver_quarantine` | silver + quarantine + removed = bronze, row for row; typed values not null; sales positive; cancellations negative. Quarantine above 1% only warns, and so do [eight checks added from suggestions](SUGGESTED_CHECKS.md#in-the-pipeline). |
 | gold | `gold.py` | four KPI tables | Daily and monthly gross sales equal silver to the penny (3 decimals); orders equal; net = gross − cancelled |
 
 `pipeline.py` runs the stages in order. A layer is written only after its gate passes, so a failure leaves the previous good tables in place. Every run, successful or not, appends a row to `pipeline_runs` with its stage timings, row counts, check results and any error.

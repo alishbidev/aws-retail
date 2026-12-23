@@ -62,7 +62,7 @@ To test the alert without touching any data, start the daily job with an invalid
 databricks bundle run retail_daily -t dev --params until=ALERT-TEST
 ```
 
-Checks that only warn, such as the quarantine rate, do not send an email; they are recorded in `pipeline_runs`. There is also no alert for a job that never started.
+Checks that only warn, such as the quarantine rate and the [checks added from suggestions](SUGGESTED_CHECKS.md#in-the-pipeline), do not send an email; they are recorded in `pipeline_runs`. There is also no alert for a job that never started.
 
 ## Dashboard
 

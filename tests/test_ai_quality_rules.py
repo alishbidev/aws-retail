@@ -106,9 +106,9 @@ def test_values_from_the_data_cannot_change_the_sql():
 def test_rules_marked_as_covered_really_are_in_the_pipeline():
     source = "".join(open(module.__file__, encoding="utf-8").read() for module in (quality, silver))
     for status, where in qr._KNOWN.values():
-        if status == "Already checked" and where != "exact duplicates are removed":
+        if status != "Calculated by the pipeline" and where != "exact duplicates are removed":
             assert all(name.removeprefix("quarantine: ") in source for name in where.split(", ")), where
-    assert known(Rule("empty:country", "empty", "country", "", "")) is None
+    assert known(Rule("values:country", "values", "country", "", "")) is None
 
 
 def test_decisions_are_saved_and_expire_when_the_rule_changes(tmp_path):

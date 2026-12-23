@@ -60,7 +60,7 @@ class Rule:
 
 
 # What the pipeline already does about each rule. Anything not listed here is new.
-_CHECKED, _CALCULATED = "Already checked", "Calculated by the pipeline"
+_CHECKED, _CALCULATED, _ADDED = "Already checked", "Calculated by the pipeline", "Added from a suggestion"
 _KNOWN = {
     "empty:quantity": (_CHECKED, "silver_no_null_typed_values"),
     "empty:unit_price": (_CHECKED, "silver_no_null_typed_values"),
@@ -76,12 +76,26 @@ _KNOWN = {
     **{f"empty:{c}": (_CALCULATED, "") for c in ("line_value", "invoice_date", "year_month", "has_customer", "line_type")},
     **{f"relation:{c}": (_CALCULATED, "") for c in ("line_value", "invoice_date", "year_month", "has_customer")},
     "values:line_type": (_CALCULATED, ""),
+    # Approved on 2026-12-23. These warn; they do not stop a load.
+    "empty:description": (_ADDED, "silver_description_filled"),
+    "empty:country": (_ADDED, "silver_country_filled"),
+    "format:customer_id": (_ADDED, "silver_customer_id_five_digits"),
+    "sign:unit_price:zero": (_ADDED, "silver_unsold_lines_have_no_price"),
+    "key:invoice:customer_id": (_ADDED, "silver_one_customer_per_invoice"),
+    "key:invoice:country": (_ADDED, "silver_one_country_per_invoice"),
+    "key:customer_id:country": (_ADDED, "silver_one_country_per_customer_day"),
+    "share:customer_id": (_ADDED, "silver_customer_id_mostly_filled"),
 }
 
 
 def known(rule: Rule) -> tuple[str, str] | None:
     """How the pipeline already covers this rule, or None if it is new."""
     return _KNOWN.get(rule.id)
+
+
+def found_here(rule: Rule) -> bool:
+    """New, or added to the pipeline because it was suggested here."""
+    return rule.id not in _KNOWN or _KNOWN[rule.id][0] == _ADDED
 
 
 @dataclass

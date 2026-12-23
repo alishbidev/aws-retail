@@ -90,7 +90,8 @@ def run_daily(spark: SparkSession, settings: Settings, *, run_id: str | None = N
         with _timed(report, stage):
             batch = _slice(spark, settings, config.BRONZE_TABLE, "_source_file", files)
             silver_df, quarantine_df, removed_df = (storage.cache(df, settings) for df in silver.build_silver(batch))
-            _gate(report, quality.silver_checks(batch.count(), silver_df, quarantine_df, removed_df))
+            _gate(report, quality.silver_checks(batch.count(), silver_df, quarantine_df, removed_df)
+                  + quality.silver_warnings(silver_df))
             report.row_counts["silver"] = storage.replace_rows(silver_df, settings, config.SILVER_TABLE,
                                                                "_source_file", files)
             report.row_counts["quarantine"] = storage.replace_rows(quarantine_df, settings, config.QUARANTINE_TABLE,
