@@ -9,7 +9,7 @@
 | Missing | Why it matters | What would fix it |
 | --- | --- | --- |
 | **No independent review.** The same author wrote the code, the test questions and this list. | Blind spots stay hidden. | Someone else follows the walkthrough and checks the results. |
-| **No spending limit was set**, which the delivery plan also asks for. | Moving to a paid account could bring surprise costs. | It runs on a free account today. Set a budget before moving. |
+| **No spending limit was set**, which the delivery plan also asks for. | Moving to a paid account could bring surprise costs. | It runs on a free account today. Set a budget before moving; the [usage and cost page](USAGE_AND_COST.md) helps choose the amount. |
 
 ## Met
 

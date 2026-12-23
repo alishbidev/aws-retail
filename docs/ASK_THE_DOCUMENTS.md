@@ -44,6 +44,7 @@ The same 56 questions were asked again after the fixes. This shows that the fixe
 | `run2` | 51 / 56 | Three needless "not covered", one time the AI model was busy, and one correct answer withheld because it quoted a document's title. The check now accepts titles. |
 | `run3` | **53 / 56** | The same three needless "not covered" |
 | `run4`, third set only | 11 / 12 | One of those three. Made to test the [recording of runs](COMPARE_TEST_RUNS.md). |
+| Last of each set (`test_run4`, `test2_run4`, `test3_run5`), after the usage and cost guide was added | 51 / 56 | The same three, plus two the AI got right before from exactly the same text: one more needless "not covered", and one answer without the expected explanation. Expect a few answers to vary between runs. |
 
 Reading the last run by hand found one more wrong detail: an answer called 48% the weakest result of the Unusual days page, which it is not. It had followed a misleading line in the README, now reworded. **No check catches this kind of mistake**, because the claim contains no number.
 

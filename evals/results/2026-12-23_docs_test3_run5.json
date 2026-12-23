@@ -1,0 +1,249 @@
+{
+  "at": "2026-12-23T11:47:23+00:00",
+  "split": "test3",
+  "model": "databricks-qwen3-next-80b-a3b-instruct",
+  "passed": "11/12",
+  "covered": "7/8",
+  "not_covered": "4/4",
+  "search_found_the_document": "8/8",
+  "median_seconds": 11.35,
+  "tokens": 42310,
+  "results": [
+    {
+      "id": "p01",
+      "question": "Which of our stores has the highest return rate?",
+      "covered": true,
+      "passed": true,
+      "status": "not_covered",
+      "answer": "The documents don't cover that.",
+      "sources": [],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 2.92,
+      "tokens": 3344
+    },
+    {
+      "id": "p02",
+      "question": "Can I find out whether a discount campaign worked?",
+      "covered": true,
+      "passed": false,
+      "status": "not_covered",
+      "answer": "The documents don't cover that.",
+      "sources": [],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 1.16,
+      "tokens": 3081
+    },
+    {
+      "id": "p03",
+      "question": "Can a return be traced back to the original purchase?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "No, returns cannot be traced back to the original purchase because the data does not link cancellations to their original invoices.",
+      "sources": [
+        {
+          "label": "Data Sources → Limitations",
+          "path": "docs/DATA_SOURCES.md",
+          "quote": "Returns are not linked to the original sale."
+        },
+        {
+          "label": "Business KPI Contract (gold layer) → Product return rates (`gold_product_return_rates`)",
+          "path": "docs/BUSINESS_KPIS.md",
+          "quote": "The source does not link a cancellation to its original invoice, so a cancellation is compared with the same month's sales."
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 5.56,
+      "tokens": 3354
+    },
+    {
+      "id": "p04",
+      "question": "Is Seattle one of the shop's locations?",
+      "covered": false,
+      "passed": true,
+      "status": "not_covered",
+      "answer": "The documents don't cover that.",
+      "sources": [],
+      "source_found": null,
+      "attempts": 1,
+      "seconds": 7.71,
+      "tokens": 4074
+    },
+    {
+      "id": "p05",
+      "question": "What time zone are the invoice times in?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "The invoice times are in UK local time, and no time zone is stated in the data.",
+      "sources": [
+        {
+          "label": "Data Sources → Schema (bronze names)",
+          "path": "docs/DATA_SOURCES.md",
+          "quote": "InvoiceDate | `invoice_date` | Invoice timestamp, UK local time; no time zone is stated"
+        },
+        {
+          "label": "Data Sources → Limitations",
+          "path": "docs/DATA_SOURCES.md",
+          "quote": "No time zone and no unit of measure. Timestamps are assumed to be UK local time."
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 9.05,
+      "tokens": 4688
+    },
+    {
+      "id": "p06",
+      "question": "How many trading days were replayed to test the daily load?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "604 trading days were replayed to test the daily load, divided into three batches: 299 days, 1 day, and 304 days.",
+      "sources": [
+        {
+          "label": "0004: The daily load replaces whole days instead of merging rows → Evidence",
+          "path": "docs/decisions/0004-daily-load-replaces-whole-days.md",
+          "quote": "A local replay of all 604 trading days in three loads (299 days, 1 day, 304 days) ended with silver, quarantine and all four gold tables equal to the full load, with 0 rows different in either direction (`retail-pipeline compare`)."
+        },
+        {
+          "label": "Architecture → Measured daily load (2026-12-21)",
+          "path": "docs/ARCHITECTURE.md",
+          "quote": "All 604 trading days were replayed in three loads."
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 10.75,
+      "tokens": 4215
+    },
+    {
+      "id": "p07",
+      "question": "Why was a language model not used to suggest data checks?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "A language model was not used because the system relies on counting data to suggest checks, and even if a model suggested ideas, they would still need the same counting to verify them. Also, model suggestions could vary between runs, making results inconsistent.",
+      "sources": [
+        {
+          "label": "Suggested checks",
+          "path": "docs/SUGGESTED_CHECKS.md",
+          "quote": "It counts; it uses no AI."
+        },
+        {
+          "label": "0010: Suggest data checks by counting, and let a person decide → Decision",
+          "path": "docs/decisions/0010-suggest-data-checks-by-counting.md",
+          "quote": "A language model could suggest more, but each idea would still need the same counting to prove it, and could differ from run to run."
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 11.95,
+      "tokens": 4193
+    },
+    {
+      "id": "p08",
+      "question": "What are the four effects shown for a drop in sales?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "The four effects are trading days, orders per trading day, average order value, and cancellations. These add up exactly to the total sales drop.",
+      "sources": [
+        {
+          "label": "Walkthrough → 2. See what drove a drop in sales",
+          "path": "docs/WALKTHROUGH.md",
+          "quote": "Smaller orders explain £109,404 of it."
+        },
+        {
+          "label": "Explain sales drops → What it shows",
+          "path": "docs/EXPLAIN_SALES_DROPS.md",
+          "quote": "Four effects that add up exactly to it: trading days, orders per trading day, average order value and cancellations."
+        },
+        {
+          "label": "Explain sales drops → What it shows",
+          "path": "docs/EXPLAIN_SALES_DROPS.md",
+          "quote": "Smaller orders account for £109,404 of that, and fewer orders for £12,798. Fewer cancellations gave back £4,815."
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 14.0,
+      "tokens": 3380
+    },
+    {
+      "id": "p09",
+      "question": "Does approving a suggested check change the pipeline by itself?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "No, approving a suggested check does not change the pipeline by itself. It only saves the decision, and adding it to the pipeline requires a separate manual change.",
+      "sources": [
+        {
+          "label": "Suggested checks",
+          "path": "docs/SUGGESTED_CHECKS.md",
+          "quote": "approving a check does not add it to the pipeline"
+        },
+        {
+          "label": "0010: Suggest data checks by counting, and let a person decide → Decision",
+          "path": "docs/decisions/0010-suggest-data-checks-by-counting.md",
+          "quote": "Approval is separate from adoption. The page saves a decision and cannot change the pipeline."
+        },
+        {
+          "label": "Suggested checks → In the pipeline",
+          "path": "docs/SUGGESTED_CHECKS.md",
+          "quote": "These eight were approved on 2026-12-23 and added to `silver_warnings`... They run in the full and the daily load."
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 18.8,
+      "tokens": 4166
+    },
+    {
+      "id": "p10",
+      "question": "How do I export the answers to Excel?",
+      "covered": false,
+      "passed": true,
+      "status": "not_covered",
+      "answer": "The documents don't cover that.",
+      "sources": [],
+      "source_found": null,
+      "attempts": 1,
+      "seconds": 17.45,
+      "tokens": 2642
+    },
+    {
+      "id": "p11",
+      "question": "How many employees does the retailer have?",
+      "covered": false,
+      "passed": true,
+      "status": "not_covered",
+      "answer": "The documents don't cover that.",
+      "sources": [],
+      "source_found": null,
+      "attempts": 1,
+      "seconds": 15.27,
+      "tokens": 2143
+    },
+    {
+      "id": "p12",
+      "question": "Will sales go up next year?",
+      "covered": false,
+      "passed": true,
+      "status": "not_covered",
+      "answer": "The documents don't cover that.",
+      "sources": [],
+      "source_found": null,
+      "attempts": 1,
+      "seconds": 12.58,
+      "tokens": 3030
+    }
+  ],
+  "code": {
+    "commit": "13a4893",
+    "uncommitted_changes": true
+  }
+}

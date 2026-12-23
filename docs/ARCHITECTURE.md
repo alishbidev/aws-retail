@@ -99,3 +99,4 @@ On both, silver, quarantine and all four gold tables then equalled the full load
 4. Done: a list of unusual days ([Unusual days](UNUSUAL_DAYS.md), [decision 0008](decisions/0008-find-unusual-days-with-simple-statistics.md)).
 5. Done: suggestions for missing data checks ([Suggested checks](SUGGESTED_CHECKS.md), [decision 0010](decisions/0010-suggest-data-checks-by-counting.md)).
 6. Done: questions about the project, answered from these documents ([Project documents](ASK_THE_DOCUMENTS.md), [decision 0011](decisions/0011-answer-from-documents-with-checked-quotes.md)).
+7. Done: usage, savings and a cost estimate ([Usage and cost](USAGE_AND_COST.md), [decision 0012](decisions/0012-usage-from-billing-records.md)).

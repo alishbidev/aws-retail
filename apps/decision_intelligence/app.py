@@ -1,5 +1,5 @@
-"""Decision intelligence pages: questions about sales, sales drops, unusual days, failed runs, suggested data checks
-and the project's documents.
+"""Decision intelligence pages: questions about sales, sales drops, unusual days, failed runs, suggested data checks,
+usage and cost, and the project's documents.
 
     streamlit run apps/decision_intelligence/app.py
 """
@@ -11,4 +11,5 @@ st.navigation([st.Page("ask.py", title="Ask your sales data", icon=":material/qu
                st.Page("unusual_days.py", title="Unusual days", icon=":material/notifications:"),
                st.Page("failed_runs.py", title="Failed runs", icon=":material/troubleshoot:"),
                st.Page("suggested_checks.py", title="Suggested checks", icon=":material/rule:"),
+               st.Page("usage_cost.py", title="Usage and cost", icon=":material/payments:"),
                st.Page("documents.py", title="Project documents", icon=":material/menu_book:")]).run()
