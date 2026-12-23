@@ -17,6 +17,7 @@ from statistics import median
 
 from retail_ai.clients import DEFAULT_MODEL, DatabricksChat, DatabricksWarehouse, workspace_client
 from retail_ai.engine import Answer, SalesAssistant
+from retail_ai.track import save_report
 
 CASES = Path(__file__).resolve().parents[2] / "evals" / "analytics_cases.json"
 
@@ -97,8 +98,7 @@ def main() -> int:
     args = parser.parse_args()
     report = run(args.split, args.model, args.workers)
     if args.out:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        save_report(report, args.out)
     print(json.dumps({k: v for k, v in report.items() if k != "results"}, ensure_ascii=False))
     for r in report["results"]:
         if not r["passed"]:

@@ -19,6 +19,7 @@ from pathlib import Path
 
 from retail_ai.clients import DatabricksWarehouse, workspace_client
 from retail_ai.quality_rules import Table, check, found_here, quote, suggest
+from retail_ai.track import save_report
 from retail_platform.silver import SERVICE_CODES, TEST_CODE_PATTERN
 
 TEST_FROM = "2011-07-01"
@@ -125,7 +126,7 @@ def main() -> None:
                   "hidden": hidden.result(), "later": later.result()}
     text = json.dumps(result, indent=1, ensure_ascii=False, default=str)
     if args.out:
-        args.out.write_text(text + "\n", encoding="utf-8")
+        save_report(result, args.out)
     print(text)
 
 

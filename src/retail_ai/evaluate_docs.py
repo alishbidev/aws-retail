@@ -19,6 +19,7 @@ from statistics import median
 from retail_ai.clients import DEFAULT_MODEL, DatabricksChat, workspace_client
 from retail_ai.docs_answers import PASSAGES, DocsAnswer, DocsAssistant
 from retail_ai.docs_search import DocsIndex, load_sections
+from retail_ai.track import save_report
 
 CASES = Path(__file__).resolve().parents[2] / "evals" / "docs_cases.json"
 
@@ -74,7 +75,7 @@ def main() -> int:
     args = parser.parse_args()
     report = run(args.split, DatabricksChat(workspace_client(), args.model))
     if args.out:
-        args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        save_report(report, args.out)
     print(json.dumps({k: v for k, v in report.items() if k != "results"}))
     for r in report["results"]:
         print(f"{'ok  ' if r['passed'] else 'FAIL'} {r['id']} [{r['status']}] {r['question']}\n       {r['answer']}")

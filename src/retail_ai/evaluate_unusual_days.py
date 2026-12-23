@@ -15,6 +15,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 from retail_ai.clients import DatabricksWarehouse, workspace_client
+from retail_ai.track import save_report
 from retail_ai.unusual_days import SENSITIVITY, Day, add_details, load_days, watch
 
 TEST_FROM = date(2010, 12, 1)
@@ -76,7 +77,7 @@ def main() -> int:
               "flagged_days": [{"date": f.start.isoformat(), "until": f.end and f.end.isoformat(), "kind": f.kind,
                                 "text": f.text, "detail": f.detail} for f in found]}
     if args.out:
-        args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        save_report(report, args.out)
     print(json.dumps(report, indent=1, ensure_ascii=False))
     return 0
 

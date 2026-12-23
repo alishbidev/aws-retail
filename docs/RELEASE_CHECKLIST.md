@@ -1,15 +1,14 @@
 # Release checklist
 
-**Audience:** anyone deciding how far to trust this project. Checked on 2026-12-22 by its author's AI assistant, not by an independent reviewer.
+**Audience:** anyone deciding how far to trust this project. Checked on 2026-12-22, with test tracking added on 2026-12-23, by its author's AI assistant, not by an independent reviewer.
 
-**Result: ready as a single-user demo, not for other people to use.** Three items are not met.
+**Result: ready as a single-user demo, not for other people to use.** Two items are not met.
 
 ## Not met
 
 | Missing | Why it matters | What would fix it |
 | --- | --- | --- |
 | **No independent review.** The same author wrote the code, the test questions and this list. | Blind spots stay hidden. | Someone else follows the walkthrough and checks the results. |
-| **Test runs are not recorded in MLflow**, which the delivery plan asks for. | Runs are harder to compare over time. | Results are JSON files in [`evals/results/`](../evals/results/) for now ([decision 0005](decisions/0005-ask-your-data-with-checked-sql.md)). |
 | **No spending limit was set**, which the delivery plan also asks for. | Moving to a paid account could bring surprise costs. | It runs on a free account today. Set a budget before moving. |
 
 ## Met
@@ -32,6 +31,8 @@
 | [Unusual days](UNUSUAL_DAYS.md) | 94% or more of large problems, about half of the medium ones, few of the small ones |
 
 These are small tests. Read each guide's limits before relying on a figure.
+
+All saved test runs are [recorded in MLflow](COMPARE_TEST_RUNS.md) and match their result files.
 
 ### It is safe for one user
 

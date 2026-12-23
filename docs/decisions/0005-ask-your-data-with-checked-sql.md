@@ -12,7 +12,7 @@ The AI delivery plan starts with natural-language analytics on Amazon Bedrock an
 - **KPI rules are checked in code as well as stated in the prompt.** In tuning, two models calculated average order value from net sales even though the prompt gave the formula.
 - **Figures come from the query result.** A sentence containing any other number is discarded.
 - **Plain Python for the flow.** It has four fixed steps and one retry, so LangGraph would add a dependency without simplifying anything. Streamlit calls the engine directly; an API is worth adding when a second client needs it.
-- **Results are kept as JSON files in the repo.** MLflow becomes useful once there are many runs to compare.
+- **Results are kept as JSON files in the repo.** MLflow becomes useful once there are many runs to compare. (Added on 2026-12-23, see [Compare test runs](../COMPARE_TEST_RUNS.md). The files remain the original. It uses the Databricks package the app already has, so MLflow itself is not installed.)
 
 ## Consequences and limits
 - The assistant can only answer what the four gold tables hold. Return rates are by product, because the data has no stores.

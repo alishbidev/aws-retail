@@ -19,6 +19,7 @@ from pathlib import Path
 from retail_ai.clients import DEFAULT_MODEL, DatabricksChat, DatabricksWarehouse, workspace_client
 from retail_ai.insights import analyse, list_drops, month, previous, week, year_earlier
 from retail_ai.narrate import tell
+from retail_ai.track import save_report
 
 CASES = Path(__file__).resolve().parents[2] / "evals" / "planted_drops.json"
 SILVER = "workspace.retail.silver_sales_lines"
@@ -104,7 +105,7 @@ def main() -> int:
         warehouse, DatabricksChat(client, args.model), args.split)
     report = {"at": datetime.now(UTC).isoformat(timespec="seconds"), **report}
     if args.out:
-        args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        save_report(report, args.out)
     print(json.dumps({k: v for k, v in report.items() if k != "results"}))
     for r in report["results"]:
         if args.what == "planted":

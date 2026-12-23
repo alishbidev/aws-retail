@@ -21,7 +21,7 @@ flowchart LR
 | Causes found for unseen job failures | **22 of 23** |
 | Unusual days caught when half the orders are missing | **48%**; smaller problems are caught less often |
 
-The [release checklist](docs/RELEASE_CHECKLIST.md) lists what was tested and what is still missing. Despite the repository's name, nothing runs on AWS yet.
+The [release checklist](docs/RELEASE_CHECKLIST.md) lists what was tested and what is still missing. Every scored run is [recorded in MLflow](docs/COMPARE_TEST_RUNS.md) for comparison. Despite the repository's name, nothing runs on AWS yet.
 
 ## Run the pipeline on your PC
 

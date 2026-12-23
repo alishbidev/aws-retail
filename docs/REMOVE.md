@@ -41,7 +41,11 @@ Skip this if you never set it up.
 
 Then delete the `[retail-app]` section from `%USERPROFILE%\.databrickscfg`.
 
-## 5. Check that it's gone
+## 5. Delete the test history
+
+Skip this if you never recorded a test run, or if you are practising on a copy: there is only one history for both. In Databricks, open **Experiments**, select **retail-evaluations** and delete it. The result files in `evals/results/` are not affected.
+
+## 6. Check that it's gone
 
 ```powershell
 databricks schemas list workspace
@@ -62,4 +66,4 @@ These settings make a second, separate copy. In `databricks.yml`, change `name: 
 --var schema=retail_test --var daily_schema=retail_test_daily
 ```
 
-**Tested this way on 2026-12-22:** a copy made from the public repository was deployed, both jobs ran, and its totals equalled the original's (1,067,371 source lines, £18,929,085.677 net sales). Steps 2, 3 and 5 then removed it, and the original was untouched. Step 4 was added later and has not been run on Databricks.
+**Tested this way on 2026-12-22:** a copy made from the public repository was deployed, both jobs ran, and its totals equalled the original's (1,067,371 source lines, £18,929,085.677 net sales). Steps 2, 3 and 6 then removed it, and the original was untouched. Steps 4 and 5 were added later and have not been run on Databricks.
