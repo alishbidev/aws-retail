@@ -11,7 +11,7 @@ flowchart LR
     src["Public sales data"] --> pipe["Pipeline<br/>bronze → silver → gold<br/>a quality check at each step"]
     pipe --> gold[("Four gold tables<br/>in Databricks")]
     gold --> check["Checks and<br/>calculations in code"]
-    check --> app["Web app<br/>four pages"]
+    check --> app["Web app"]
     model["AI model"] <--> check
 ```
 
@@ -19,7 +19,7 @@ flowchart LR
 | --- | --- |
 | Questions answered correctly, first try on unseen questions | **32 of 34** |
 | Causes found for unseen job failures | **22 of 23** |
-| Unusual days caught when half the orders are missing | **48%**, the weakest result |
+| Unusual days caught when half the orders are missing | **48%**; smaller problems are caught less often |
 
 The [release checklist](docs/RELEASE_CHECKLIST.md) lists what was tested and what is still missing. Despite the repository's name, nothing runs on AWS yet.
 
@@ -56,6 +56,8 @@ The **Failed runs** page explains why a Databricks job failed, with the log line
 
 The **Suggested checks** page studies the data and proposes checks the pipeline is missing, for you to approve or reject. On 138 later days they raised **no false alarms** and always caught **9 of 14** planted problems that the pipeline missed. Eight of them now run in the pipeline as warnings. See [Suggested checks](docs/SUGGESTED_CHECKS.md).
 
+The **Project documents** page answers questions about the project from these documents and quotes its source. It got **51 of 56** new questions right on the first try. One miss was a confident wrong answer; its cause is fixed. See [Project documents](docs/ASK_THE_DOCUMENTS.md).
+
 ```powershell
 .venv\Scripts\pip install -e ".[ai]"
 .venv\Scripts\python -m retail_ai.app_login setup   # once: the app's read-only login
@@ -65,7 +67,7 @@ The **Suggested checks** page studies the data and proposes checks the pipeline 
 
 | Path | Contents |
 | --- | --- |
-| [`src/retail_ai/`](src/retail_ai/), [`apps/decision_intelligence/`](apps/decision_intelligence/) | Question answering, sales-drop analysis, unusual days, failure explanations and suggested data checks: SQL checks, contribution maths, runbook, scorers and web pages |
+| [`src/retail_ai/`](src/retail_ai/), [`apps/decision_intelligence/`](apps/decision_intelligence/) | Question answering, sales-drop analysis, unusual days, failure explanations, suggested data checks and answers from the documents: SQL checks, contribution maths, runbook, scorers and web pages |
 | [`evals/`](evals/) | Test questions with reference SQL, planted sales changes, failures caused on purpose, and the scored results |
 | [`src/retail_platform/`](src/retail_platform/) | Pipeline package: `ingestion`, `bronze`, `silver`, `gold`, `quality`, `pipeline`, `feed`, `daily`, `storage`, `cli` |
 | [`tests/`](tests/) | Unit tests per rule and metric, plus end-to-end pipeline tests (idempotency, failed-gate behaviour, daily load equals full load) |

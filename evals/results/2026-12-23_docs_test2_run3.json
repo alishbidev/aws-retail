@@ -1,0 +1,289 @@
+{
+  "at": "2026-12-23T11:03:26+00:00",
+  "split": "test2",
+  "model": "databricks-qwen3-next-80b-a3b-instruct",
+  "passed": "13/14",
+  "covered": "9/10",
+  "not_covered": "4/4",
+  "search_found_the_document": "10/10",
+  "median_seconds": 7.595000000000001,
+  "tokens": 54723,
+  "results": [
+    {
+      "id": "n01",
+      "question": "Does the data say which store a sale came from?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "No, the data does not say which store a sale came from. There is no store dimension in the dataset, and country is the closest regional attribute.",
+      "sources": [
+        {
+          "label": "Business KPI Contract (gold layer) → Known limits",
+          "path": "docs/BUSINESS_KPIS.md",
+          "quote": "Country is the customer's country, not a store. There is no store dimension in this dataset."
+        },
+        {
+          "label": "Data Sources → Limitations",
+          "path": "docs/DATA_SOURCES.md",
+          "quote": "A single online business. The \"store\" dimension of the seed has no direct equivalent; `country` is the closest regional attribute."
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 1.57,
+      "tokens": 2786
+    },
+    {
+      "id": "n02",
+      "question": "Can I see how much stock is left?",
+      "covered": true,
+      "passed": false,
+      "status": "not_covered",
+      "answer": "The documents don't cover that.",
+      "sources": [],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 3.2,
+      "tokens": 3912
+    },
+    {
+      "id": "n03",
+      "question": "How many of the days loaded twice did the unusual days page catch?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "The Unusual days page caught 54% of days loaded twice with the Normal setting, and 73% with the More alerts setting.",
+      "sources": [
+        {
+          "label": "Unusual days → Measured results (2026-12-22)",
+          "path": "docs/UNUSUAL_DAYS.md",
+          "quote": "| Day loaded twice | 54% | 73% |"
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 5.32,
+      "tokens": 3576
+    },
+    {
+      "id": "n04",
+      "question": "Why are weekly sales drops not explained with reasons, like why people bought less?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "Weekly sales drops are not explained with reasons because the sales data does not contain reasons for why customers bought less, and the system only shows what changed, not why.",
+      "sources": [
+        {
+          "label": "Explain sales drops → What it shows",
+          "path": "docs/EXPLAIN_SALES_DROPS.md",
+          "quote": "It shows what changed, not why customers bought less. The sales data does not contain reasons."
+        },
+        {
+          "label": "0007: Explain sales drops with contributions that add up exactly → Context",
+          "path": "docs/decisions/0007-explain-sales-drops-with-exact-contributions.md",
+          "quote": "The data can show which part of sales changed, but not why."
+        }
+      ],
+      "source_found": true,
+      "attempts": 2,
+      "seconds": 15.53,
+      "tokens": 7282
+    },
+    {
+      "id": "n05",
+      "question": "What currency are the prices in?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "Prices are in GBP. There is no currency conversion applied.",
+      "sources": [
+        {
+          "label": "Business KPI Contract (gold layer) → Known limits",
+          "path": "docs/BUSINESS_KPIS.md",
+          "quote": "Prices are in GBP with no currency conversion."
+        },
+        {
+          "label": "Data Sources → Schema (bronze names)",
+          "path": "docs/DATA_SOURCES.md",
+          "quote": "Price | `price` | Unit price in GBP"
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 7.78,
+      "tokens": 4929
+    },
+    {
+      "id": "n06",
+      "question": "How do I stop the app's key from working if someone saw it?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "Delete the login using the command .venv\\Scripts\\python -m retail_ai.app_login remove, and then remove the [retail-app] section from the .databrickscfg file. This stops the key from working.",
+      "sources": [
+        {
+          "label": "The app's own login → Replace or remove the key",
+          "path": "docs/APP_LOGIN.md",
+          "quote": "Before the key expires, or if someone may have seen it, delete the login. Its key stops working."
+        },
+        {
+          "label": "The app's own login → Replace or remove the key",
+          "path": "docs/APP_LOGIN.md",
+          "quote": ".venv\\Scripts\\python -m retail_ai.app_login remove"
+        },
+        {
+          "label": "The app's own login → Replace or remove the key",
+          "path": "docs/APP_LOGIN.md",
+          "quote": "Then delete the [retail-app] section from %USERPROFILE%\\.databrickscfg."
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 8.42,
+      "tokens": 3783
+    },
+    {
+      "id": "n07",
+      "question": "Has anyone independent checked this project?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "No, an independent reviewer has not checked the project. It was only reviewed by the author's AI assistant.",
+      "sources": [
+        {
+          "label": "Release checklist",
+          "path": "docs/RELEASE_CHECKLIST.md",
+          "quote": "Checked on 2026-12-22 by its author's AI assistant, not by an independent reviewer."
+        },
+        {
+          "label": "Release checklist → Not met",
+          "path": "docs/RELEASE_CHECKLIST.md",
+          "quote": "**No independent review.** The same author wrote the code, the test questions and this list."
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 8.19,
+      "tokens": 2103
+    },
+    {
+      "id": "n08",
+      "question": "Why does the app not get tricked into deleting data by the AI's SQL?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "The app blocks delete commands before they run by checking the SQL for unsafe actions like deletes or updates. Even if the AI generates such SQL, it is stopped by the guard and never executed.",
+      "sources": [
+        {
+          "label": "Ask your sales data → How an answer is made",
+          "path": "docs/ASK_YOUR_DATA.md",
+          "quote": "guard.py parses the SQL and decides whether it may run."
+        },
+        {
+          "label": "Ask your sales data → How an answer is made",
+          "path": "docs/ASK_YOUR_DATA.md",
+          "quote": "| Check before a query runs | Stops |\n| --- | --- |\n| One `SELECT` statement only | Deletes, updates, several statements in one |\n| Only the four gold tables | Bronze, silver, system tables, files |\n| Only listed functions and known columns | `ai_query`, `read_files`, secrets, invented columns |"
+        },
+        {
+          "label": "Walkthrough → 1. Ask a question",
+          "path": "docs/WALKTHROUGH.md",
+          "quote": "It refuses, and nothing is changed. Any SQL the AI writes is [checked before it runs](ASK_YOUR_DATA.md#how-an-answer-is-made)."
+        }
+      ],
+      "source_found": true,
+      "attempts": 2,
+      "seconds": 15.89,
+      "tokens": 7909
+    },
+    {
+      "id": "n09",
+      "question": "How many countries are in the data?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "There are 43 countries in the data.",
+      "sources": [
+        {
+          "label": "Data Sources → Measured profile (2026-12-21, PySpark 4.3.0 on the verified archive)",
+          "path": "docs/DATA_SOURCES.md",
+          "quote": "Distinct invoices / stock codes / customers / countries | 53,628 / 5,305 / 5,942 / 43"
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 8.16,
+      "tokens": 5553
+    },
+    {
+      "id": "n10",
+      "question": "How long does the whole load take on a laptop?",
+      "covered": true,
+      "passed": true,
+      "status": "answered",
+      "answer": "The whole load takes about 2 minutes end to end on a laptop.",
+      "sources": [
+        {
+          "label": "Architecture → Why these choices",
+          "path": "docs/ARCHITECTURE.md",
+          "quote": "The whole dataset takes about 2 minutes end to end locally."
+        }
+      ],
+      "source_found": true,
+      "attempts": 1,
+      "seconds": 7.93,
+      "tokens": 2878
+    },
+    {
+      "id": "n11",
+      "question": "How many products did we sell last week?",
+      "covered": false,
+      "passed": true,
+      "status": "not_covered",
+      "answer": "The documents don't cover that.",
+      "sources": [],
+      "source_found": null,
+      "attempts": 1,
+      "seconds": 7.41,
+      "tokens": 3140
+    },
+    {
+      "id": "n12",
+      "question": "Which supplier delivers the gift boxes?",
+      "covered": false,
+      "passed": true,
+      "status": "not_covered",
+      "answer": "The documents don't cover that.",
+      "sources": [],
+      "source_found": null,
+      "attempts": 1,
+      "seconds": 6.94,
+      "tokens": 1938
+    },
+    {
+      "id": "n13",
+      "question": "How do I add a second user with a password to the web app?",
+      "covered": false,
+      "passed": true,
+      "status": "not_covered",
+      "answer": "The documents don't cover that.",
+      "sources": [],
+      "source_found": null,
+      "attempts": 1,
+      "seconds": 6.84,
+      "tokens": 3486
+    },
+    {
+      "id": "n14",
+      "question": "What discount do wholesalers get?",
+      "covered": false,
+      "passed": true,
+      "status": "not_covered",
+      "answer": "The documents don't cover that.",
+      "sources": [],
+      "source_found": null,
+      "attempts": 1,
+      "seconds": 6.83,
+      "tokens": 1448
+    }
+  ]
+}
